@@ -1,55 +1,78 @@
 <!DOCTYPE html>
-<html lang="cs" data-theme="dark" data-accent="coral">
+<html lang="cs" data-theme="mono-dark" data-accent="mono">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Pózovač — 150 póz, kamera &amp; profil</title>
+  <title>PoseDrop — 350 póz, kamera &amp; profil</title>
   <style>
     :root {
-      --bg: #110e0c;
-      --surface: #181411;
-      --surface-2: #221c18;
-      --surface-3: #2d2520;
-      --text: #f6efe8;
-      --muted: #b5a79c;
-      --border: rgba(255, 242, 228, 0.1);
-      --accent: #e08a58;
-      --accent-2: #f0b27a;
-      --accent-ink: #17110d;
-      --danger: #e25d5d;
-      --radius: 16px;
-      --radius-sm: 11px;
-      --nav-h: 66px;
+      --bg: #0c0c0c;
+      --surface: #141414;
+      --surface-2: #1c1c1c;
+      --surface-3: #262626;
+      --text: #f5f5f5;
+      --muted: #9e9e9e;
+      --border: rgba(255, 255, 255, 0.14);
+      --accent: #ffffff;
+      --accent-2: #d4d4d4;
+      --accent-ink: #0c0c0c;
+      --danger: #ff6b6b;
+      --radius: 14px;
+      --radius-sm: 10px;
+      --nav-h: 64px;
       --font-scale: 1;
-      --shadow: 0 12px 30px rgba(0, 0, 0, 0.42);
+      --shadow: none;
+    }
+
+    html[data-theme="mono-light"],
+    html[data-theme="light"] {
+      --bg: #f4f4f4;
+      --surface: #ffffff;
+      --surface-2: #eaeaea;
+      --surface-3: #dcdcdc;
+      --text: #0e0e0e;
+      --muted: #595959;
+      --border: rgba(14, 14, 14, 0.16);
+      --accent: #0e0e0e;
+      --accent-2: #333333;
+      --accent-ink: #ffffff;
+      --shadow: none;
     }
 
     html[data-theme="oled"] {
       --bg: #000000;
-      --surface: #0a0a0b;
-      --surface-2: #121215;
-      --surface-3: #1b1b20;
-      --text: #f7f7f8;
-      --muted: #a1a1aa;
-      --border: rgba(255, 255, 255, 0.12);
+      --surface: #090909;
+      --surface-2: #141414;
+      --surface-3: #1f1f1f;
+      --text: #ffffff;
+      --muted: #9a9a9a;
+      --border: rgba(255, 255, 255, 0.16);
+      --accent: #ffffff;
+      --accent-2: #cccccc;
+      --accent-ink: #000000;
     }
 
-    html[data-theme="light"] {
-      --bg: #f6f2ed;
-      --surface: #ffffff;
-      --surface-2: #efe9e2;
-      --surface-3: #e4dcd2;
-      --text: #1c1714;
-      --muted: #685d54;
-      --border: rgba(28, 23, 20, 0.12);
-      --accent-ink: #ffffff;
-      --shadow: 0 8px 22px rgba(28, 23, 20, 0.08);
+    html[data-theme="dark"] {
+      --bg: #111111;
+      --surface: #181818;
+      --surface-2: #222222;
+      --surface-3: #2c2c2c;
+      --text: #f5f5f5;
+      --muted: #a3a3a3;
+      --border: rgba(255, 255, 255, 0.13);
+      --accent: #ffffff;
+      --accent-2: #d4d4d4;
+      --accent-ink: #111111;
     }
 
-    html[data-accent="sand"] { --accent: #c89d66; --accent-2: #e3c295; }
-    html[data-accent="ice"] { --accent: #5ba4cf; --accent-2: #90c8ea; }
-    html[data-accent="violet"] { --accent: #9b72cf; --accent-2: #c2a5e8; }
-    html[data-accent="mint"] { --accent: #42b883; --accent-2: #84dab3; }
+    html.high-contrast {
+      --border: rgba(255, 255, 255, 0.34);
+    }
+
+    html[data-theme="mono-light"].high-contrast,
+    html[data-theme="light"].high-contrast {
+      --border: rgba(14, 14, 14, 0.38);
+    }
 
     * {
       box-sizing: border-box;
@@ -82,18 +105,19 @@
       border: 1px solid var(--border);
       background: var(--surface-2);
       border-radius: var(--radius-sm);
-      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+      transition: transform 0.1s ease, background 0.15s ease, border-color 0.15s ease;
     }
 
     button:active {
-      transform: scale(0.97);
+      transform: scale(0.98);
     }
 
     .btn-primary {
       background: var(--accent);
       color: var(--accent-ink);
-      border-color: transparent;
-      font-weight: 600;
+      border-color: var(--accent);
+      font-weight: 700;
+      letter-spacing: 0.02em;
     }
 
     .btn-ghost {
@@ -102,17 +126,36 @@
     }
 
     .btn-danger {
-      background: rgba(226, 93, 93, 0.16);
-      border-color: rgba(226, 93, 93, 0.45);
-      color: #ff8a8a;
+      background: transparent;
+      border-color: rgba(255, 107, 107, 0.6);
+      color: var(--danger);
+    }
+
+    .ios-back-btn {
+      background: transparent;
+      border: none;
+      padding: 4px 8px 4px 2px;
+      border-radius: var(--radius-sm);
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .ios-back-btn .ios-chevron {
+      font-size: 1.35rem;
+      line-height: 0.9;
+      font-weight: 400;
     }
 
     .topbar {
       position: sticky;
       top: 0;
       z-index: 30;
-      background: color-mix(in srgb, var(--bg) 88%, transparent);
-      backdrop-filter: blur(12px);
+      background: color-mix(in srgb, var(--bg) 92%, transparent);
+      backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
       padding: 10px 16px;
       display: flex;
@@ -122,13 +165,16 @@
     }
 
     .brand-title {
-      font-weight: 700;
-      font-size: 1.05rem;
+      font-weight: 800;
+      font-size: 1.02rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
     }
 
     .brand-sub {
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       color: var(--muted);
+      letter-spacing: 0.03em;
     }
 
     .top-actions {
@@ -138,13 +184,16 @@
     }
 
     .pill-btn {
-      padding: 7px 11px;
-      font-size: 0.8rem;
-      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: 0.78rem;
+      border-radius: var(--radius-sm);
       display: inline-flex;
       align-items: center;
       gap: 5px;
       white-space: nowrap;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      font-weight: 600;
     }
 
     .container {
@@ -166,12 +215,12 @@
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 14px;
-      box-shadow: var(--shadow);
     }
 
     .daily-banner {
-      background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 20%, var(--surface)), var(--surface-2));
-      border: 1px solid color-mix(in srgb, var(--accent) 42%, var(--border));
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
       border-radius: var(--radius);
       padding: 14px;
       margin-bottom: 14px;
@@ -186,16 +235,16 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      font-size: 0.74rem;
+      font-size: 0.7rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--accent-2);
+      letter-spacing: 0.07em;
+      color: var(--muted);
       margin-bottom: 4px;
     }
 
     .daily-title {
-      font-size: 1.02rem;
+      font-size: 1rem;
       font-weight: 700;
     }
 
@@ -217,7 +266,7 @@
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
       padding: 10px 12px;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       outline: none;
     }
 
@@ -225,9 +274,17 @@
       border-color: var(--accent);
     }
 
+    .filter-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
     .chips {
       display: flex;
-      gap: 7px;
+      gap: 6px;
       overflow-x: auto;
       padding-bottom: 6px;
       margin-bottom: 12px;
@@ -239,9 +296,11 @@
     }
 
     .chip {
-      padding: 7px 12px;
-      border-radius: 999px;
-      font-size: 0.8rem;
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
       white-space: nowrap;
       background: var(--surface);
       border: 1px solid var(--border);
@@ -250,14 +309,14 @@
     .chip.active {
       background: var(--accent);
       color: var(--accent-ink);
-      border-color: transparent;
-      font-weight: 600;
+      border-color: var(--accent);
+      font-weight: 700;
     }
 
     .pose-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
+      gap: 10px;
     }
 
     @media (min-width: 720px) {
@@ -277,7 +336,7 @@
     }
 
     .pose-preview {
-      aspect-ratio: 3 / 4;
+      aspect-ratio: 1 / 1;
       background: var(--surface-2);
       position: relative;
       display: flex;
@@ -292,12 +351,27 @@
       top: 8px;
       left: 8px;
       z-index: 2;
-      background: rgba(0, 0, 0, 0.65);
+      background: rgba(0, 0, 0, 0.78);
       color: #fff;
-      font-size: 0.72rem;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      font-size: 0.7rem;
       font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 999px;
+      padding: 2px 8px;
+      border-radius: 8px;
+    }
+
+    .pose-done-tag {
+      position: absolute;
+      bottom: 8px;
+      left: 8px;
+      z-index: 2;
+      background: rgba(0, 0, 0, 0.78);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      font-size: 0.68rem;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 8px;
     }
 
     .pose-fav-btn {
@@ -305,19 +379,21 @@
       top: 8px;
       right: 8px;
       z-index: 2;
-      width: 32px;
-      height: 32px;
-      border-radius: 999px;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
       display: grid;
       place-items: center;
-      background: rgba(0, 0, 0, 0.6);
+      background: rgba(0, 0, 0, 0.78);
       color: #fff;
-      border: none;
-      font-size: 0.95rem;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      font-size: 0.9rem;
     }
 
     .pose-fav-btn.active {
-      color: #ff6b8b;
+      background: #ffffff;
+      color: #0c0c0c;
+      border-color: #ffffff;
     }
 
     .pose-body {
@@ -330,12 +406,14 @@
 
     .pose-title {
       font-weight: 700;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       cursor: pointer;
     }
 
     .pose-cat {
-      font-size: 0.76rem;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
       color: var(--muted);
     }
 
@@ -349,37 +427,57 @@
     .pose-actions button {
       flex: 1;
       padding: 6px 8px;
-      font-size: 0.76rem;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
     }
 
-    /* Camera Studio — čisté rozvržení jako na předchozím náhledu */
     .cam-wrap {
       display: grid;
-      gap: 12px;
+      gap: 10px;
+      max-width: 440px;
+      margin: 0 auto;
+    }
+
+    .cam-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      font-size: 0.78rem;
     }
 
     .cam-stage {
       position: relative;
       width: 100%;
-      max-width: 460px;
-      margin: 0 auto;
-      aspect-ratio: 3 / 4;
-      background: #1a1410;
-      border-radius: 14px;
+      aspect-ratio: 1 / 1;
+      background: #141414;
+      border-radius: var(--radius);
       overflow: hidden;
       border: 1px solid var(--border);
     }
 
+    .cam-stage.ratio-9-16 {
+      aspect-ratio: 9 / 16;
+      max-height: 410px;
+      width: auto;
+      max-width: 100%;
+      margin: 0 auto;
+    }
+    .cam-stage.ratio-3-4 { aspect-ratio: 3 / 4; }
     .cam-stage.ratio-4-5 { aspect-ratio: 4 / 5; }
     .cam-stage.ratio-1-1 { aspect-ratio: 1 / 1; }
-    .cam-stage.ratio-16-9 { aspect-ratio: 16 / 9; }
 
     video.cam-video {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
-      transition: transform 0.2s ease;
+      transition: transform 0.15s ease;
     }
 
     .cam-overlay-layer {
@@ -408,7 +506,17 @@
     }
 
     .cam-grid span {
-      border: 0.5px solid rgba(255, 255, 255, 0.22);
+      border: 0.5px solid rgba(255, 255, 255, 0.24);
+    }
+
+    .cam-light-tint {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      opacity: 0;
+      mix-blend-mode: screen;
+      transition: opacity 0.2s ease, background 0.2s ease;
     }
 
     .cam-countdown {
@@ -420,8 +528,8 @@
       font-size: 4.5rem;
       font-weight: 800;
       color: #fff;
-      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.75);
-      background: rgba(0, 0, 0, 0.25);
+      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.8);
+      background: rgba(0, 0, 0, 0.35);
       pointer-events: none;
       z-index: 5;
     }
@@ -431,62 +539,15 @@
     }
 
     .cam-controls {
-      max-width: 460px;
-      width: 100%;
-      margin: 0 auto;
       display: grid;
       gap: 10px;
-    }
-
-    .cam-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .zoom-group {
-      display: inline-flex;
-      gap: 6px;
-      align-items: center;
-    }
-
-    .zoom-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 999px;
-      display: grid;
-      place-items: center;
-      font-size: 0.78rem;
-      font-weight: 600;
-      padding: 0;
-    }
-
-    .zoom-btn.active {
-      background: var(--accent);
-      color: var(--accent-ink);
-      border-color: transparent;
-      font-weight: 700;
-    }
-
-    .shutter-btn {
-      width: 66px;
-      height: 66px;
-      border-radius: 999px;
-      background: var(--accent);
-      color: var(--accent-ink);
-      border: 4px solid color-mix(in srgb, var(--accent) 35%, #fff);
-      font-weight: 800;
-      font-size: 0.85rem;
-      margin: 0 auto;
     }
 
     .slider-row {
       display: flex;
       align-items: center;
       gap: 10px;
-      font-size: 0.82rem;
+      font-size: 0.78rem;
       color: var(--muted);
     }
 
@@ -495,7 +556,112 @@
       accent-color: var(--accent);
     }
 
-    /* Profile */
+    .zoom-and-lights-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .zoom-group {
+      display: inline-flex;
+      gap: 4px;
+      align-items: center;
+    }
+
+    .zoom-btn {
+      min-width: 36px;
+      height: 30px;
+      padding: 0 8px;
+      border-radius: 8px;
+      font-size: 0.76rem;
+      font-weight: 600;
+    }
+
+    .zoom-btn.active {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+
+    .lights-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.7rem;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
+    .color-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 0;
+    }
+
+    .color-dot.active {
+      border-color: var(--accent);
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+
+    .shutter-dock {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 0 2px;
+    }
+
+    .dock-side {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .dock-side.right {
+      justify-content: flex-end;
+    }
+
+    .shutter-btn {
+      width: 68px;
+      height: 68px;
+      border-radius: 18px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      border: 2px solid var(--accent);
+      font-weight: 800;
+      font-size: 0.8rem;
+      letter-spacing: 0.06em;
+    }
+
+    .mode-strip {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .mode-btn {
+      padding: 5px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .mode-btn.active {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+
     .profile-hero {
       display: flex;
       align-items: center;
@@ -504,16 +670,16 @@
     }
 
     .avatar-box {
-      width: 78px;
-      height: 78px;
-      border-radius: 999px;
+      width: 76px;
+      height: 76px;
+      border-radius: 16px;
       overflow: hidden;
-      border: 2px solid var(--accent);
+      border: 1px solid var(--accent);
       background: var(--surface-2);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.7rem;
+      font-size: 1.6rem;
       font-weight: 800;
       flex-shrink: 0;
     }
@@ -543,11 +709,13 @@
     .stat-val {
       font-weight: 800;
       font-size: 1.05rem;
-      color: var(--accent-2);
+      color: var(--text);
     }
 
     .stat-lbl {
-      font-size: 0.74rem;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
       color: var(--muted);
     }
 
@@ -575,9 +743,10 @@
 
     .photo-tile img {
       width: 100%;
-      aspect-ratio: 3 / 4;
+      aspect-ratio: 1 / 1;
       object-fit: cover;
       display: block;
+      cursor: pointer;
     }
 
     .photo-tile-meta {
@@ -588,19 +757,10 @@
       gap: 6px;
     }
 
-    /* Settings */
-    .settings-group-title {
-      font-size: 0.76rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--accent-2);
-      margin: 14px 0 6px;
-    }
-
     .settings-section {
       display: grid;
       gap: 8px;
+      margin-top: 8px;
     }
 
     .setting-item {
@@ -612,6 +772,19 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
+    }
+
+    .setting-link-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      width: 100%;
+      text-align: left;
     }
 
     .setting-title {
@@ -629,14 +802,19 @@
       background: var(--surface-2);
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
-      padding: 7px 10px;
+      padding: 8px 10px;
       font-size: 0.84rem;
+      width: 100%;
+    }
+
+    .setting-item select.ctrl-select {
+      width: auto;
     }
 
     .switch {
       position: relative;
-      width: 46px;
-      height: 26px;
+      width: 44px;
+      height: 24px;
       flex-shrink: 0;
     }
 
@@ -652,25 +830,25 @@
       background: var(--surface-3);
       border: 1px solid var(--border);
       border-radius: 999px;
-      transition: 0.2s;
+      transition: 0.15s;
       cursor: pointer;
     }
 
     .slider-switch::before {
       content: "";
       position: absolute;
-      width: 20px;
-      height: 20px;
-      left: 2px;
-      top: 2px;
+      width: 16px;
+      height: 16px;
+      left: 3px;
+      top: 3px;
       background: var(--text);
-      border-radius: 50%;
-      transition: 0.2s;
+      border-radius: 999px;
+      transition: 0.15s;
     }
 
     .switch input:checked + .slider-switch {
       background: var(--accent);
-      border-color: transparent;
+      border-color: var(--accent);
     }
 
     .switch input:checked + .slider-switch::before {
@@ -678,13 +856,11 @@
       background: var(--accent-ink);
     }
 
-    /* Modals */
     .modal-backdrop {
       position: fixed;
       inset: 0;
       z-index: 60;
-      background: rgba(0, 0, 0, 0.75);
-      backdrop-filter: blur(5px);
+      background: rgba(0, 0, 0, 0.82);
       display: none;
       align-items: center;
       justify-content: center;
@@ -702,12 +878,148 @@
       overflow-y: auto;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
+      border-radius: 16px;
       padding: 16px;
-      box-shadow: var(--shadow);
     }
 
-    /* Bottom Nav (5 tabs) */
+    .auth-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 75;
+      background: var(--bg);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-y: auto;
+    }
+
+    .auth-overlay.open {
+      display: flex;
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+    }
+
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .auth-tab-btn {
+      padding: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .auth-tab-btn.active {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+    }
+
+    .step-pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+
+    .code-box {
+      background: var(--surface-2);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .saved-accounts-list {
+      display: grid;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .saved-account-btn {
+      width: 100%;
+      text-align: left;
+      padding: 8px 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 0.8rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .tutorial-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 78;
+      background: rgba(0, 0, 0, 0.86);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .tutorial-overlay.open {
+      display: flex;
+    }
+
+    .tutorial-card {
+      width: 100%;
+      max-width: 460px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+    }
+
+    .tutorial-dots {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      margin-top: 12px;
+    }
+
+    .tutorial-dot {
+      height: 6px;
+      flex: 1;
+      border-radius: 999px;
+      background: var(--surface-3);
+      transition: background 0.15s ease;
+    }
+
+    .tutorial-dot.active {
+      background: var(--accent);
+    }
+
+    .tutorial-highlight-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      margin-top: 12px;
+    }
+
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -715,8 +1027,8 @@
       right: 0;
       height: var(--nav-h);
       z-index: 40;
-      background: color-mix(in srgb, var(--surface) 94%, transparent);
-      backdrop-filter: blur(14px);
+      background: color-mix(in srgb, var(--surface) 95%, transparent);
+      backdrop-filter: blur(12px);
       border-top: 1px solid var(--border);
       display: grid;
       grid-template-columns: repeat(5, 1fr);
@@ -731,18 +1043,21 @@
       align-items: center;
       justify-content: center;
       gap: 3px;
-      font-size: 0.7rem;
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
       color: var(--muted);
       padding: 6px 4px;
     }
 
     .nav-btn.active {
-      color: var(--accent);
+      color: var(--text);
       font-weight: 700;
+      box-shadow: inset 0 2px 0 var(--accent);
     }
 
     .nav-icon {
-      font-size: 1.15rem;
+      font-size: 1.1rem;
       line-height: 1;
     }
 
@@ -751,12 +1066,12 @@
       bottom: calc(var(--nav-h) + 14px);
       left: 50%;
       transform: translateX(-50%) translateY(16px);
-      background: var(--surface-3);
-      color: var(--text);
-      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-weight: 600;
       padding: 9px 16px;
-      border-radius: 999px;
-      font-size: 0.84rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.82rem;
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.2s ease, transform 0.2s ease;
@@ -771,15 +1086,156 @@
 
     .muted { color: var(--muted); }
     .row-gap { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .stack-8 { display: grid; gap: 8px; }
     .mt-8 { margin-top: 8px; }
     .mt-12 { margin-top: 12px; }
   </style>
 </head>
 <body>
+  <!-- REGISTRACE / PŘIHLÁŠENÍ / OBNOVENÍ HESLA -->
+  <div class="auth-overlay" id="authOverlay">
+    <div class="auth-card">
+      <div class="row-gap" style="justify-content:space-between;">
+        <div>
+          <div class="brand-title">PoseDrop</div>
+          <div class="step-pill" id="authStepIndicator">Krok 1 z 3 • Údaje a volba kódu</div>
+        </div>
+        <button class="pill-btn btn-ghost" id="btnAuthSkipLocal" type="button">Jen prohlížet</button>
+      </div>
+
+      <div class="auth-tabs mt-12">
+        <button type="button" class="auth-tab-btn active" id="authTabRegister">Registrace</button>
+        <button type="button" class="auth-tab-btn" id="authTabLogin">Přihlášení</button>
+      </div>
+
+      <div id="authRegisterFlow">
+        <div id="regStep1" class="stack-8">
+          <input class="ctrl-input" id="regName" type="text" placeholder="Jméno nebo přezdívka *" />
+
+          <div class="row-gap">
+            <select class="ctrl-select" id="regPhonePrefix" style="width:112px;">
+              <option value="+420" selected>+420</option>
+              <option value="+421">+421</option>
+            </select>
+            <input class="ctrl-input" id="regPhone" type="tel" placeholder="Telefonní číslo (např. 608 123 456) *" style="flex:1;" />
+          </div>
+
+          <input class="ctrl-input" id="regEmail" type="email" placeholder="E-mail (volitelné)" />
+
+          <select class="ctrl-select" id="regChannel">
+            <option value="phone">Ověřovací kód na obrazovku (pro telefon / SMS)</option>
+            <option value="email">Ověřovací kód na obrazovku (pro e-mail)</option>
+          </select>
+
+          <div class="row-gap">
+            <select class="ctrl-select" id="regGender" style="flex:1;">
+              <option value="">Pohlaví (volitelné)</option>
+              <option value="muž">Muž</option>
+              <option value="žena">Žena</option>
+              <option value="jiné">Jiné / neuvedeno</option>
+            </select>
+            <input class="ctrl-input" id="regAge" type="number" min="10" max="120" placeholder="Věk (volitelné)" style="width:130px;" />
+          </div>
+
+          <button type="button" class="btn-primary mt-8" style="padding:10px;" id="btnGoToCodeStep">Vygenerovat kód a pokračovat ›</button>
+        </div>
+
+        <div id="regStep2" class="stack-8" style="display:none;">
+          <div class="muted" style="font-size:0.8rem;" id="regCodeTargetDesc">
+            Zadej nebo vlož vygenerovaný 6místný kód.
+          </div>
+
+          <div class="code-box" id="regCodeHint">
+            <span id="regCodeText">Kód pro ověření: ------</span>
+            <button type="button" class="pill-btn" style="padding:4px 8px;font-size:0.7rem;" id="btnFillRegCode">Vyplnit</button>
+          </div>
+
+          <input class="ctrl-input" id="regCodeInput" type="text" maxlength="6" placeholder="6místný ověřovací kód *" />
+
+          <div class="row-gap mt-8">
+            <button type="button" class="pill-btn btn-ghost" id="btnBackToStep1">‹ Zpět</button>
+            <button type="button" class="pill-btn" id="btnResendCode">Nový kód</button>
+            <button type="button" class="btn-primary" style="flex:1;padding:9px;" id="btnVerifyCodeAndNext">Potvrdit kód</button>
+          </div>
+        </div>
+
+        <div id="regStep3" class="stack-8" style="display:none;">
+          <div class="muted" style="font-size:0.8rem;">
+            Kód potvrzen. Nastav si heslo – účet se uloží do databáze a po dokončení se otevře průvodce aplikací.
+          </div>
+          <input class="ctrl-input" id="regPassword" type="password" placeholder="Heslo (min. 6 znaků) *" />
+          <input class="ctrl-input" id="regPasswordConfirm" type="password" placeholder="Potvrď heslo *" />
+
+          <div class="row-gap mt-8">
+            <button type="button" class="pill-btn btn-ghost" id="btnBackToStep2">‹ Zpět</button>
+            <button type="button" class="btn-primary" style="flex:1;padding:10px;" id="btnSubmitRegister">Uložit účet a vstoupit</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="authLoginForm" class="stack-8" style="display:none;">
+        <input class="ctrl-input" id="loginIdentifier" type="text" placeholder="Jméno, telefon nebo e-mail" />
+        <input class="ctrl-input" id="loginPassword" type="password" placeholder="Heslo" />
+        <div class="row-gap mt-8">
+          <button type="button" class="btn-primary" style="flex:1;padding:10px;" id="btnSubmitLogin">Přihlásit se</button>
+          <button type="button" class="pill-btn btn-ghost" id="btnForgotPassword">Zapomenuté heslo</button>
+        </div>
+
+        <div id="forgotPasswordBox" class="card mt-8 stack-8" style="display:none;background:var(--surface-2);">
+          <strong style="font-size:0.84rem;">Obnovení zapomenutého hesla</strong>
+          <div class="code-box">
+            <span id="resetCodeText">Kód pro obnovení: ------</span>
+            <button type="button" class="pill-btn" style="padding:4px 8px;font-size:0.7rem;" id="btnFillResetCode">Vyplnit</button>
+          </div>
+          <input class="ctrl-input" id="resetCodeInput" type="text" maxlength="6" placeholder="6místný kód" />
+          <input class="ctrl-input" id="resetNewPasswordInput" type="password" placeholder="Nové heslo (min. 6 znaků)" />
+          <button type="button" class="btn-primary" id="btnConfirmPasswordReset">Nastavit nové heslo</button>
+        </div>
+
+        <div id="savedAccountsBlock" style="display:none;">
+          <div class="muted" style="font-size:0.74rem;margin-top:6px;">Uložené účty v databázi (kliknutím předvyplníš):</div>
+          <div class="saved-accounts-list" id="savedAccountsList"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5KROKOVÝ INTERAKTIVNÍ TUTORIÁL PO REGISTRACI -->
+  <div class="tutorial-overlay" id="tutorialOverlay">
+    <div class="tutorial-card">
+      <div class="row-gap" style="justify-content:space-between;">
+        <div>
+          <div class="step-pill" id="tutorialStepCounter">Krok 1 z 5</div>
+          <div class="brand-title mt-8" style="font-size:1.05rem;" id="tutorialStepTitle">Název kroku</div>
+        </div>
+        <button type="button" class="pill-btn btn-ghost" id="btnSkipTutorial">Zavřít</button>
+      </div>
+
+      <div class="tutorial-dots" id="tutorialDots"></div>
+
+      <div class="tutorial-highlight-box">
+        <div style="font-size:0.74rem;text-transform:uppercase;letter-spacing:0.05em;color:var(--muted);">Kde to najdeš</div>
+        <div style="font-weight:700;font-size:0.95rem;margin-top:2px;" id="tutorialLocationText">Sekce</div>
+        <p class="mt-8" style="margin-bottom:0;font-size:0.86rem;" id="tutorialDescText">Popis kroku</p>
+      </div>
+
+      <div class="row-gap mt-12" style="justify-content:space-between;">
+        <button type="button" class="pill-btn btn-ghost" id="btnTutorialPrev">‹ Zpět</button>
+        <button type="button" class="btn-primary pill-btn" style="padding:9px 16px;" id="btnTutorialNext">Další krok ›</button>
+      </div>
+    </div>
+  </div>
+
   <header class="topbar">
-    <div class="brand">
-      <div class="brand-title">Pózovač</div>
-      <div class="brand-sub" id="uiBrandSub">150 póz • Půlnoční výměna</div>
+    <div class="row-gap" style="gap:4px;">
+      <button class="ios-back-btn" id="btnIosBack" type="button" title="Zpět">
+        <span class="ios-chevron">‹</span>
+        <span>Zpět</span>
+      </button>
+      <div class="brand">
+        <div class="brand-title">PoseDrop</div>
+        <div class="brand-sub" id="uiBrandSub">350 póz • Černobílý režim</div>
+      </div>
     </div>
     <div class="top-actions">
       <button class="pill-btn" id="btnRandomPose" type="button">🎲 <span id="uiRandomBtn">Náhodná</span></button>
@@ -803,21 +1259,92 @@
       </div>
 
       <div class="search-row">
-        <input class="search-input" id="poseSearch" type="text" placeholder="Hledej pózu, číslo (#1–#150) nebo náladu..." />
+        <input class="search-input" id="poseSearch" type="text" placeholder="Hledej pózu, číslo (#1–#350) nebo náladu..." />
         <button class="btn-ghost" id="btnClearSearch" type="button" title="Vymazat">✕</button>
+      </div>
+
+      <div class="filter-toolbar">
+        <select class="ctrl-select" id="posePeopleFilter" style="width:auto;padding:6px 10px;font-size:0.78rem;">
+          <option value="all">Počet lidí: Vše</option>
+          <option value="solo">1 osoba</option>
+          <option value="couple">2 osoby / pár</option>
+        </select>
+
+        <select class="ctrl-select" id="poseCollectionFilter" style="width:auto;padding:6px 10px;font-size:0.78rem;">
+          <option value="all">Sbírka: Vše</option>
+        </select>
+
+        <select class="ctrl-select" id="poseSortSelect" style="width:auto;padding:6px 10px;font-size:0.78rem;">
+          <option value="num-asc">Řazení: #1 → #350</option>
+          <option value="num-desc">Řazení: #350 → #1</option>
+          <option value="unshot">Nejdřív nevyfocené</option>
+          <option value="noted">Jen s poznámkou</option>
+          <option value="random">Náhodně</option>
+        </select>
+
+        <button type="button" class="pill-btn" id="btnNewCollection">＋ Sbírka</button>
+        <button type="button" class="pill-btn btn-ghost" id="btnResetPoseFilters">Reset</button>
       </div>
 
       <div class="chips" id="categoryChips"></div>
       <div class="pose-grid" id="poseGrid"></div>
+
+      <div class="card mt-12">
+        <div class="row-gap" style="justify-content:space-between;">
+          <div>
+            <strong>Plánovač focení, sbírky &amp; poznámky</strong>
+            <div class="muted" style="font-size:0.78rem;" id="poseProgressSummary">Vyfoceno póz: 0 / 350</div>
+          </div>
+          <div class="row-gap">
+            <select class="ctrl-select" id="planEnvSelect" style="width:auto;padding:6px 9px;font-size:0.76rem;">
+              <option value="any">Jakékoliv prostředí</option>
+              <option value="Město">Město</option>
+              <option value="Fitko">Fitko</option>
+              <option value="Motorka">Motorka</option>
+              <option value="Pár">Pár</option>
+            </select>
+            <button class="pill-btn" id="btnGenPlan" type="button">⚡ Plán 3 póz</button>
+            <button class="pill-btn" id="btnOpenToolsModal" type="button">📝 Poznámky &amp; tahák</button>
+          </div>
+        </div>
+        <div id="generatedPlanBox" class="mt-8 stack-8" style="display:none;"></div>
+      </div>
     </section>
 
     <!-- TAB 2: KAMERA -->
     <section class="tab-view" id="tab-camera">
       <div class="cam-wrap">
-        <div class="cam-stage" id="camStage">
+        <div class="cam-top-bar">
+          <div class="row-gap" style="gap:4px;flex-shrink:0;">
+            <button type="button" class="pill-btn" style="padding:4px 8px;" id="btnPrevPoseCam" title="Předchozí póza">‹</button>
+            <button type="button" class="pill-btn" style="padding:4px 8px;" id="btnNextPoseCam" title="Další póza">›</button>
+          </div>
+          <span id="camActivePoseLabel" style="font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">#1 • Póza</span>
+          <div class="row-gap" style="gap:5px;flex-shrink:0;">
+            <select class="ctrl-select" id="camBurstSelect" style="padding:4px 7px;font-size:0.74rem;width:auto;">
+              <option value="1" selected>1x snímek</option>
+              <option value="3">Série 3x</option>
+              <option value="5">Série 5x</option>
+            </select>
+            <select class="ctrl-select" id="camRatioSelect" style="padding:4px 7px;font-size:0.74rem;width:auto;">
+              <option value="1/1" selected>1:1</option>
+              <option value="9/16">9:16</option>
+              <option value="3/4">3:4</option>
+              <option value="4/5">4:5</option>
+            </select>
+            <select class="ctrl-select" id="camTimerSelect" style="padding:4px 7px;font-size:0.74rem;width:auto;">
+              <option value="0">0s</option>
+              <option value="3" selected>3s</option>
+              <option value="5">5s</option>
+              <option value="10">10s</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="cam-stage ratio-1-1" id="camStage">
           <video class="cam-video" id="camVideo" autoplay playsinline muted></video>
           <img id="camBgPhoto" alt="" style="display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;" />
-
+          <div class="cam-light-tint" id="camLightTint"></div>
           <div class="cam-overlay-layer" id="camOverlayLayer"></div>
           <div class="cam-grid" id="camGrid">
             <span></span><span></span><span></span>
@@ -828,53 +1355,62 @@
         </div>
 
         <div class="cam-controls">
-          <div class="cam-row">
+          <div class="slider-row">
+            <span>Šablona</span>
+            <input type="range" id="overlayOpacity" min="0" max="100" value="75" />
+            <span id="overlayOpacityVal">75%</span>
+          </div>
+
+          <div class="slider-row">
+            <span>Jemný zoom</span>
+            <input type="range" id="zoomSlider" min="0.5" max="2.5" step="0.1" value="1" />
+            <span id="zoomSliderVal">1.0x</span>
+          </div>
+
+          <div class="zoom-and-lights-row">
             <div class="zoom-group" id="zoomGroup">
-              <button type="button" class="zoom-btn" data-zoom="0.75">0.5x</button>
+              <button type="button" class="zoom-btn" data-zoom="0.5">0.5x</button>
               <button type="button" class="zoom-btn active" data-zoom="1">1x</button>
-              <button type="button" class="zoom-btn" data-zoom="1.5">2x</button>
+              <button type="button" class="zoom-btn" data-zoom="2">2x</button>
             </div>
-            <div class="row-gap">
-              <button type="button" class="pill-btn" id="btnStartCam">📷 Kamera</button>
-              <label class="pill-btn" style="cursor:pointer;">
-                📁 Pozadí
-                <input type="file" accept="image/*" id="camUploadBg" hidden />
+
+            <div class="lights-group">
+              <span>SVĚTLO</span>
+              <button type="button" class="color-dot active" data-color="none" title="Vypnuto" style="background:#3a3a3a;"></button>
+              <button type="button" class="color-dot" data-color="#ffffff" title="Bílé" style="background:#ffffff;"></button>
+              <button type="button" class="color-dot" data-color="#d4d4d4" title="Světle šedé" style="background:#d4d4d4;"></button>
+              <button type="button" class="color-dot" data-color="#8a8a8a" title="Středně šedé" style="background:#8a8a8a;"></button>
+              <button type="button" class="color-dot" data-color="#fff4d6" title="Teplé" style="background:#fff4d6;"></button>
+              <label class="pill-btn" style="padding:3px 8px;font-size:0.7rem;cursor:pointer;">
+                Více
+                <input type="color" id="customLightColor" value="#ffffff" style="width:0;height:0;opacity:0;position:absolute;" />
               </label>
             </div>
           </div>
 
-          <div class="slider-row">
-            <span>Šablona</span>
-            <input type="range" id="overlayOpacity" min="0" max="100" value="65" />
-            <span id="overlayOpacityVal">65%</span>
-          </div>
-          <div class="slider-row">
-            <span>Velikost</span>
-            <input type="range" id="overlayScale" min="50" max="150" value="100" />
-            <span id="overlayScaleVal">100%</span>
-          </div>
+          <div class="shutter-dock">
+            <div class="dock-side">
+              <button type="button" class="pill-btn" id="btnStartCam">📷 Zapnout</button>
+              <label class="pill-btn" style="cursor:pointer;">
+                📁 Fotka
+                <input type="file" accept="image/*" id="camUploadBg" hidden />
+              </label>
+            </div>
 
-          <div class="cam-row">
-            <button class="pill-btn" id="btnToggleOverlay" type="button">👁 Šablona</button>
-            <button class="pill-btn" id="btnMirrorOverlay" type="button">↔ Zrcadlit</button>
-            <button class="pill-btn" id="btnToggleGrid" type="button"># Mřížka</button>
-            <button class="pill-btn" id="btnSwitchCam" type="button">🔄 Otočit</button>
-          </div>
-
-          <div class="cam-row">
-            <select class="ctrl-select" id="camTimerSelect">
-              <option value="0">0s</option>
-              <option value="3" selected>3s</option>
-              <option value="5">5s</option>
-              <option value="10">10s</option>
-            </select>
             <button class="shutter-btn" id="btnShutter" type="button">CVAK</button>
-            <select class="ctrl-select" id="camRatioSelect">
-              <option value="3/4" selected>3:4</option>
-              <option value="4/5">4:5</option>
-              <option value="1/1">1:1</option>
-              <option value="16/9">16:9</option>
-            </select>
+
+            <div class="dock-side right">
+              <button type="button" class="pill-btn" id="btnSwitchCam" title="Otočit kameru">🔄</button>
+              <button type="button" class="pill-btn" id="btnMirrorOverlay" title="Zrcadlit">↔</button>
+              <button type="button" class="pill-btn" id="btnRotateOverlay" title="Otočit šablonu 90°">↻</button>
+              <button type="button" class="pill-btn" id="btnToggleGrid" title="Mřížka">#</button>
+            </div>
+          </div>
+
+          <div class="mode-strip" id="overlayModeStrip">
+            <button type="button" class="mode-btn active" data-mode="transparent">Průhledná</button>
+            <button type="button" class="mode-btn" data-mode="outline">Obrys</button>
+            <button type="button" class="mode-btn" data-mode="off">Bez</button>
           </div>
         </div>
       </div>
@@ -885,8 +1421,8 @@
       <div class="card">
         <div class="row-gap" style="justify-content:space-between;">
           <div>
-            <div class="muted" style="font-size:0.76rem;">Tvoje ID přítele</div>
-            <strong id="myFriendId" style="font-size:1.1rem;letter-spacing:0.06em;color:var(--accent-2);">--------</strong>
+            <div class="muted" style="font-size:0.74rem;text-transform:uppercase;letter-spacing:0.04em;">Tvoje ID přítele</div>
+            <strong id="myFriendId" style="font-size:1.1rem;letter-spacing:0.08em;">--------</strong>
           </div>
           <button class="pill-btn" id="btnCopyMyId" type="button">📋 Kopírovat ID</button>
         </div>
@@ -895,10 +1431,10 @@
       <div class="card mt-12">
         <strong>Přidat přítele</strong>
         <p class="muted mt-8" style="font-size:0.8rem;">
-          Zadej jméno nebo 8místné ID kamaráda. Hned se ti zobrazí v seznamu níže.
+          Přidej přítele ručně podle jména nebo 8místného ID a posílej mu tipy na pózy.
         </p>
         <div class="search-row mt-8" style="margin-bottom:0;">
-          <input class="search-input" id="friendNameInput" type="text" placeholder="Např. Kuba nebo 48291034..." />
+          <input class="search-input" id="friendNameInput" type="text" placeholder="Jméno nebo 8místné ID..." />
           <button class="btn-primary" id="btnAddFriend" type="button">+ Přidat</button>
         </div>
       </div>
@@ -917,6 +1453,7 @@
               <strong id="profileDisplayName" style="font-size:1.12rem;">Martin</strong>
               <span class="pill-btn" id="profileVisibilityBadge">🌐 Veřejný</span>
             </div>
+            <div class="muted" id="profileDisplayExtra" style="font-size:0.78rem;margin-top:2px;"></div>
             <div class="muted mt-8" id="profileDisplayBio" style="font-size:0.84rem;margin-top:4px;"></div>
             <div class="row-gap mt-8">
               <label class="pill-btn" style="cursor:pointer;">
@@ -924,6 +1461,7 @@
                 <input type="file" accept="image/*" id="inputAvatarUpload" hidden />
               </label>
               <button class="pill-btn btn-ghost" id="btnClearAvatar" type="button">Odebrat fotku</button>
+              <button class="pill-btn btn-ghost" id="btnOpenAuthFromProfile" type="button">🔐 Účet</button>
             </div>
           </div>
         </div>
@@ -943,275 +1481,546 @@
           </div>
         </div>
 
-        <div class="mt-12" style="display:grid;gap:8px;">
+        <div class="mt-12 stack-8">
           <input class="ctrl-input" id="editProfileName" type="text" placeholder="Tvoje jméno / přezdívka" />
+          <div class="row-gap">
+            <select class="ctrl-select" id="editProfileGender" style="flex:1;">
+              <option value="">Pohlaví: neuvedeno</option>
+              <option value="muž">Muž</option>
+              <option value="žena">Žena</option>
+              <option value="jiné">Jiné</option>
+            </select>
+            <input class="ctrl-input" id="editProfileAge" type="number" min="10" max="120" placeholder="Věk" style="width:120px;" />
+          </div>
+          <input class="ctrl-input" id="editProfilePhone" type="tel" placeholder="Telefonní číslo" />
+          <input class="ctrl-input" id="editProfileEmail" type="email" placeholder="E-mail" />
           <textarea class="ctrl-input" id="editProfileBio" rows="2" placeholder="Tvoje bio..."></textarea>
           <button class="btn-primary" id="btnSaveProfile" type="button">Uložit profil</button>
         </div>
       </div>
 
-      <h3 class="mt-12" style="margin-bottom:4px;">Moje fotky (<span id="photoCount">0</span>)</h3>
+      <div class="row-gap mt-12" style="justify-content:space-between;">
+        <h3 style="margin:0;">Moje fotky (<span id="photoCount">0</span>)</h3>
+        <div class="row-gap">
+          <select class="ctrl-select" id="galleryFilterSelect" style="width:auto;padding:5px 9px;font-size:0.76rem;">
+            <option value="all">Všechny fotky</option>
+            <option value="top">Jen nejlepší záběry ★</option>
+            <option value="public">Veřejné</option>
+            <option value="private">Soukromé</option>
+          </select>
+          <button type="button" class="pill-btn" id="btnDownloadAllPhotos">⬇ Stáhnout vše</button>
+        </div>
+      </div>
       <div class="photo-grid" id="photoGrid"></div>
     </section>
 
     <!-- TAB 5: NASTAVENÍ -->
     <section class="tab-view" id="tab-settings">
-      <div class="settings-group-title">Vzhled a rozhraní</div>
-      <div class="settings-section">
-        <div class="setting-item">
-          <div>
-            <div class="setting-title">Motiv aplikace</div>
-            <div class="setting-desc">Černý (OLED), Tmavý nebo Světlý režim</div>
-          </div>
-          <select class="ctrl-select" id="setTheme">
-            <option value="oled">Černý (OLED)</option>
-            <option value="dark">Tmavý</option>
-            <option value="light">Světlý</option>
-          </select>
-        </div>
+      <div id="settingsMainMenu">
+        <div class="settings-section">
+          <button type="button" class="setting-link-item" data-subpage="account">
+            <div>
+              <div class="setting-title">1. Účet, údaje profilu a heslo</div>
+              <div class="setting-desc">Jméno, pohlaví, věk, telefon, e-mail, heslo, registrace a přihlášení</div>
+            </div>
+            <span>›</span>
+          </button>
 
-        <div class="setting-item">
-          <div>
-            <div class="setting-title">Akcentní barva</div>
-            <div class="setting-desc">Barva hlavních tlačítek a prvků</div>
-          </div>
-          <select class="ctrl-select" id="setAccent">
-            <option value="coral">Korálová</option>
-            <option value="sand">Písková</option>
-            <option value="ice">Ledová</option>
-            <option value="violet">Fialová</option>
-            <option value="mint">Mintová</option>
-          </select>
-        </div>
+          <button type="button" class="setting-link-item" data-subpage="appearance">
+            <div>
+              <div class="setting-title">2. Vzhled, motiv a zobrazení</div>
+              <div class="setting-desc">Černobílý motiv, jazyk, velikost písma, banner a čísla póz</div>
+            </div>
+            <span>›</span>
+          </button>
 
-        <div class="setting-item">
-          <div>
-            <div class="setting-title">Jazyk aplikace</div>
-            <div class="setting-desc">Čeština nebo English</div>
-          </div>
-          <select class="ctrl-select" id="setLang">
-            <option value="cs">Čeština</option>
-            <option value="en">English</option>
-          </select>
-        </div>
+          <button type="button" class="setting-link-item" data-subpage="camera">
+            <div>
+              <div class="setting-title">3. Kamera, šablony a úpravy</div>
+              <div class="setting-desc">Poměr stran, samospoušť, průhlednost, mřížka, zvuky a kvalita</div>
+            </div>
+            <span>›</span>
+          </button>
 
-        <div class="setting-item">
-          <div>
-            <div class="setting-title">Velikost písma</div>
-            <div class="setting-desc">Menší, standardní nebo větší</div>
-          </div>
-          <select class="ctrl-select" id="setFont">
-            <option value="0.92">Menší</option>
-            <option value="1">Standardní</option>
-            <option value="1.12">Větší</option>
-          </select>
-        </div>
+          <button type="button" class="setting-link-item" data-subpage="privacy">
+            <div>
+              <div class="setting-title">4. Soukromí a bezpečnost</div>
+              <div class="setting-desc">Veřejný profil, potvrzení mazání a hashování hesel</div>
+            </div>
+            <span>›</span>
+          </button>
 
-        <div class="setting-item">
-          <div>
-            <div class="setting-title">Banner „Póza dne“</div>
-            <div class="setting-desc">Zobrazit denní tip měnící se o půlnoci</div>
-          </div>
-          <label class="switch">
-            <input type="checkbox" id="setShowDailyBanner" />
-            <span class="slider-switch"></span>
-          </label>
-        </div>
+          <button type="button" class="setting-link-item" data-subpage="backup">
+            <div>
+              <div class="setting-title">5. Záloha, obnovení a data</div>
+              <div class="setting-desc">Export/import JSON, využití úložiště, odznaky a reset</div>
+            </div>
+            <span>›</span>
+          </button>
 
-        <div class="setting-item">
-          <div>
-            <div class="setting-title">Čísla póz (#1–#150)</div>
-            <div class="setting-desc">Zobrazit číselné štítky na kartách</div>
-          </div>
-          <label class="switch">
-            <input type="checkbox" id="setShowPoseNumbers" />
-            <span class="slider-switch"></span>
-          </label>
-        </div>
+          <button type="button" class="setting-link-item" data-subpage="friends_cfg">
+            <div>
+              <div class="setting-title">6. Přátelé, sdílení a ID</div>
+              <div class="setting-desc">ID přítele, nové ID, příjem tipů a výchozí štítek kontaktu</div>
+            </div>
+            <span>›</span>
+          </button>
 
-        <div class="setting-item">
-          <div>
-            <div class="setting-title">Kompaktní mřížka póz</div>
-            <div class="setting-desc">Menší rozestupy mezi kartami</div>
+          <button type="button" class="setting-link-item" data-subpage="poses_cfg">
+            <div>
+              <div class="setting-title">7. Pózy, filtry a nápady</div>
+              <div class="setting-desc">Výchozí kategorie, odpočet pózy dne a tipy</div>
+            </div>
+            <span>›</span>
+          </button>
+
+          <button type="button" class="setting-link-item" data-subpage="gallery_cfg">
+            <div>
+              <div class="setting-title">8. Galerie, snímky a editor</div>
+              <div class="setting-desc">Datum pod fotkou a předvolby úprav po focení</div>
+            </div>
+            <span>›</span>
+          </button>
+
+          <button type="button" class="setting-link-item" data-subpage="audio_cfg">
+            <div>
+              <div class="setting-title">9. Zvuky a zpětná vazba</div>
+              <div class="setting-desc">Pípnutí při odpočtu, upozornění (toast) a tichý režim</div>
+            </div>
+            <span>›</span>
+          </button>
+
+          <button type="button" class="setting-link-item" data-subpage="controls_cfg">
+            <div>
+              <div class="setting-title">10. Ovládání, zkratky a gesta</div>
+              <div class="setting-desc">Klávesové zkratky na PC a chování tlačítka Zpět</div>
+            </div>
+            <span>›</span>
+          </button>
+
+          <button type="button" class="setting-link-item" data-subpage="planner_cfg">
+            <div>
+              <div class="setting-title">11. Plánovač focení a podmínky</div>
+              <div class="setting-desc">Tipy pro horší světlo, počasí a rychlý plán</div>
+            </div>
+            <span>›</span>
+          </button>
+
+          <button type="button" class="setting-link-item" data-subpage="reminders_cfg">
+            <div>
+              <div class="setting-title">12. Připomínky a upozornění v appce</div>
+              <div class="setting-desc">Hlídání místa v lokální paměti prohlížeče</div>
+            </div>
+            <span>›</span>
+          </button>
+
+          <button type="button" class="setting-link-item" data-subpage="access_cfg">
+            <div>
+              <div class="setting-title">13. Přístupnost a čitelnost</div>
+              <div class="setting-desc">Vyšší kontrast okrajů a čitelnost</div>
+            </div>
+            <span>›</span>
+          </button>
+
+          <button type="button" class="setting-link-item" data-subpage="db_cfg">
+            <div>
+              <div class="setting-title">14. Databáze, API a synchronizace</div>
+              <div class="setting-desc">Stav lokální databáze, URL backendu a test spojení</div>
+            </div>
+            <span>›</span>
+          </button>
+
+          <button type="button" class="setting-link-item" data-subpage="about_cfg">
+            <div>
+              <div class="setting-title">15. O aplikaci, nápověda a diagnostika</div>
+              <div class="setting-desc">350 póz, průvodce, kontrola dat a diagnostika kamery</div>
+            </div>
+            <span>›</span>
+          </button>
+
+          <div class="card mt-8 stack-8" id="settingsAccountQuickActions">
+            <div class="setting-title">Správa účtu</div>
+            <div class="setting-desc">Rychlé akce pro aktuálně přihlášený nebo uložený účet</div>
+            <div class="row-gap mt-8">
+              <button type="button" class="pill-btn" id="btnQuickSwitchAccount">🔄 Přepnout účet</button>
+              <button type="button" class="pill-btn btn-ghost" id="btnQuickLogoutAccount">↪ Odhlásit se</button>
+              <button type="button" class="pill-btn btn-danger" id="btnQuickDeleteAccount">🗑 Smazat účet</button>
+            </div>
           </div>
-          <label class="switch">
-            <input type="checkbox" id="setCompactGrid" />
-            <span class="slider-switch"></span>
-          </label>
         </div>
       </div>
 
-      <div class="settings-group-title">Kamera, šablony a úpravy po focení</div>
-      <div class="settings-section">
-        <div class="setting-item">
-          <div>
-            <div class="setting-title">Otevřít editor hned po vyfocení</div>
-            <div class="setting-desc">Uprav fotku hned po stisknutí spouště</div>
-          </div>
-          <label class="switch">
-            <input type="checkbox" id="setOpenEditorAfterShot" />
-            <span class="slider-switch"></span>
-          </label>
+      <!-- Podstránky nastavení -->
+      <div id="subpage-account" style="display:none;">
+        <div class="row-gap" style="justify-content:space-between;">
+          <button type="button" class="ios-back-btn btn-back-settings"><span class="ios-chevron">‹</span><span>Nastavení</span></button>
+          <strong>Účet a údaje</strong>
         </div>
-
-        <div class="setting-item">
-          <div>
-            <div class="setting-title">Výchozí poměr stran</div>
-            <div class="setting-desc">Formát záběru v kameře</div>
+        <div class="card mt-12 stack-8">
+          <div class="muted" style="font-size:0.78rem;" id="accountStatusLine">Stav účtu: nepřihlášen / lokální</div>
+          <input class="ctrl-input" id="subEditName" type="text" placeholder="Jméno / přezdívka" />
+          <div class="row-gap">
+            <select class="ctrl-select" id="subEditGender" style="flex:1;">
+              <option value="">Pohlaví: neuvedeno</option>
+              <option value="muž">Muž</option>
+              <option value="žena">Žena</option>
+              <option value="jiné">Jiné</option>
+            </select>
+            <input class="ctrl-input" id="subEditAge" type="number" min="10" max="120" placeholder="Věk" style="width:120px;" />
           </div>
-          <select class="ctrl-select" id="setDefaultRatio">
-            <option value="3/4">3:4</option>
-            <option value="4/5">4:5</option>
-            <option value="1/1">1:1</option>
-            <option value="16/9">16:9</option>
-          </select>
-        </div>
-
-        <div class="setting-item">
-          <div>
-            <div class="setting-title">Výchozí samospoušť</div>
-            <div class="setting-desc">Počet sekund před pořízením fotky</div>
+          <input class="ctrl-input" id="subEditPhone" type="tel" placeholder="Telefonní číslo" />
+          <input class="ctrl-input" id="subEditEmail" type="email" placeholder="E-mail" />
+          <button type="button" class="btn-primary" id="btnSaveSubAccount">Uložit údaje</button>
+          <hr style="border:none;border-top:1px solid var(--border);width:100%;" />
+          <strong>Nastavit / změnit heslo (uloženo v databázi jako hash)</strong>
+          <input class="ctrl-input" id="subNewPassword" type="password" placeholder="Nové heslo (min. 6 znaků)" />
+          <div class="row-gap">
+            <button type="button" class="pill-btn btn-primary" id="btnSaveNewPassword">Uložit nové heslo</button>
+            <button type="button" class="pill-btn" id="btnOpenAuthModal">Registrace / Přihlášení</button>
+            <button type="button" class="pill-btn btn-ghost" id="btnLogoutAccount">Odhlásit</button>
           </div>
-          <select class="ctrl-select" id="setDefaultTimer">
-            <option value="0">0s</option>
-            <option value="3">3s</option>
-            <option value="5">5s</option>
-            <option value="10">10s</option>
-          </select>
-        </div>
-
-        <div class="setting-item">
-          <div>
-            <div class="setting-title">Výchozí průhlednost šablony</div>
-            <div class="setting-desc">Kolik % má mít šablona při otevření kamery</div>
-          </div>
-          <select class="ctrl-select" id="setDefaultOpacity">
-            <option value="40">40%</option>
-            <option value="65">65%</option>
-            <option value="85">85%</option>
-          </select>
-        </div>
-
-        <div class="setting-item">
-          <div>
-            <div class="setting-title">Šablona zapnutá při startu kamery</div>
-            <div class="setting-desc">Automaticky zobrazit šablonu přes náhled</div>
-          </div>
-          <label class="switch">
-            <input type="checkbox" id="setDefaultOverlay" />
-            <span class="slider-switch"></span>
-          </label>
-        </div>
-
-        <div class="setting-item">
-          <div>
-            <div class="setting-title">Mřížka 3×3 při startu kamery</div>
-            <div class="setting-desc">Pomocné čáry pro srovnání záběru</div>
-          </div>
-          <label class="switch">
-            <input type="checkbox" id="setDefaultGrid" />
-            <span class="slider-switch"></span>
-          </label>
-        </div>
-
-        <div class="setting-item">
-          <div>
-            <div class="setting-title">Zrcadlení šablony při otevření</div>
-            <div class="setting-desc">Překlopit šablonu vodorovně</div>
-          </div>
-          <label class="switch">
-            <input type="checkbox" id="setDefaultMirror" />
-            <span class="slider-switch"></span>
-          </label>
-        </div>
-
-        <div class="setting-item">
-          <div>
-            <div class="setting-title">Zvukové signály / pípnutí</div>
-            <div class="setting-desc">Zvuk při odpočtu a spoušti</div>
-          </div>
-          <label class="switch">
-            <input type="checkbox" id="setVoiceCoach" />
-            <span class="slider-switch"></span>
-          </label>
-        </div>
-
-        <div class="setting-item">
-          <div>
-            <div class="setting-title">Preferovaná kamera</div>
-            <div class="setting-desc">Zadní nebo přední objektiv</div>
-          </div>
-          <select class="ctrl-select" id="setPreferredFacing">
-            <option value="environment">Zadní</option>
-            <option value="user">Přední</option>
-          </select>
         </div>
       </div>
 
-      <div class="settings-group-title">Soukromí, sdílení a galerie</div>
-      <div class="settings-section">
-        <div class="setting-item">
-          <div>
-            <div class="setting-title">Veřejný profil</div>
-            <div class="setting-desc">Profil a veřejné fotky jsou viditelné přátelům</div>
-          </div>
-          <label class="switch">
-            <input type="checkbox" id="setPublicProfile" />
-            <span class="slider-switch"></span>
-          </label>
+      <div id="subpage-appearance" style="display:none;">
+        <div class="row-gap" style="justify-content:space-between;">
+          <button type="button" class="ios-back-btn btn-back-settings"><span class="ios-chevron">‹</span><span>Nastavení</span></button>
+          <strong>Vzhled a rozhraní</strong>
         </div>
-
-        <div class="setting-item">
-          <div>
-            <div class="setting-title">Nové fotky automaticky veřejné</div>
-            <div class="setting-desc">Označit pořízené snímky jako veřejné</div>
+        <div class="settings-section mt-12">
+          <div class="setting-item">
+            <div><div class="setting-title">Motiv aplikace</div><div class="setting-desc">Černobílý tmavý, světlý, OLED nebo tmavý</div></div>
+            <select class="ctrl-select" id="setTheme">
+              <option value="mono-dark">Černobílý (tmavý)</option>
+              <option value="mono-light">Černobílý (světlý)</option>
+              <option value="oled">Černý (OLED)</option>
+              <option value="dark">Tmavý</option>
+            </select>
           </div>
-          <label class="switch">
-            <input type="checkbox" id="setAutoPublicPhoto" />
-            <span class="slider-switch"></span>
-          </label>
-        </div>
-
-        <div class="setting-item">
-          <div>
-            <div class="setting-title">Potvrzení před mazáním</div>
-            <div class="setting-desc">Zeptat se před smazáním fotky nebo přítele</div>
+          <div class="setting-item">
+            <div><div class="setting-title">Jazyk aplikace</div><div class="setting-desc">Čeština nebo English</div></div>
+            <select class="ctrl-select" id="setLang">
+              <option value="cs">Čeština</option>
+              <option value="en">English</option>
+            </select>
           </div>
-          <label class="switch">
-            <input type="checkbox" id="setConfirmDelete" />
-            <span class="slider-switch"></span>
-          </label>
-        </div>
-
-        <div class="setting-item">
-          <div>
-            <div class="setting-title">Kvalita ukládání fotek</div>
-            <div class="setting-desc">Vyšší kvalita nebo menší velikost v paměti</div>
+          <div class="setting-item">
+            <div><div class="setting-title">Velikost písma</div><div class="setting-desc">Menší, standardní nebo větší</div></div>
+            <select class="ctrl-select" id="setFont">
+              <option value="0.92">Menší</option>
+              <option value="1">Standardní</option>
+              <option value="1.12">Větší</option>
+            </select>
           </div>
-          <select class="ctrl-select" id="setPhotoQuality">
-            <option value="0.92">Vysoká (92%)</option>
-            <option value="0.85">Vyvážená (85%)</option>
-            <option value="0.65">Úsporná (65%)</option>
-          </select>
+          <div class="setting-item">
+            <div><div class="setting-title">Banner „Póza dne“</div><div class="setting-desc">Zobrazit denní tip měnící se o půlnoci</div></div>
+            <label class="switch"><input type="checkbox" id="setShowDailyBanner" /><span class="slider-switch"></span></label>
+          </div>
+          <div class="setting-item">
+            <div><div class="setting-title">Čísla póz (#1–#350)</div><div class="setting-desc">Zobrazit číselné štítky na kartách</div></div>
+            <label class="switch"><input type="checkbox" id="setShowPoseNumbers" /><span class="slider-switch"></span></label>
+          </div>
+          <div class="setting-item">
+            <div><div class="setting-title">Kompaktní mřížka póz</div><div class="setting-desc">Menší rozestupy mezi kartami</div></div>
+            <label class="switch"><input type="checkbox" id="setCompactGrid" /><span class="slider-switch"></span></label>
+          </div>
         </div>
       </div>
 
-      <div class="settings-group-title">Záloha, paměť a systém</div>
-      <div class="card">
-        <strong>Záloha a obnovení (JSON)</strong>
-        <p class="muted mt-8" style="font-size:0.8rem;">
-          Uloží profil, profilovku, bio, oblíbené pózy, přátele, fotky i nastavení.
-        </p>
-        <div class="row-gap mt-12">
-          <button class="btn-primary" id="btnExportBackup" type="button">⬇ Exportovat zálohu</button>
-          <label class="btn-ghost" style="padding:8px 12px;border-radius:var(--radius-sm);cursor:pointer;font-size:0.85rem;">
-            ⬆ Importovat zálohu
-            <input type="file" accept=".json,application/json" id="inputImportBackup" hidden />
-          </label>
-          <button class="btn-ghost" id="btnResetSettingsOnly" type="button">↺ Výchozí nastavení</button>
-          <button class="btn-danger" id="btnResetApp" type="button">🗑 Smazat všechna data</button>
+      <div id="subpage-camera" style="display:none;">
+        <div class="row-gap" style="justify-content:space-between;">
+          <button type="button" class="ios-back-btn btn-back-settings"><span class="ios-chevron">‹</span><span>Nastavení</span></button>
+          <strong>Kamera, šablony a úpravy</strong>
         </div>
-        <div class="muted mt-12" style="font-size:0.78rem;" id="storageStats"></div>
+        <div class="settings-section mt-12">
+          <div class="setting-item">
+            <div><div class="setting-title">Otevřít editor hned po vyfocení</div><div class="setting-desc">Uprav fotku hned po stisknutí spouště</div></div>
+            <label class="switch"><input type="checkbox" id="setOpenEditorAfterShot" /><span class="slider-switch"></span></label>
+          </div>
+          <div class="setting-item">
+            <div><div class="setting-title">Výchozí poměr stran</div><div class="setting-desc">Formát záběru v kameře</div></div>
+            <select class="ctrl-select" id="setDefaultRatio">
+              <option value="1/1">1:1 (Čtverec)</option>
+              <option value="9/16">9:16</option>
+              <option value="3/4">3:4</option>
+              <option value="4/5">4:5</option>
+            </select>
+          </div>
+          <div class="setting-item">
+            <div><div class="setting-title">Výchozí samospoušť</div><div class="setting-desc">Počet sekund před pořízením fotky</div></div>
+            <select class="ctrl-select" id="setDefaultTimer">
+              <option value="0">0s</option>
+              <option value="3">3s</option>
+              <option value="5">5s</option>
+              <option value="10">10s</option>
+            </select>
+          </div>
+          <div class="setting-item">
+            <div><div class="setting-title">Výchozí průhlednost šablony</div><div class="setting-desc">Kolik % má mít šablona při otevření kamery</div></div>
+            <select class="ctrl-select" id="setDefaultOpacity">
+              <option value="45">45%</option>
+              <option value="75">75%</option>
+              <option value="90">90%</option>
+            </select>
+          </div>
+          <div class="setting-item">
+            <div><div class="setting-title">Mřížka 3×3 při startu kamery</div><div class="setting-desc">Pomocné čáry pro srovnání záběru</div></div>
+            <label class="switch"><input type="checkbox" id="setDefaultGrid" /><span class="slider-switch"></span></label>
+          </div>
+          <div class="setting-item">
+            <div><div class="setting-title">Zrcadlení šablony při otevření</div><div class="setting-desc">Překlopit šablonu vodorovně</div></div>
+            <label class="switch"><input type="checkbox" id="setDefaultMirror" /><span class="slider-switch"></span></label>
+          </div>
+          <div class="setting-item">
+            <div><div class="setting-title">Zvukové signály / pípnutí</div><div class="setting-desc">Zvuk při odpočtu a spoušti</div></div>
+            <label class="switch"><input type="checkbox" id="setVoiceCoach" /><span class="slider-switch"></span></label>
+          </div>
+          <div class="setting-item">
+            <div><div class="setting-title">Preferovaná kamera</div><div class="setting-desc">Zadní nebo přední objektiv</div></div>
+            <select class="ctrl-select" id="setPreferredFacing">
+              <option value="environment">Zadní</option>
+              <option value="user">Přední</option>
+            </select>
+          </div>
+          <div class="setting-item">
+            <div><div class="setting-title">Kvalita ukládání fotek</div><div class="setting-desc">Vyšší kvalita nebo menší velikost v paměti</div></div>
+            <select class="ctrl-select" id="setPhotoQuality">
+              <option value="0.92">Vysoká (92%)</option>
+              <option value="0.85">Vyvážená (85%)</option>
+              <option value="0.65">Úsporná (65%)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div id="subpage-privacy" style="display:none;">
+        <div class="row-gap" style="justify-content:space-between;">
+          <button type="button" class="ios-back-btn btn-back-settings"><span class="ios-chevron">‹</span><span>Nastavení</span></button>
+          <strong>Soukromí a bezpečnost</strong>
+        </div>
+        <div class="settings-section mt-12">
+          <div class="setting-item">
+            <div><div class="setting-title">Veřejný profil</div><div class="setting-desc">Profil a veřejné fotky jsou viditelné přátelům</div></div>
+            <label class="switch"><input type="checkbox" id="setPublicProfile" /><span class="slider-switch"></span></label>
+          </div>
+          <div class="setting-item">
+            <div><div class="setting-title">Nové fotky automaticky veřejné</div><div class="setting-desc">Označit pořízené snímky jako veřejné</div></div>
+            <label class="switch"><input type="checkbox" id="setAutoPublicPhoto" /><span class="slider-switch"></span></label>
+          </div>
+          <div class="setting-item">
+            <div><div class="setting-title">Potvrzení před mazáním</div><div class="setting-desc">Zeptat se před smazáním fotky nebo přítele</div></div>
+            <label class="switch"><input type="checkbox" id="setConfirmDelete" /><span class="slider-switch"></span></label>
+          </div>
+          <div class="card">
+            <strong>Zabezpečení účtu a databáze</strong>
+            <p class="muted mt-8" style="font-size:0.8rem;">Hesla se ukládají jako hash se saltem v lokální databázi prohlížeče.</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="subpage-backup" style="display:none;">
+        <div class="row-gap" style="justify-content:space-between;">
+          <button type="button" class="ios-back-btn btn-back-settings"><span class="ios-chevron">‹</span><span>Nastavení</span></button>
+          <strong>Záloha, paměť a odznaky</strong>
+        </div>
+        <div class="card mt-12">
+          <strong>Záloha a obnovení (JSON)</strong>
+          <p class="muted mt-8" style="font-size:0.8rem;">Uloží profil, účty, profilovku, bio, oblíbené pózy, sbírky, přátele, fotky i nastavení.</p>
+          <div class="row-gap mt-12">
+            <button class="btn-primary" id="btnExportBackup" type="button">⬇ Exportovat zálohu</button>
+            <label class="btn-ghost" style="padding:8px 12px;border-radius:var(--radius-sm);cursor:pointer;font-size:0.85rem;">
+              ⬆ Importovat zálohu
+              <input type="file" accept=".json,application/json" id="inputImportBackup" hidden />
+            </label>
+            <button class="btn-ghost" id="btnResetSettingsOnly" type="button">↺ Výchozí nastavení</button>
+            <button class="btn-danger" id="btnResetApp" type="button">🗑 Smazat všechna data</button>
+          </div>
+          <div class="muted mt-12" style="font-size:0.78rem;" id="storageStats"></div>
+        </div>
+        <div class="card mt-12">
+          <strong>Odznaky a postup</strong>
+          <div id="badgesList" class="mt-8 stack-8" style="font-size:0.84rem;"></div>
+        </div>
+      </div>
+
+      <div id="subpage-friends_cfg" style="display:none;">
+        <div class="row-gap" style="justify-content:space-between;">
+          <button type="button" class="ios-back-btn btn-back-settings"><span class="ios-chevron">‹</span><span>Nastavení</span></button>
+          <strong>Přátelé, sdílení a ID</strong>
+        </div>
+        <div class="settings-section mt-12">
+          <div class="setting-item">
+            <div><div class="setting-title">Příjem tipů na pózy od přátel</div><div class="setting-desc">Povolit sdílení póz mezi kontakty</div></div>
+            <label class="switch"><input type="checkbox" id="setAllowFriendTips" /><span class="slider-switch"></span></label>
+          </div>
+          <div class="setting-item">
+            <div><div class="setting-title">Výchozí poznámka u nového přítele</div><div class="setting-desc">Text při ručním přidání kontaktu</div></div>
+            <select class="ctrl-select" id="setDefaultFriendNote">
+              <option value="Přidáno ručně">Přidáno ručně</option>
+              <option value="Společné focení">Společné focení</option>
+              <option value="Parťák na pózy">Parťák na pózy</option>
+            </select>
+          </div>
+          <div class="card">
+            <div class="row-gap" style="justify-content:space-between;">
+              <div><strong>Vygenerovat nové ID přítele</strong><div class="muted" style="font-size:0.78rem;">Změní tvoje aktuální 8místné ID</div></div>
+              <button type="button" class="pill-btn" id="btnRegenFriendId">Nové ID</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="subpage-poses_cfg" style="display:none;">
+        <div class="row-gap" style="justify-content:space-between;">
+          <button type="button" class="ios-back-btn btn-back-settings"><span class="ios-chevron">‹</span><span>Nastavení</span></button>
+          <strong>Pózy, filtry a nápady</strong>
+        </div>
+        <div class="settings-section mt-12">
+          <div class="setting-item">
+            <div><div class="setting-title">Výchozí kategorie při otevření</div><div class="setting-desc">Která kategorie se vybere v Nápadách</div></div>
+            <select class="ctrl-select" id="setDefaultCategory">
+              <option value="Vše">Vše</option>
+              <option value="Oblíbené">Oblíbené</option>
+              <option value="Pár">Pár</option>
+              <option value="Kluk">Kluk</option>
+              <option value="Holka">Holka</option>
+              <option value="Fitko">Fitko</option>
+              <option value="Město">Město</option>
+              <option value="Motorka">Motorka</option>
+            </select>
+          </div>
+          <div class="setting-item">
+            <div><div class="setting-title">Zobrazovat tipy u pózy dne</div><div class="setting-desc">Podrobný popis v denním banneru</div></div>
+            <label class="switch"><input type="checkbox" id="setDailyShowTip" /><span class="slider-switch"></span></label>
+          </div>
+        </div>
+      </div>
+
+      <div id="subpage-gallery_cfg" style="display:none;">
+        <div class="row-gap" style="justify-content:space-between;">
+          <button type="button" class="ios-back-btn btn-back-settings"><span class="ios-chevron">‹</span><span>Nastavení</span></button>
+          <strong>Galerie, snímky a editor</strong>
+        </div>
+        <div class="settings-section mt-12">
+          <div class="setting-item">
+            <div><div class="setting-title">Zobrazovat datum a čas pod fotkou</div><div class="setting-desc">Informace o pořízení v galerii</div></div>
+            <label class="switch"><input type="checkbox" id="setShowPhotoMeta" /><span class="slider-switch"></span></label>
+          </div>
+          <div class="setting-item">
+            <div><div class="setting-title">Výchozí úprava jasu v editoru</div><div class="setting-desc">Startovní hodnota posuvníku jasu</div></div>
+            <select class="ctrl-select" id="setDefaultBrightness">
+              <option value="95">95%</option>
+              <option value="100">100%</option>
+              <option value="105">105%</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div id="subpage-audio_cfg" style="display:none;">
+        <div class="row-gap" style="justify-content:space-between;">
+          <button type="button" class="ios-back-btn btn-back-settings"><span class="ios-chevron">‹</span><span>Nastavení</span></button>
+          <strong>Zvuky a zpětná vazba</strong>
+        </div>
+        <div class="settings-section mt-12">
+          <div class="setting-item">
+            <div><div class="setting-title">Zobrazovat hlášky (toast)</div><div class="setting-desc">Krátká potvrzení při akcích v aplikaci</div></div>
+            <label class="switch"><input type="checkbox" id="setShowToasts" /><span class="slider-switch"></span></label>
+          </div>
+          <div class="setting-item">
+            <div><div class="setting-title">Tichý režim</div><div class="setting-desc">Vypne veškeré zvukové signály</div></div>
+            <label class="switch"><input type="checkbox" id="setSilentMode" /><span class="slider-switch"></span></label>
+          </div>
+        </div>
+      </div>
+
+      <div id="subpage-controls_cfg" style="display:none;">
+        <div class="row-gap" style="justify-content:space-between;">
+          <button type="button" class="ios-back-btn btn-back-settings"><span class="ios-chevron">‹</span><span>Nastavení</span></button>
+          <strong>Ovládání, zkratky a gesta</strong>
+        </div>
+        <div class="settings-section mt-12">
+          <div class="setting-item">
+            <div><div class="setting-title">Klávesové zkratky (Mezerník = CVAK)</div><div class="setting-desc">Rychlé ovládání na klávesnici</div></div>
+            <label class="switch"><input type="checkbox" id="setKeyboardShortcuts" /><span class="slider-switch"></span></label>
+          </div>
+          <div class="card">
+            <strong>Přehled zkratek</strong>
+            <div class="muted mt-8" style="font-size:0.8rem;">• Mezerník: spoušť v záložce Kamera<br/>• Escape: zavře otevřené modální okno</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="subpage-planner_cfg" style="display:none;">
+        <div class="row-gap" style="justify-content:space-between;">
+          <button type="button" class="ios-back-btn btn-back-settings"><span class="ios-chevron">‹</span><span>Nastavení</span></button>
+          <strong>Plánovač focení a podmínky</strong>
+        </div>
+        <div class="card mt-12 stack-8">
+          <strong>Tipy pro horší podmínky</strong>
+          <div class="muted" style="font-size:0.8rem;">
+            • Tma / večer: využij světlo z lamp nebo překryv světla v kameře.<br/>
+            • Déšť / mokro: zkus odrazy na zemi a kryté průchody.<br/>
+            • Málo místa: zvol portrét nebo zrcadlo a uprav odstup.
+          </div>
+          <button type="button" class="pill-btn btn-primary" id="btnCfgGenPlan">⚡ Vygenerovat plán 3 póz</button>
+        </div>
+      </div>
+
+      <div id="subpage-reminders_cfg" style="display:none;">
+        <div class="row-gap" style="justify-content:space-between;">
+          <button type="button" class="ios-back-btn btn-back-settings"><span class="ios-chevron">‹</span><span>Nastavení</span></button>
+          <strong>Připomínky v aplikaci</strong>
+        </div>
+        <div class="settings-section mt-12">
+          <div class="setting-item">
+            <div><div class="setting-title">Upozornění při blížícím se limitu úložiště</div><div class="setting-desc">Hlídá využití lokální paměti prohlížeče</div></div>
+            <label class="switch"><input type="checkbox" id="setStorageWarn" /><span class="slider-switch"></span></label>
+          </div>
+        </div>
+      </div>
+
+      <div id="subpage-access_cfg" style="display:none;">
+        <div class="row-gap" style="justify-content:space-between;">
+          <button type="button" class="ios-back-btn btn-back-settings"><span class="ios-chevron">‹</span><span>Nastavení</span></button>
+          <strong>Přístupnost a čitelnost</strong>
+        </div>
+        <div class="settings-section mt-12">
+          <div class="setting-item">
+            <div><div class="setting-title">Vyšší kontrast okrajů</div><div class="setting-desc">Výraznější ohraničení karet a tlačítek</div></div>
+            <label class="switch"><input type="checkbox" id="setHighContrast" /><span class="slider-switch"></span></label>
+          </div>
+        </div>
+      </div>
+
+      <div id="subpage-db_cfg" style="display:none;">
+        <div class="row-gap" style="justify-content:space-between;">
+          <button type="button" class="ios-back-btn btn-back-settings"><span class="ios-chevron">‹</span><span>Nastavení</span></button>
+          <strong>Databáze a synchronizace</strong>
+        </div>
+        <div class="card mt-12 stack-8">
+          <div><strong>Režim úložiště:</strong> <span class="muted" id="dbAccountsCountLine">Lokální databáze účtů (0 uložených)</span></div>
+          <input class="ctrl-input" id="setBackendUrl" type="url" placeholder="Volitelná URL API / backendu (např. https://...)" />
+          <div class="row-gap">
+            <button type="button" class="pill-btn btn-primary" id="btnSaveBackendUrl">Uložit URL</button>
+            <button type="button" class="pill-btn" id="btnTestConnection">Test spojení</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="subpage-about_cfg" style="display:none;">
+        <div class="row-gap" style="justify-content:space-between;">
+          <button type="button" class="ios-back-btn btn-back-settings"><span class="ios-chevron">‹</span><span>Nastavení</span></button>
+          <strong>O aplikaci a diagnostika</strong>
+        </div>
+        <div class="card mt-12 stack-8">
+          <div><strong>Aplikace:</strong> <span class="muted">PoseDrop • 350 póz • Černobílý režim</span></div>
+          <div class="muted" style="font-size:0.8rem;" id="diagReport">Diagnostika připravena.</div>
+          <div class="row-gap">
+            <button type="button" class="pill-btn btn-primary" id="btnRunDiagnostics">Spustit diagnostiku</button>
+            <button type="button" class="pill-btn" id="btnOpenTutorialFromAbout">▶ Spustit tutoriál (5 kroků)</button>
+          </div>
+        </div>
       </div>
     </section>
   </main>
@@ -1220,11 +2029,21 @@
   <div class="modal-backdrop" id="poseModal">
     <div class="modal-box">
       <div class="row-gap" style="justify-content:space-between;">
+        <button class="ios-back-btn" id="btnCloseModal" type="button"><span class="ios-chevron">‹</span><span>Zpět</span></button>
         <strong id="modalPoseTitle">Detail pózy</strong>
-        <button class="pill-btn" id="btnCloseModal" type="button">✕</button>
       </div>
       <div class="mt-12" id="modalPosePreview" style="display:flex;justify-content:center;background:var(--surface-2);border-radius:var(--radius-sm);padding:12px;"></div>
       <p class="mt-12" id="modalPoseTip" style="font-size:0.88rem;"></p>
+      <div class="mt-8">
+        <select class="ctrl-select" id="modalPoseCollectionSelect">
+          <option value="">Bez sbírky...</option>
+        </select>
+        <input class="ctrl-input mt-8" id="modalPoseNoteInput" type="text" placeholder="Vlastní poznámka k póze (lokace, outfit...)" />
+        <div class="row-gap mt-8">
+          <button class="pill-btn" id="btnSavePoseNote" type="button">Uložit poznámku &amp; sbírku</button>
+          <button class="pill-btn btn-ghost" id="btnSharePoseText" type="button">📋 Kopírovat pózu</button>
+        </div>
+      </div>
       <div class="row-gap mt-12">
         <button class="btn-primary" id="modalUseInCam" type="button" style="flex:1;">📷 Otevřít v kameře</button>
         <button id="modalToggleFav" type="button">♥ Oblíbené</button>
@@ -1232,32 +2051,38 @@
     </div>
   </div>
 
-  <!-- PHOTO EDITOR MODAL (po vyfocení) -->
+  <!-- PHOTO LIGHTBOX MODAL -->
+  <div class="modal-backdrop" id="photoLightboxModal">
+    <div class="modal-box">
+      <div class="row-gap" style="justify-content:space-between;">
+        <button class="ios-back-btn" id="btnCloseLightbox" type="button"><span class="ios-chevron">‹</span><span>Zpět</span></button>
+        <strong id="lightboxTitle">Náhled fotky</strong>
+      </div>
+      <div class="mt-12" style="background:var(--surface-2);border-radius:var(--radius-sm);padding:10px;display:flex;justify-content:center;">
+        <img id="lightboxImg" alt="Náhled" style="max-height:380px;max-width:100%;border-radius:var(--radius-sm);display:block;" />
+      </div>
+      <div class="muted mt-8" style="font-size:0.78rem;" id="lightboxMeta"></div>
+      <div class="row-gap mt-12">
+        <button type="button" class="btn-primary pill-btn" style="flex:1;" id="btnLightboxDownload">⬇ Stáhnout JPG</button>
+        <button type="button" class="pill-btn" id="btnLightboxToggleStar">★ Nejlepší</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHOTO EDITOR MODAL -->
   <div class="modal-backdrop" id="editorModal">
     <div class="modal-box">
       <div class="row-gap" style="justify-content:space-between;">
+        <button class="ios-back-btn" id="btnCloseEditor" type="button"><span class="ios-chevron">‹</span><span>Zpět</span></button>
         <strong>Úprava pořízené fotky</strong>
-        <button class="pill-btn" id="btnCloseEditor" type="button">✕</button>
       </div>
       <div class="mt-12" style="background:var(--surface-2);border-radius:var(--radius-sm);padding:10px;display:flex;justify-content:center;">
-        <img id="editorPreviewImg" alt="Náhled úpravy" style="max-height:300px;max-width:100%;border-radius:10px;display:block;" />
+        <img id="editorPreviewImg" alt="Náhled úpravy" style="max-height:300px;max-width:100%;border-radius:var(--radius-sm);display:block;" />
       </div>
       <div class="mt-12" style="display:grid;gap:8px;">
-        <div class="slider-row">
-          <span>Jas</span>
-          <input type="range" id="editBrightness" min="60" max="140" value="100" />
-          <span id="editBrightnessVal">100%</span>
-        </div>
-        <div class="slider-row">
-          <span>Kontrast</span>
-          <input type="range" id="editContrast" min="60" max="140" value="100" />
-          <span id="editContrastVal">100%</span>
-        </div>
-        <div class="slider-row">
-          <span>Sytost</span>
-          <input type="range" id="editSaturate" min="0" max="180" value="100" />
-          <span id="editSaturateVal">100%</span>
-        </div>
+        <div class="slider-row"><span>Jas</span><input type="range" id="editBrightness" min="60" max="140" value="100" /><span id="editBrightnessVal">100%</span></div>
+        <div class="slider-row"><span>Kontrast</span><input type="range" id="editContrast" min="60" max="140" value="100" /><span id="editContrastVal">100%</span></div>
+        <div class="slider-row"><span>Sytost</span><input type="range" id="editSaturate" min="0" max="180" value="100" /><span id="editSaturateVal">100%</span></div>
       </div>
       <div class="row-gap mt-12">
         <button class="pill-btn" id="btnEditRotate" type="button">↻ Otočit 90°</button>
@@ -1267,28 +2092,39 @@
     </div>
   </div>
 
+  <!-- POZNÁMKY & TAHÁK MODAL -->
+  <div class="modal-backdrop" id="toolsModal">
+    <div class="modal-box">
+      <div class="row-gap" style="justify-content:space-between;">
+        <button class="ios-back-btn" id="btnCloseToolsModal" type="button"><span class="ios-chevron">‹</span><span>Zpět</span></button>
+        <strong>Poznámkový blok &amp; tahák</strong>
+      </div>
+      <div class="mt-12 stack-8">
+        <div class="card" style="background:var(--surface-2);">
+          <strong>Tahák na kompozici a světlo</strong>
+          <div class="muted mt-8" style="font-size:0.8rem;">
+            • Třetiny a linie: umísti oči nebo hlavní pohyb mimo střed.<br/>
+            • Světlo z boku: vytvoří plastický obrys a jemný stín.<br/>
+            • Odstup: nech trochu místa nad hlavou i pod botami.
+          </div>
+        </div>
+        <strong>Moje poznámky k focení</strong>
+        <div class="search-row" style="margin-bottom:0;">
+          <input class="search-input" id="newQuickNoteInput" type="text" placeholder="Nová poznámka / lokace..." />
+          <button class="btn-primary" id="btnAddQuickNote" type="button">+ Přidat</button>
+        </div>
+        <div id="quickNotesList" class="stack-8"></div>
+      </div>
+    </div>
+  </div>
+
   <!-- 5-TAB BOTTOM NAVIGATION -->
   <nav class="bottom-nav">
-    <button class="nav-btn active" data-tab="ideas" type="button">
-      <span class="nav-icon">💡</span>
-      <span>Nápady</span>
-    </button>
-    <button class="nav-btn" data-tab="camera" type="button">
-      <span class="nav-icon">📷</span>
-      <span>Kamera</span>
-    </button>
-    <button class="nav-btn" data-tab="friends" type="button">
-      <span class="nav-icon">👥</span>
-      <span>Přátelé</span>
-    </button>
-    <button class="nav-btn" data-tab="profile" type="button">
-      <span class="nav-icon">👤</span>
-      <span>Profil</span>
-    </button>
-    <button class="nav-btn" data-tab="settings" type="button">
-      <span class="nav-icon">⚙</span>
-      <span>Nastavení</span>
-    </button>
+    <button class="nav-btn active" data-tab="ideas" type="button"><span class="nav-icon">💡</span><span>Nápady</span></button>
+    <button class="nav-btn" data-tab="camera" type="button"><span class="nav-icon">📷</span><span>Kamera</span></button>
+    <button class="nav-btn" data-tab="friends" type="button"><span class="nav-icon">👥</span><span>Přátelé</span></button>
+    <button class="nav-btn" data-tab="profile" type="button"><span class="nav-icon">👤</span><span>Profil</span></button>
+    <button class="nav-btn" data-tab="settings" type="button"><span class="nav-icon">⚙</span><span>Nastavení</span></button>
   </nav>
 
   <div class="toast" id="toast"></div>
@@ -1375,7 +2211,7 @@
       ["Pár", "Sed na schodech s pohledem do kamery", "Společný uvolněný záběr."],
       ["Pár", "Objemné objetí zezadu u auta", "Klidný moment na cestě."],
       ["Pár", "Chůze z boku přes širší chodník", "Celé postavy i pohyb nohou."],
-      ["Kluk", "Sed na kapotě z boku", "Čistý boční profil auta i postavy."],
+      ["Kluk", "Sed na kapotě auta z boku", "Čistý boční profil auta i postavy."],
       ["Kluk", "Opření o zeď se zkříženýma nohama", "Uvolněný street postoj."],
       ["Kluk", "Chůze po schodech dolů", "Záběr zepředu nebo z boku."],
       ["Kluk", "Zrcadlovka s odstupem na celou postavu", "Zachyť i boty a spodní část outfitu."],
@@ -1397,7 +2233,7 @@
       ["Holka", "Záběr na celou postavu v klidném postoji", "Čistá kompozice, prostor nad hlavou."]
     ];
 
-    const EXTRA_50_POSES = [
+    const NEXT_50_POSES = [
       ["Pár", "Společné vázání tkaniček na schodech", "Jeden sedí, druhý klečí nebo stojí vedle."],
       ["Pár", "Sdílení jedněch sluchátek při chůzi", "Každý jedno sluchátko, pohled do strany."],
       ["Pár", "Opření o bok auta při západu slunce", "Teplé boční světlo, celé postavy i nohy."],
@@ -1450,7 +2286,34 @@
       ["Město", "Záběr na celé postavy z větší vzdálenosti", "Klidný prostor kolem postav na 1x."]
     ];
 
-    const ALL_POSES = [...BASE_POSES, ...EXTRA_50_POSES].map((item, idx) => {
+    const PLUS_200_POSES = (() => {
+      const cats = ["Pár", "Kluk", "Holka", "Město", "Fitko", "Motorka"];
+      const scenes = [
+        "u výkladní skříně", "na točitém schodišti", "v podchodu", "u nádražního peronu",
+        "na střešním parkovišti", "pod pouliční lampou", "u betonové zdi", "na dřevěné lávce",
+        "v úzké uličce", "na kamenné zídce", "u zábradlí mostu", "před výtahem",
+        "v ranní mlze", "v podvečerním stínu", "u skleněné fasády", "na schodech metra",
+        "u kovové brány", "v parku u stromů", "na okraji hřiště", "u zrcadla na chodbě"
+      ];
+      const actions = [
+        "s lehkým otočením hlavy", "s rukama v kapsách", "s pohledem přes rameno",
+        "v klidném kroku vpřed", "s opřením o jednu nohu", "s uvolněným úsměvem",
+        "se zamyšleným pohledem", "s dynamickým postojem", "s rukou u límce / zipu",
+        "s odstupem na celou postavu"
+      ];
+      const out = [];
+      for (let i = 0; i < 200; i++) {
+        const cat = cats[i % cats.length];
+        const sc = scenes[i % scenes.length];
+        const ac = actions[Math.floor(i / scenes.length) % actions.length];
+        const title = `${cat === "Pár" ? "Společný záběr" : "Momentka"} ${sc} ${ac}`;
+        const tip = `Záběr ${sc} ${ac} — hlídej rovnováhu a přirozené světlo.`;
+        out.push([cat, title, tip]);
+      }
+      return out;
+    })();
+
+    const ALL_POSES = [...BASE_POSES, ...NEXT_50_POSES, ...PLUS_200_POSES].map((item, idx) => {
       const num = idx + 1;
       const slug = `p${String(num).padStart(3, "0")}`;
       return {
@@ -1462,53 +2325,108 @@
       };
     });
 
-    const STORAGE_KEY = "pozovac_app_state_v3";
+    const TUTORIAL_STEPS = [
+      {
+        title: "Nápady, sbírky a Póza dne",
+        where: "Spodní lišta → Nápady (💡)",
+        desc: "Nahoře najdeš Pózu dne, která se mění o půlnoci. Můžeš filtrovat podle počtu lidí, sbírek nebo kategorií, řadit pózy (#1–#350) a ukládat si vlastní poznámky."
+      },
+      {
+        title: "Kamera, série snímků a jemný zoom",
+        where: "Spodní lišta → Kamera (📷)",
+        desc: "Zapni kameru nebo nahraj fotku na pozadí, nastav sérii 1x / 3x / 5x, jemný zoom posuvníkem, otočení nebo zrcadlení šablony, světlo a zmáčkni CVAK."
+      },
+      {
+        title: "Přátelé a sdílení ID",
+        where: "Spodní lišta → Přátelé (👥)",
+        desc: "Uvidíš zde své 8místné ID přítele, přidáš nové kontakty a můžeš jim posílat tipy na pózy."
+      },
+      {
+        title: "Profil, náhled a stahování fotek",
+        where: "Spodní lišta → Profil (👤)",
+        desc: "Upravíš profil, bio a údaje, zobrazíš si fotky ve zvětšeném náhledu, označíš nejlepší záběry a stáhneš je jako JPG."
+      },
+      {
+        title: "Nastavení, heslo a správa účtu",
+        where: "Spodní lišta → Nastavení (⚙)",
+        desc: "Najdeš tu nastavení motivu, kamery, zálohy JSON i obnovení hesla a rychlou správu účtu."
+      }
+    ];
+
+    const STORAGE_KEY = "posedrop_app_state_v11";
 
     function generate8DigitId() {
       return String(Math.floor(10000000 + Math.random() * 90000000));
     }
 
+    async function hashPassword(password, salt) {
+      const enc = new TextEncoder();
+      const buf = await crypto.subtle.digest("SHA-256", enc.encode(`${salt}:${password}`));
+      return Array.from(new Uint8Array(buf))
+        .map((b) => b.toString(16).padStart(2, "0"))
+        .join("");
+    }
+
     const defaultSettings = {
-      theme: "dark",
-      accent: "coral",
+      theme: "mono-dark",
       lang: "cs",
       fontScale: 1,
       showDailyBanner: true,
       showPoseNumbers: true,
       compactGrid: false,
       openEditorAfterShot: true,
-      defaultRatio: "3/4",
+      defaultRatio: "1/1",
       defaultTimer: 3,
-      defaultOpacity: 65,
-      defaultOverlay: true,
+      defaultOpacity: 75,
       defaultGrid: false,
       defaultMirror: false,
       voiceCoach: true,
       preferredFacing: "environment",
       autoPublicPhoto: true,
       confirmDelete: true,
-      photoQuality: 0.85
+      photoQuality: 0.85,
+      allowFriendTips: true,
+      defaultFriendNote: "Přidáno ručně",
+      defaultCategory: "Vše",
+      dailyShowTip: true,
+      showPhotoMeta: true,
+      defaultBrightness: 100,
+      showToasts: true,
+      silentMode: false,
+      keyboardShortcuts: true,
+      storageWarn: true,
+      highContrast: false,
+      backendUrl: ""
     };
 
     const defaultState = {
+      authCompleted: false,
+      currentUser: null,
+      usersDb: [],
       profile: {
         id: generate8DigitId(),
         name: "Martin",
-        bio: "150 póz • Street, Auto & Pár",
+        gender: "",
+        age: "",
+        phone: "",
+        email: "",
+        bio: "350 póz • Černobílý režim",
         avatarUrl: "",
         publicProfile: true
       },
       settings: { ...defaultSettings },
       favorites: [1, 2, 15, 20],
-      friends: [
-        { id: "48291034", name: "Kuba", note: "Připraven na fotky u auta" }
-      ],
-      photos: []
+      collections: ["Rande", "Auto", "Večer"],
+      poseCollections: {},
+      friends: [],
+      photos: [],
+      poseNotes: {},
+      quickNotes: []
     };
 
     function loadState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("posedrop_app_state_v10");
         if (!raw) return structuredClone(defaultState);
         const parsed = JSON.parse(raw);
         const merged = {
@@ -1517,8 +2435,13 @@
           profile: { ...defaultState.profile, ...(parsed.profile || {}) },
           settings: { ...defaultSettings, ...(parsed.settings || {}) },
           favorites: Array.isArray(parsed.favorites) ? parsed.favorites : defaultState.favorites,
-          friends: Array.isArray(parsed.friends) ? parsed.friends : defaultState.friends,
-          photos: Array.isArray(parsed.photos) ? parsed.photos : []
+          collections: Array.isArray(parsed.collections) && parsed.collections.length ? parsed.collections : structuredClone(defaultState.collections),
+          poseCollections: parsed.poseCollections && typeof parsed.poseCollections === "object" ? parsed.poseCollections : {},
+          friends: Array.isArray(parsed.friends) ? parsed.friends : [],
+          photos: Array.isArray(parsed.photos) ? parsed.photos : [],
+          usersDb: Array.isArray(parsed.usersDb) ? parsed.usersDb : [],
+          poseNotes: parsed.poseNotes && typeof parsed.poseNotes === "object" ? parsed.poseNotes : {},
+          quickNotes: Array.isArray(parsed.quickNotes) ? parsed.quickNotes : []
         };
         if (!merged.profile.id) merged.profile.id = generate8DigitId();
         return merged;
@@ -1529,19 +2452,30 @@
 
     let state = loadState();
     let activeTab = "ideas";
-    let activeCategory = "Vše";
+    let tabHistory = ["ideas"];
+    let activeCategory = state.settings.defaultCategory || "Vše";
+    let peopleFilter = "all";
+    let collectionFilter = "all";
+    let sortMode = "num-asc";
     let searchQuery = "";
+    let galleryFilter = "all";
     let selectedPoseId = 1;
     let modalPoseId = 1;
+    let lightboxPhotoId = null;
     let camStream = null;
     let camFacingMode = state.settings.preferredFacing || "environment";
     let camZoom = 1;
-    let overlayVisible = state.settings.defaultOverlay;
+    let overlayMode = "transparent";
     let overlayMirrored = state.settings.defaultMirror;
+    let overlayRotateDeg = 0;
     let gridVisible = state.settings.defaultGrid;
+    let lightColor = "none";
     let isCountingDown = false;
+    let generatedRegCode = "";
+    let generatedResetCode = "";
+    let regStep = 1;
+    let tutorialStepIndex = 0;
 
-    // Editor po vyfocení
     let pendingPhotoDraft = null;
     let editRotateDeg = 0;
 
@@ -1551,15 +2485,138 @@
       } catch {
         showToast("Úložiště je plné – zkus smazat starší fotky.");
       }
+      renderSavedAccountsList();
       updateStorageStats();
+      renderBadges();
     }
 
     function showToast(msg) {
+      if (!state.settings.showToasts) return;
       const el = document.getElementById("toast");
       el.textContent = msg;
       el.classList.add("show");
       clearTimeout(showToast._t);
       showToast._t = setTimeout(() => el.classList.remove("show"), 2200);
+    }
+
+    function renderTutorialStep() {
+      const total = TUTORIAL_STEPS.length;
+      const idx = Math.max(0, Math.min(total - 1, tutorialStepIndex));
+      const step = TUTORIAL_STEPS[idx];
+
+      document.getElementById("tutorialStepCounter").textContent = `Krok ${idx + 1} z ${total}`;
+      document.getElementById("tutorialStepTitle").textContent = step.title;
+      document.getElementById("tutorialLocationText").textContent = step.where;
+      document.getElementById("tutorialDescText").textContent = step.desc;
+
+      const dotsWrap = document.getElementById("tutorialDots");
+      dotsWrap.innerHTML = "";
+      for (let i = 0; i < total; i++) {
+        const d = document.createElement("span");
+        d.className = "tutorial-dot" + (i === idx ? " active" : "");
+        dotsWrap.appendChild(d);
+      }
+
+      document.getElementById("btnTutorialPrev").disabled = idx === 0;
+      document.getElementById("btnTutorialPrev").style.opacity = idx === 0 ? "0.45" : "1";
+      document.getElementById("btnTutorialNext").textContent =
+        idx === total - 1 ? "Dokončit tutoriál ✓" : "Další krok ›";
+    }
+
+    function openTutorial(startIndex = 0) {
+      tutorialStepIndex = startIndex;
+      renderTutorialStep();
+      document.getElementById("tutorialOverlay").classList.add("open");
+    }
+
+    function closeTutorial() {
+      document.getElementById("tutorialOverlay").classList.remove("open");
+    }
+
+    function formatFullPhone() {
+      const prefix = document.getElementById("regPhonePrefix").value;
+      const rawPhone = document.getElementById("regPhone").value.trim();
+      const cleanBody = rawPhone.replace(/^(\+420|\+421|00420|00421)\s*/g, "").trim();
+      return cleanBody ? `${prefix} ${cleanBody}` : "";
+    }
+
+    function setRegStep(stepNum) {
+      regStep = stepNum;
+      document.getElementById("regStep1").style.display = stepNum === 1 ? "grid" : "none";
+      document.getElementById("regStep2").style.display = stepNum === 2 ? "grid" : "none";
+      document.getElementById("regStep3").style.display = stepNum === 3 ? "grid" : "none";
+
+      const labels = {
+        1: "Krok 1 z 3 • Údaje a volba kódu",
+        2: "Krok 2 z 3 • Potvrzení kódu",
+        3: "Krok 3 z 3 • Nastavení hesla a uložení"
+      };
+      document.getElementById("authStepIndicator").textContent = labels[stepNum] || labels[1];
+    }
+
+    function openAuthOverlay(mode = "register") {
+      closeTutorial();
+      renderSavedAccountsList();
+      document.getElementById("authOverlay").classList.add("open");
+      if (mode === "login") {
+        document.getElementById("authTabLogin").click();
+      } else {
+        setRegStep(1);
+        document.getElementById("authTabRegister").click();
+      }
+    }
+
+    function closeAuthOverlay() {
+      document.getElementById("authOverlay").classList.remove("open");
+    }
+
+    function issueVerificationCode() {
+      const ch = document.getElementById("regChannel").value;
+      const email = document.getElementById("regEmail").value.trim();
+      const fullPhone = formatFullPhone();
+      if (ch === "email" && !email) {
+        showToast("Zadej e-mail nebo přepni volbu na telefon");
+        return false;
+      }
+      if (ch === "phone" && !fullPhone) {
+        showToast("Zadej telefonní číslo");
+        return false;
+      }
+      generatedRegCode = String(Math.floor(100000 + Math.random() * 900000));
+      document.getElementById("regCodeHint").style.display = "flex";
+      document.getElementById("regCodeText").textContent = `Vygenerovaný kód: ${generatedRegCode}`;
+      document.getElementById("regCodeTargetDesc").textContent =
+        ch === "email"
+          ? `Kód pro registraci (${email}) – opiš ho nebo klikni na Vyplnit:`
+          : `Kód pro registraci (${fullPhone}) – opiš ho nebo klikni na Vyplnit:`;
+      return true;
+    }
+
+    function renderSavedAccountsList() {
+      const block = document.getElementById("savedAccountsBlock");
+      const list = document.getElementById("savedAccountsList");
+      const dbLine = document.getElementById("dbAccountsCountLine");
+      if (dbLine) {
+        dbLine.textContent = `Lokální databáze účtů (${state.usersDb.length} uložených)`;
+      }
+      if (!block || !list) return;
+      if (!state.usersDb.length) {
+        block.style.display = "none";
+        return;
+      }
+      block.style.display = "block";
+      list.innerHTML = "";
+      state.usersDb.forEach((u) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "saved-account-btn";
+        btn.innerHTML = `<span><strong>${u.name}</strong> <span class="muted">${u.phone || u.email || ""}</span></span><span class="muted">Vyplnit</span>`;
+        btn.onclick = () => {
+          document.getElementById("loginIdentifier").value = u.phone || u.email || u.name;
+          document.getElementById("loginPassword").focus();
+        };
+        list.appendChild(btn);
+      });
     }
 
     function getMidnightDailyPose() {
@@ -1580,7 +2637,9 @@
       banner.style.display = state.settings.showDailyBanner ? "flex" : "none";
       const { pose, countdown } = getMidnightDailyPose();
       document.getElementById("dailyPoseTitle").textContent = `#${pose.id} • ${pose.title}`;
-      document.getElementById("dailyPoseMeta").textContent = `${pose.category} — ${pose.tip}`;
+      document.getElementById("dailyPoseMeta").textContent = state.settings.dailyShowTip
+        ? `${pose.category} — ${pose.tip}`
+        : pose.category;
       document.getElementById("dailyCountdown").textContent =
         state.settings.lang === "en" ? `Next in ${countdown}` : `Další za ${countdown}`;
       document.getElementById("btnUseDailyPose").onclick = () => openPoseInCamera(pose.id);
@@ -1614,7 +2673,7 @@
       cleanPlaceholder.style.gap = "4px";
       cleanPlaceholder.style.color = "var(--muted)";
       cleanPlaceholder.innerHTML = `
-        <span style="font-size:0.76rem;font-weight:600;color:var(--accent-2);">#${pose.id} • ${pose.category}</span>
+        <span style="font-size:0.74rem;font-weight:700;letter-spacing:0.04em;color:var(--text);">#${pose.id} • ${pose.category}</span>
         <span style="font-size:0.72rem;padding:0 10px;text-align:center;">${pose.title}</span>
       `;
 
@@ -1625,6 +2684,30 @@
 
       wrap.appendChild(img);
       return wrap;
+    }
+
+    function getShotCountsByPose() {
+      const map = {};
+      state.photos.forEach((ph) => {
+        if (ph.poseId) map[ph.poseId] = (map[ph.poseId] || 0) + 1;
+      });
+      return map;
+    }
+
+    function renderCollectionSelects() {
+      const filterSel = document.getElementById("poseCollectionFilter");
+      const modalSel = document.getElementById("modalPoseCollectionSelect");
+      if (filterSel) {
+        filterSel.innerHTML = `<option value="all">Sbírka: Vše</option>` +
+          state.collections.map((c) => `<option value="${c}">${c}</option>`).join("");
+        filterSel.value = collectionFilter;
+      }
+      if (modalSel) {
+        const currentCol = state.poseCollections[modalPoseId] || "";
+        modalSel.innerHTML = `<option value="">Bez sbírky...</option>` +
+          state.collections.map((c) => `<option value="${c}">${c}</option>`).join("");
+        modalSel.value = currentCol;
+      }
     }
 
     function renderChips() {
@@ -1647,12 +2730,21 @@
 
     function renderPoseGrid() {
       const grid = document.getElementById("poseGrid");
-      grid.style.gap = state.settings.compactGrid ? "7px" : "12px";
+      grid.style.gap = state.settings.compactGrid ? "6px" : "10px";
+
+      const shotCounts = getShotCountsByPose();
+      const uniqueShotCount = Object.keys(shotCounts).length;
+      const sumEl = document.getElementById("poseProgressSummary");
+      if (sumEl) sumEl.textContent = `Vyfoceno póz: ${uniqueShotCount} / ${ALL_POSES.length}`;
 
       const q = searchQuery.trim().toLowerCase().replace(/^#/, "");
-      const filtered = ALL_POSES.filter((p) => {
+      let filtered = ALL_POSES.filter((p) => {
         if (activeCategory === "Oblíbené" && !state.favorites.includes(p.id)) return false;
         if (activeCategory !== "Vše" && activeCategory !== "Oblíbené" && p.category !== activeCategory) return false;
+        if (peopleFilter === "couple" && p.category !== "Pár") return false;
+        if (peopleFilter === "solo" && p.category === "Pár") return false;
+        if (collectionFilter !== "all" && state.poseCollections[p.id] !== collectionFilter) return false;
+        if (sortMode === "noted" && !state.poseNotes[p.id]) return false;
         if (!q) return true;
         return (
           String(p.id) === q ||
@@ -1661,6 +2753,10 @@
           p.tip.toLowerCase().includes(q)
         );
       });
+
+      if (sortMode === "num-desc") filtered = [...filtered].reverse();
+      if (sortMode === "unshot") filtered.sort((a, b) => (shotCounts[a.id] ? 1 : 0) - (shotCounts[b.id] ? 1 : 0) || a.id - b.id);
+      if (sortMode === "random") filtered.sort(() => Math.random() - 0.5);
 
       grid.innerHTML = "";
       if (!filtered.length) {
@@ -1684,6 +2780,13 @@
           preview.appendChild(badge);
         }
 
+        if (shotCounts[pose.id]) {
+          const doneTag = document.createElement("span");
+          doneTag.className = "pose-done-tag";
+          doneTag.textContent = `✓ ${shotCounts[pose.id]}x`;
+          preview.appendChild(doneTag);
+        }
+
         const favBtn = document.createElement("button");
         favBtn.type = "button";
         favBtn.className = "pose-fav-btn" + (isFav ? " active" : "");
@@ -1698,9 +2801,11 @@
 
         const body = document.createElement("div");
         body.className = "pose-body";
+        const colName = state.poseCollections[pose.id] ? ` • [${state.poseCollections[pose.id]}]` : "";
+        const noteText = state.poseNotes[pose.id] ? ` • 📝 ${state.poseNotes[pose.id]}` : "";
         body.innerHTML = `
           <div class="pose-title">${pose.title}</div>
-          <div class="pose-cat">${pose.category}</div>
+          <div class="pose-cat">${pose.category}${colName}${noteText}</div>
         `;
         body.querySelector(".pose-title").onclick = () => openPoseModal(pose.id);
 
@@ -1746,6 +2851,8 @@
       box.innerHTML = "";
       box.appendChild(createPoseVisual(pose, true));
       document.getElementById("modalPoseTip").textContent = `${pose.category}: ${pose.tip}`;
+      document.getElementById("modalPoseNoteInput").value = state.poseNotes[pose.id] || "";
+      renderCollectionSelects();
       updateModalFavState();
       document.getElementById("poseModal").classList.add("open");
     }
@@ -1763,12 +2870,91 @@
       updateCameraOverlay();
     }
 
-    function applyCameraZoom() {
+    function generatePlan3Poses() {
+      const env = document.getElementById("planEnvSelect")?.value || "any";
+      const box = document.getElementById("generatedPlanBox");
+      const picks = [];
+      const basePool = env === "any" ? [...ALL_POSES] : ALL_POSES.filter((p) => p.category === env);
+      const pool = basePool.length >= 3 ? basePool : [...ALL_POSES];
+
+      for (let i = 0; i < 3 && pool.length; i++) {
+        const idx = Math.floor(Math.random() * pool.length);
+        picks.push(pool.splice(idx, 1)[0]);
+      }
+      box.style.display = "grid";
+      box.innerHTML = picks
+        .map(
+          (p, i) => `
+          <div class="card" style="background:var(--surface-2);padding:10px;display:flex;align-items:center;justify-content:space-between;gap:8px;">
+            <div>
+              <strong style="font-size:0.86rem;">${i + 1}. #${p.id} ${p.title}</strong>
+              <div class="muted" style="font-size:0.75rem;">${p.category} • ${p.tip}</div>
+            </div>
+            <button type="button" class="pill-btn btn-primary" data-plan-pose="${p.id}">📷</button>
+          </div>`
+        )
+        .join("");
+      box.querySelectorAll("[data-plan-pose]").forEach((btn) => {
+        btn.onclick = () => openPoseInCamera(Number(btn.dataset.planPose));
+      });
+    }
+
+    function renderQuickNotes() {
+      const list = document.getElementById("quickNotesList");
+      list.innerHTML = "";
+      if (!state.quickNotes.length) {
+        list.innerHTML = `<div class="muted" style="font-size:0.8rem;">Zatím žádné poznámky.</div>`;
+        return;
+      }
+      state.quickNotes.forEach((n, idx) => {
+        const row = document.createElement("div");
+        row.className = "card";
+        row.style.background = "var(--surface-2)";
+        row.style.padding = "9px 12px";
+        row.style.display = "flex";
+        row.style.justifyContent = "space-between";
+        row.style.alignItems = "center";
+        row.style.gap = "8px";
+        row.innerHTML = `<span style="font-size:0.84rem;">${n}</span><button type="button" class="pill-btn btn-danger" style="padding:4px 8px;">✕</button>`;
+        row.querySelector("button").onclick = () => {
+          state.quickNotes.splice(idx, 1);
+          saveState();
+          renderQuickNotes();
+        };
+        list.appendChild(row);
+      });
+    }
+
+    function setZoomValue(val) {
+      camZoom = Math.max(0.5, Math.min(2.5, Number(val) || 1));
+      const slider = document.getElementById("zoomSlider");
+      const label = document.getElementById("zoomSliderVal");
+      if (slider) slider.value = String(camZoom);
+      if (label) label.textContent = `${camZoom.toFixed(1)}x`;
+
+      document.querySelectorAll(".zoom-btn").forEach((b) => {
+        b.classList.toggle("active", Math.abs(Number(b.dataset.zoom) - camZoom) < 0.05);
+      });
+
       const video = document.getElementById("camVideo");
       const bgImg = document.getElementById("camBgPhoto");
       const mirrorFactor = camFacingMode === "user" ? -1 : 1;
       video.style.transform = `scale(${camZoom}) scaleX(${mirrorFactor})`;
       bgImg.style.transform = `scale(${camZoom})`;
+    }
+
+    function applyCameraZoom() {
+      setZoomValue(camZoom);
+    }
+
+    function applyLightTint() {
+      const tint = document.getElementById("camLightTint");
+      if (!lightColor || lightColor === "none") {
+        tint.style.opacity = "0";
+        return;
+      }
+      tint.style.background = lightColor;
+      tint.style.opacity = "0.28";
     }
 
     function setCameraBgFile(file) {
@@ -1778,25 +2964,34 @@
         const bgImg = document.getElementById("camBgPhoto");
         bgImg.src = String(reader.result || "");
         bgImg.style.display = "block";
-        showToast("Pozadí fotky načteno");
+        showToast("Fotka na pozadí načtena");
       };
       reader.readAsDataURL(file);
     }
 
     function updateCameraOverlay() {
       const pose = ALL_POSES.find((p) => p.id === selectedPoseId) || ALL_POSES[0];
+      document.getElementById("camActivePoseLabel").textContent = `#${pose.id} • ${pose.title}`;
+
       const op = Number(document.getElementById("overlayOpacity").value) / 100;
-      const sc = Number(document.getElementById("overlayScale").value) / 100;
       document.getElementById("overlayOpacityVal").textContent = `${Math.round(op * 100)}%`;
-      document.getElementById("overlayScaleVal").textContent = `${Math.round(sc * 100)}%`;
 
       const layer = document.getElementById("camOverlayLayer");
       layer.innerHTML = "";
-      layer.style.display = overlayVisible ? "flex" : "none";
-      layer.style.opacity = String(op);
+
+      if (overlayMode === "off") {
+        layer.style.display = "none";
+        return;
+      }
+
+      layer.style.display = "flex";
+      layer.style.opacity = overlayMode === "outline" ? String(Math.min(1, op * 0.85)) : String(op);
 
       const vis = createPoseVisual(pose, false);
-      vis.style.transform = `scale(${sc}) scaleX(${overlayMirrored ? -1 : 1})`;
+      vis.style.transform = `scaleX(${overlayMirrored ? -1 : 1}) rotate(${overlayRotateDeg}deg)`;
+      if (overlayMode === "outline") {
+        vis.style.filter = "grayscale(1) contrast(1.5) drop-shadow(0 0 2px rgba(255,255,255,0.75))";
+      }
       layer.appendChild(vis);
     }
 
@@ -1815,12 +3010,12 @@
         applyCameraZoom();
         showToast("Kamera zapnuta");
       } catch {
-        showToast("Kamera není dostupná – můžeš použít Pozadí.");
+        showToast("Kamera není dostupná – můžeš použít Fotku na pozadí.");
       }
     }
 
     function beep(freq = 660, durationMs = 110) {
-      if (!state.settings.voiceCoach) return;
+      if (!state.settings.voiceCoach || state.settings.silentMode) return;
       try {
         const ctx = new (window.AudioContext || window.webkitAudioContext)();
         const osc = ctx.createOscillator();
@@ -1840,9 +3035,10 @@
     function savePhotoDirect(draft) {
       const q = Number(state.settings.photoQuality) || 0.85;
       state.photos.unshift({
-        id: Date.now(),
+        id: Date.now() + Math.floor(Math.random() * 1000),
         poseId: draft.poseId,
         title: draft.title,
+        starred: false,
         createdAt: new Date().toLocaleString(),
         isPublic: Boolean(state.settings.autoPublicPhoto),
         dataUrl: draft.canvas.toDataURL("image/jpeg", q)
@@ -1850,6 +3046,7 @@
       saveState();
       renderPhotos();
       updateProfileStats();
+      renderPoseGrid();
       showToast(`Uloženo: ${draft.title}`);
     }
 
@@ -1870,7 +3067,8 @@
     function openPhotoEditor(draft) {
       pendingPhotoDraft = draft;
       editRotateDeg = 0;
-      document.getElementById("editBrightness").value = "100";
+      const initB = String(state.settings.defaultBrightness || 100);
+      document.getElementById("editBrightness").value = initB;
       document.getElementById("editContrast").value = "100";
       document.getElementById("editSaturate").value = "100";
       document.getElementById("editorPreviewImg").src = draft.canvas.toDataURL("image/jpeg", 0.9);
@@ -1907,48 +3105,73 @@
       pendingPhotoDraft = null;
     }
 
+    function makeFrameDraft(shotIndex, totalShots) {
+      beep(920, 120);
+      const video = document.getElementById("camVideo");
+      const bgImg = document.getElementById("camBgPhoto");
+      const canvas = document.createElement("canvas");
+      canvas.width = 800;
+      canvas.height = 800;
+      const ctx = canvas.getContext("2d");
+
+      if (video.srcObject && video.readyState >= 2) {
+        ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+      } else if (bgImg.style.display !== "none" && bgImg.src) {
+        ctx.drawImage(bgImg, 0, 0, canvas.width, canvas.height);
+      } else {
+        ctx.fillStyle = "#161616";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = "#f5f5f5";
+        ctx.font = "bold 24px sans-serif";
+        ctx.fillText(`Póza #${selectedPoseId}`, 32, 60);
+      }
+
+      if (lightColor && lightColor !== "none") {
+        ctx.fillStyle = lightColor;
+        ctx.globalAlpha = 0.22;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.globalAlpha = 1;
+      }
+
+      const pose = ALL_POSES.find((p) => p.id === selectedPoseId) || ALL_POSES[0];
+      const suffix = totalShots > 1 ? ` (${shotIndex + 1}/${totalShots})` : "";
+      return {
+        poseId: pose.id,
+        title: `#${pose.id} ${pose.title}${suffix}`,
+        canvas
+      };
+    }
+
+    function runBurstCapture() {
+      const burstCount = Number(document.getElementById("camBurstSelect")?.value) || 1;
+      if (burstCount <= 1) {
+        const draft = makeFrameDraft(0, 1);
+        if (state.settings.openEditorAfterShot) openPhotoEditor(draft);
+        else savePhotoDirect(draft);
+        return;
+      }
+
+      let done = 0;
+      const takeNext = () => {
+        const draft = makeFrameDraft(done, burstCount);
+        savePhotoDirect(draft);
+        done += 1;
+        if (done < burstCount) {
+          setTimeout(takeNext, 350);
+        } else {
+          showToast(`Série ${burstCount} snímků uložena do galerie`);
+        }
+      };
+      takeNext();
+    }
+
     function triggerShutter() {
       if (isCountingDown) return;
       const sec = Number(document.getElementById("camTimerSelect").value) || 0;
       const cdEl = document.getElementById("camCountdown");
 
-      const capture = () => {
-        beep(920, 140);
-        const video = document.getElementById("camVideo");
-        const bgImg = document.getElementById("camBgPhoto");
-        const canvas = document.createElement("canvas");
-        canvas.width = 600;
-        canvas.height = 800;
-        const ctx = canvas.getContext("2d");
-
-        if (video.srcObject && video.readyState >= 2) {
-          ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
-        } else if (bgImg.style.display !== "none" && bgImg.src) {
-          ctx.drawImage(bgImg, 0, 0, canvas.width, canvas.height);
-        } else {
-          ctx.fillStyle = "#221c18";
-          ctx.fillRect(0, 0, canvas.width, canvas.height);
-          ctx.fillStyle = "#f6efe8";
-          ctx.font = "bold 24px sans-serif";
-          ctx.fillText(`Póza #${selectedPoseId}`, 32, 60);
-        }
-
-        const pose = ALL_POSES.find((p) => p.id === selectedPoseId) || ALL_POSES[0];
-        const draft = {
-          poseId: pose.id,
-          title: `#${pose.id} ${pose.title}`,
-          canvas
-        };
-
-        if (state.settings.openEditorAfterShot) {
-          openPhotoEditor(draft);
-        } else {
-          savePhotoDirect(draft);
-        }
-      };
-
       if (sec <= 0) {
-        capture();
+        runBurstCapture();
         return;
       }
 
@@ -1967,7 +3190,7 @@
           clearInterval(timer);
           cdEl.classList.remove("active");
           isCountingDown = false;
-          capture();
+          runBurstCapture();
         }
       }, 1000);
     }
@@ -1978,7 +3201,7 @@
       const list = document.getElementById("friendsList");
       list.innerHTML = "";
       if (!state.friends.length) {
-        list.innerHTML = `<div class="card muted">Zatím tu nemáš žádné přátele.</div>`;
+        list.innerHTML = `<div class="card muted">Zatím tu nikdo není. Přidej přítele ručně podle jména nebo ID.</div>`;
         return;
       }
       state.friends.forEach((f, idx) => {
@@ -1998,6 +3221,10 @@
         `;
         const btns = card.querySelectorAll("button");
         btns[0].onclick = () => {
+          if (!state.settings.allowFriendTips) {
+            showToast("Sdílení tipů přátelům je v nastavení vypnuté");
+            return;
+          }
           const { pose } = getMidnightDailyPose();
           showToast(`Posláno ${f.name}: #${pose.id} ${pose.title}`);
         };
@@ -2028,43 +3255,124 @@
       document.getElementById("statFriends").textContent = String(state.friends.length);
     }
 
+    function downloadPhotoItem(ph) {
+      const a = document.createElement("a");
+      a.href = ph.dataUrl;
+      a.download = `posedrop-${ph.poseId || "foto"}-${ph.id}.jpg`;
+      a.click();
+      showToast("Fotka stažena");
+    }
+
+    function openPhotoLightbox(photoId) {
+      const ph = state.photos.find((p) => p.id === photoId);
+      if (!ph) return;
+      lightboxPhotoId = ph.id;
+      document.getElementById("lightboxTitle").textContent = ph.title;
+      document.getElementById("lightboxImg").src = ph.dataUrl;
+      document.getElementById("lightboxMeta").textContent = `${ph.createdAt} • ${ph.isPublic ? "Veřejná" : "Soukromá"}`;
+      document.getElementById("btnLightboxToggleStar").textContent = ph.starred ? "★ V nejlepších" : "☆ Označit nejlepší";
+      document.getElementById("photoLightboxModal").classList.add("open");
+    }
+
     function renderPhotos() {
       const grid = document.getElementById("photoGrid");
       document.getElementById("photoCount").textContent = String(state.photos.length);
       grid.innerHTML = "";
-      if (!state.photos.length) {
-        grid.innerHTML = `<p class="muted">Zatím tu nejsou žádné vyfocené snímky.</p>`;
+
+      const list = state.photos.filter((ph) => {
+        if (galleryFilter === "top") return Boolean(ph.starred);
+        if (galleryFilter === "public") return Boolean(ph.isPublic);
+        if (galleryFilter === "private") return !ph.isPublic;
+        return true;
+      });
+
+      if (!list.length) {
+        grid.innerHTML = `<p class="muted">Žádné snímky pro vybraný filtr.</p>`;
         return;
       }
-      state.photos.forEach((ph, idx) => {
+      list.forEach((ph) => {
+        const realIdx = state.photos.findIndex((x) => x.id === ph.id);
         const tile = document.createElement("div");
         tile.className = "photo-tile";
+        const metaLine = state.settings.showPhotoMeta
+          ? `<span class="muted">${ph.createdAt} • ${ph.isPublic ? "Veřejná" : "Soukromá"}</span>`
+          : "";
         tile.innerHTML = `
           <img src="${ph.dataUrl}" alt="${ph.title}" />
           <div class="photo-tile-meta">
-            <strong>${ph.title}</strong>
-            <span class="muted">${ph.createdAt} • ${ph.isPublic ? "Veřejná" : "Soukromá"}</span>
-            <button class="btn-danger" type="button" style="padding:5px 8px;">Smazat</button>
+            <strong>${ph.starred ? "★ " : ""}${ph.title}</strong>
+            ${metaLine}
+            <div class="row-gap">
+              <button class="pill-btn" type="button" style="flex:1;padding:5px 8px;">⬇ Stáhnout</button>
+              <button class="btn-danger" type="button" style="padding:5px 8px;">Smazat</button>
+            </div>
           </div>
         `;
-        tile.querySelector("button").onclick = () => {
+        tile.querySelector("img").onclick = () => openPhotoLightbox(ph.id);
+        const btns = tile.querySelectorAll("button");
+        btns[0].onclick = () => downloadPhotoItem(ph);
+        btns[1].onclick = () => {
           if (state.settings.confirmDelete && !confirm("Smazat tuto fotku?")) return;
-          state.photos.splice(idx, 1);
+          if (realIdx >= 0) state.photos.splice(realIdx, 1);
           saveState();
           renderPhotos();
           updateProfileStats();
+          renderPoseGrid();
         };
         grid.appendChild(tile);
       });
     }
 
+    function renderBadges() {
+      const el = document.getElementById("badgesList");
+      if (!el) return;
+      const uniquePoses = new Set(state.photos.map((p) => p.poseId)).size;
+      const items = [
+        { name: "První snímek", ok: state.photos.length >= 1 },
+        { name: "10 fotek", ok: state.photos.length >= 10 },
+        { name: "10 různých póz", ok: uniquePoses >= 10 },
+        { name: "První přítel", ok: state.friends.length >= 1 },
+        { name: "Účet v databázi", ok: Boolean(state.usersDb.length > 0 || state.currentUser) }
+      ];
+      el.innerHTML = items
+        .map((b) => `<div>${b.ok ? "✓" : "○"} <strong>${b.name}</strong> <span class="muted">(${b.ok ? "splněno" : "zatím nesplněno"})</span></div>`)
+        .join("");
+    }
+
+    function syncProfileInputs() {
+      document.getElementById("editProfileName").value = state.profile.name || "";
+      document.getElementById("editProfileGender").value = state.profile.gender || "";
+      document.getElementById("editProfileAge").value = state.profile.age || "";
+      document.getElementById("editProfilePhone").value = state.profile.phone || "";
+      document.getElementById("editProfileEmail").value = state.profile.email || "";
+      document.getElementById("editProfileBio").value = state.profile.bio || "";
+
+      document.getElementById("subEditName").value = state.profile.name || "";
+      document.getElementById("subEditGender").value = state.profile.gender || "";
+      document.getElementById("subEditAge").value = state.profile.age || "";
+      document.getElementById("subEditPhone").value = state.profile.phone || "";
+      document.getElementById("subEditEmail").value = state.profile.email || "";
+
+      document.getElementById("profileDisplayName").textContent = state.profile.name || "Martin";
+      document.getElementById("profileDisplayBio").textContent = state.profile.bio || "";
+      const extraParts = [];
+      if (state.profile.gender) extraParts.push(state.profile.gender);
+      if (state.profile.age) extraParts.push(`${state.profile.age} let`);
+      if (state.profile.phone) extraParts.push(state.profile.phone);
+      if (state.profile.email) extraParts.push(state.profile.email);
+      document.getElementById("profileDisplayExtra").textContent = extraParts.join(" • ");
+
+      document.getElementById("accountStatusLine").textContent = state.currentUser
+        ? `Přihlášen jako: ${state.currentUser.name} (${state.currentUser.phone || state.currentUser.email || "uloženo v DB"})`
+        : "Režim: lokální profil / nepřihlášen";
+    }
+
     function applySettingsToUI() {
       document.documentElement.setAttribute("data-theme", state.settings.theme);
-      document.documentElement.setAttribute("data-accent", state.settings.accent);
       document.documentElement.style.setProperty("--font-scale", String(state.settings.fontScale || 1));
+      document.documentElement.classList.toggle("high-contrast", Boolean(state.settings.highContrast));
 
       document.getElementById("setTheme").value = state.settings.theme;
-      document.getElementById("setAccent").value = state.settings.accent;
       document.getElementById("setLang").value = state.settings.lang;
       document.getElementById("setFont").value = String(state.settings.fontScale || 1);
       document.getElementById("setShowDailyBanner").checked = Boolean(state.settings.showDailyBanner);
@@ -2075,7 +3383,6 @@
       document.getElementById("setDefaultRatio").value = state.settings.defaultRatio;
       document.getElementById("setDefaultTimer").value = String(state.settings.defaultTimer);
       document.getElementById("setDefaultOpacity").value = String(state.settings.defaultOpacity);
-      document.getElementById("setDefaultOverlay").checked = Boolean(state.settings.defaultOverlay);
       document.getElementById("setDefaultGrid").checked = Boolean(state.settings.defaultGrid);
       document.getElementById("setDefaultMirror").checked = Boolean(state.settings.defaultMirror);
       document.getElementById("setVoiceCoach").checked = Boolean(state.settings.voiceCoach);
@@ -2086,38 +3393,81 @@
       document.getElementById("setConfirmDelete").checked = Boolean(state.settings.confirmDelete);
       document.getElementById("setPhotoQuality").value = String(state.settings.photoQuality);
 
-      document.getElementById("editProfileName").value = state.profile.name;
-      document.getElementById("editProfileBio").value = state.profile.bio;
-      document.getElementById("profileDisplayName").textContent = state.profile.name;
-      document.getElementById("profileDisplayBio").textContent = state.profile.bio;
+      document.getElementById("setAllowFriendTips").checked = Boolean(state.settings.allowFriendTips);
+      document.getElementById("setDefaultFriendNote").value = state.settings.defaultFriendNote || "Přidáno ručně";
+      document.getElementById("setDefaultCategory").value = state.settings.defaultCategory || "Vše";
+      document.getElementById("setDailyShowTip").checked = Boolean(state.settings.dailyShowTip);
+      document.getElementById("setShowPhotoMeta").checked = Boolean(state.settings.showPhotoMeta);
+      document.getElementById("setDefaultBrightness").value = String(state.settings.defaultBrightness || 100);
+      document.getElementById("setShowToasts").checked = Boolean(state.settings.showToasts);
+      document.getElementById("setSilentMode").checked = Boolean(state.settings.silentMode);
+      document.getElementById("setKeyboardShortcuts").checked = Boolean(state.settings.keyboardShortcuts);
+      document.getElementById("setStorageWarn").checked = Boolean(state.settings.storageWarn);
+      document.getElementById("setHighContrast").checked = Boolean(state.settings.highContrast);
+      document.getElementById("setBackendUrl").value = state.settings.backendUrl || "";
+
       document.getElementById("profileVisibilityBadge").textContent =
         state.profile.publicProfile ? "🌐 Veřejný" : "🔒 Soukromý";
 
       const isEn = state.settings.lang === "en";
       document.getElementById("uiBrandSub").textContent = isEn
-        ? "150 poses • Midnight rotation"
-        : "150 póz • Půlnoční výměna";
+        ? "350 poses • Monochrome"
+        : "350 póz • Černobílý režim";
       document.getElementById("uiRandomBtn").textContent = isEn ? "Random" : "Náhodná";
       document.getElementById("uiCamShort").textContent = isEn ? "Camera" : "Kamera";
       document.getElementById("uiDailyLabel").textContent = isEn
         ? "Pose of the day (changes at midnight)"
         : "Póza dne (mění se o půlnoci)";
 
+      renderSavedAccountsList();
+      renderCollectionSelects();
+      syncProfileInputs();
       renderAvatar();
       updateProfileStats();
       updateDailyPoseBanner();
       renderPoseGrid();
+      renderPhotos();
       updateStorageStats();
+      renderBadges();
     }
 
     function updateStorageStats() {
       const bytes = new Blob([JSON.stringify(state)]).size;
       const kb = (bytes / 1024).toFixed(1);
       document.getElementById("storageStats").textContent =
-        `Využití lokálních dat: ${kb} KB • Uloženo fotek: ${state.photos.length} • Přátel: ${state.friends.length}`;
+        `Využití lokálních dat: ${kb} KB • Účtů v DB: ${state.usersDb.length} • Fotek: ${state.photos.length} • Přátel: ${state.friends.length}`;
+      if (state.settings.storageWarn && bytes > 4 * 1024 * 1024) {
+        showToast("Lokální úložiště se blíží limitu – doporučuji export zálohy");
+      }
     }
 
-    function switchTab(tabName) {
+    function openSettingsSubpage(subName) {
+      document.getElementById("settingsMainMenu").style.display = "none";
+      document.querySelectorAll('[id^="subpage-"]').forEach((el) => {
+        el.style.display = el.id === `subpage-${subName}` ? "block" : "none";
+      });
+    }
+
+    function closeSettingsSubpage() {
+      document.querySelectorAll('[id^="subpage-"]').forEach((el) => {
+        el.style.display = "none";
+      });
+      document.getElementById("settingsMainMenu").style.display = "block";
+    }
+
+    function applyStageRatio(val) {
+      const st = document.getElementById("camStage");
+      st.className = "cam-stage";
+      if (val === "1/1") st.classList.add("ratio-1-1");
+      if (val === "9/16") st.classList.add("ratio-9-16");
+      if (val === "3/4") st.classList.add("ratio-3-4");
+      if (val === "4/5") st.classList.add("ratio-4-5");
+    }
+
+    function switchTab(tabName, recordHistory = true) {
+      if (recordHistory && tabName !== activeTab) {
+        tabHistory.push(tabName);
+      }
       activeTab = tabName;
       document.querySelectorAll(".tab-view").forEach((el) => {
         el.classList.toggle("active", el.id === `tab-${tabName}`);
@@ -2128,13 +3478,316 @@
       if (tabName === "camera") {
         updateCameraOverlay();
         applyCameraZoom();
+        applyLightTint();
       }
       if (tabName === "friends") {
         renderFriends();
       }
+      if (tabName === "settings") {
+        closeSettingsSubpage();
+      }
     }
 
     function bindEvents() {
+      document.getElementById("btnTutorialPrev").onclick = () => {
+        if (tutorialStepIndex > 0) {
+          tutorialStepIndex -= 1;
+          renderTutorialStep();
+        }
+      };
+
+      document.getElementById("btnTutorialNext").onclick = () => {
+        if (tutorialStepIndex < TUTORIAL_STEPS.length - 1) {
+          tutorialStepIndex += 1;
+          renderTutorialStep();
+        } else {
+          closeTutorial();
+          showToast("Tutoriál dokončen");
+        }
+      };
+
+      document.getElementById("btnSkipTutorial").onclick = closeTutorial;
+      document.getElementById("btnOpenTutorialFromAbout").onclick = () => openTutorial(0);
+
+      document.getElementById("authTabRegister").onclick = () => {
+        document.getElementById("authTabRegister").classList.add("active");
+        document.getElementById("authTabLogin").classList.remove("active");
+        document.getElementById("authRegisterFlow").style.display = "block";
+        document.getElementById("authLoginForm").style.display = "none";
+        setRegStep(regStep);
+      };
+      document.getElementById("authTabLogin").onclick = () => {
+        renderSavedAccountsList();
+        document.getElementById("authTabLogin").classList.add("active");
+        document.getElementById("authTabRegister").classList.remove("active");
+        document.getElementById("authLoginForm").style.display = "grid";
+        document.getElementById("authRegisterFlow").style.display = "none";
+        document.getElementById("authStepIndicator").textContent = "Přihlášení do uloženého účtu";
+      };
+
+      document.getElementById("btnAuthSkipLocal").onclick = () => {
+        state.authCompleted = true;
+        saveState();
+        closeAuthOverlay();
+      };
+
+      document.getElementById("btnGoToCodeStep").onclick = () => {
+        const name = document.getElementById("regName").value.trim();
+        const ch = document.getElementById("regChannel").value;
+        const fullPhone = formatFullPhone();
+        const email = document.getElementById("regEmail").value.trim();
+        if (!name) {
+          showToast("Vyplň jméno nebo přezdívku");
+          return;
+        }
+        if (ch === "phone" && !fullPhone) {
+          showToast("Vyplň telefonní číslo");
+          return;
+        }
+        if (ch === "email" && !email) {
+          showToast("Vyplň e-mail");
+          return;
+        }
+        if (!issueVerificationCode()) return;
+        setRegStep(2);
+        showToast("Kód vygenerován");
+      };
+
+      document.getElementById("btnBackToStep1").onclick = () => setRegStep(1);
+      document.getElementById("btnResendCode").onclick = () => {
+        if (issueVerificationCode()) showToast("Vygenerován nový kód");
+      };
+      document.getElementById("btnFillRegCode").onclick = () => {
+        if (generatedRegCode) {
+          document.getElementById("regCodeInput").value = generatedRegCode;
+        }
+      };
+
+      document.getElementById("btnVerifyCodeAndNext").onclick = () => {
+        const entered = document.getElementById("regCodeInput").value.replace(/\s+/g, "");
+        if (!generatedRegCode || entered !== generatedRegCode) {
+          showToast("Kód nesedí – opiš ho z boxu nebo klikni na Vyplnit");
+          return;
+        }
+        setRegStep(3);
+        showToast("Kód potvrzen – nastav si heslo");
+      };
+
+      document.getElementById("btnBackToStep2").onclick = () => setRegStep(2);
+
+      document.getElementById("btnSubmitRegister").onclick = async () => {
+        const name = document.getElementById("regName").value.trim();
+        const phone = formatFullPhone();
+        const email = document.getElementById("regEmail").value.trim();
+        const pass = document.getElementById("regPassword").value;
+        const pass2 = document.getElementById("regPasswordConfirm").value;
+        const gender = document.getElementById("regGender").value;
+        const age = document.getElementById("regAge").value.trim();
+
+        if (!name) {
+          showToast("Chybí jméno");
+          return;
+        }
+        if (pass.length < 6 || pass !== pass2) {
+          showToast("Heslo musí mít alespoň 6 znaků a shodovat se");
+          return;
+        }
+
+        const salt = generate8DigitId();
+        const pwHash = await hashPassword(pass, salt);
+        const existingIdx = state.usersDb.findIndex(
+          (u) =>
+            u.name.toLowerCase() === name.toLowerCase() ||
+            (phone && u.phone === phone) ||
+            (email && u.email.toLowerCase() === email.toLowerCase())
+        );
+        const accountId = existingIdx >= 0 ? state.usersDb[existingIdx].id : generate8DigitId();
+        const userRecord = {
+          id: accountId,
+          name,
+          phone,
+          email,
+          gender,
+          age,
+          salt,
+          pwHash,
+          tutorialSeen: false
+        };
+
+        if (existingIdx >= 0) state.usersDb[existingIdx] = userRecord;
+        else state.usersDb.push(userRecord);
+
+        state.currentUser = { id: userRecord.id, name, phone, email };
+        state.profile.id = accountId;
+        state.profile.name = name;
+        state.profile.phone = phone;
+        state.profile.email = email;
+        state.profile.gender = gender;
+        state.profile.age = age;
+        state.authCompleted = true;
+        saveState();
+        applySettingsToUI();
+        closeAuthOverlay();
+        showToast("Účet uložen do databáze");
+
+        const shouldShowTutorial = !userRecord.tutorialSeen;
+        userRecord.tutorialSeen = true;
+        saveState();
+        if (shouldShowTutorial) openTutorial(0);
+      };
+
+      document.getElementById("btnSubmitLogin").onclick = async () => {
+        const ident = document.getElementById("loginIdentifier").value.trim().toLowerCase();
+        const pass = document.getElementById("loginPassword").value;
+        const found = state.usersDb.find(
+          (u) =>
+            u.name.toLowerCase() === ident ||
+            (u.email && u.email.toLowerCase() === ident) ||
+            (u.phone && u.phone.toLowerCase() === ident)
+        );
+        if (!found) {
+          showToast("Účet v databázi nenalezen – zkontroluj údaje nebo se zaregistruj");
+          return;
+        }
+        const checkHash = await hashPassword(pass, found.salt);
+        if (checkHash !== found.pwHash) {
+          showToast("Nesprávné heslo");
+          return;
+        }
+        state.currentUser = { id: found.id, name: found.name, phone: found.phone, email: found.email };
+        state.profile.id = found.id;
+        state.profile.name = found.name;
+        state.profile.phone = found.phone || "";
+        state.profile.email = found.email || "";
+        state.profile.gender = found.gender || "";
+        state.profile.age = found.age || "";
+        state.authCompleted = true;
+        saveState();
+        applySettingsToUI();
+        closeAuthOverlay();
+        showToast(`Přihlášen: ${found.name}`);
+      };
+
+      document.getElementById("btnForgotPassword").onclick = () => {
+        const box = document.getElementById("forgotPasswordBox");
+        const isOpen = box.style.display === "grid";
+        box.style.display = isOpen ? "none" : "grid";
+        if (!isOpen) {
+          generatedResetCode = String(Math.floor(100000 + Math.random() * 900000));
+          document.getElementById("resetCodeText").textContent = `Kód pro obnovení: ${generatedResetCode}`;
+        }
+      };
+
+      document.getElementById("btnFillResetCode").onclick = () => {
+        if (generatedResetCode) document.getElementById("resetCodeInput").value = generatedResetCode;
+      };
+
+      document.getElementById("btnConfirmPasswordReset").onclick = async () => {
+        const ident = document.getElementById("loginIdentifier").value.trim().toLowerCase();
+        const code = document.getElementById("resetCodeInput").value.replace(/\s+/g, "");
+        const newPass = document.getElementById("resetNewPasswordInput").value;
+        if (!generatedResetCode || code !== generatedResetCode) {
+          showToast("Kód pro obnovení nesedí");
+          return;
+        }
+        if (newPass.length < 6) {
+          showToast("Nové heslo musí mít alespoň 6 znaků");
+          return;
+        }
+        const target = state.usersDb.find(
+          (u) =>
+            u.name.toLowerCase() === ident ||
+            (u.email && u.email.toLowerCase() === ident) ||
+            (u.phone && u.phone.toLowerCase() === ident)
+        ) || state.usersDb[0];
+        if (!target) {
+          showToast("V databázi není žádný účet");
+          return;
+        }
+        const salt = generate8DigitId();
+        target.salt = salt;
+        target.pwHash = await hashPassword(newPass, salt);
+        saveState();
+        document.getElementById("forgotPasswordBox").style.display = "none";
+        document.getElementById("loginIdentifier").value = target.phone || target.email || target.name;
+        document.getElementById("loginPassword").value = "";
+        showToast("Heslo bylo obnoveno – teď se přihlas");
+      };
+
+      const performLogout = () => {
+        state.currentUser = null;
+        state.authCompleted = false;
+        saveState();
+        syncProfileInputs();
+        showToast("Byl jsi odhlášen");
+        openAuthOverlay("login");
+      };
+
+      const performDeleteAccount = () => {
+        const targetId = state.currentUser?.id || state.profile.id;
+        const idx = state.usersDb.findIndex((u) => u.id === targetId);
+        if (state.settings.confirmDelete && !confirm("Opravdu chceš trvale smazat tento účet z databáze?")) {
+          return;
+        }
+        if (idx >= 0) {
+          state.usersDb.splice(idx, 1);
+        }
+        state.currentUser = null;
+        state.authCompleted = false;
+        state.profile = {
+          ...structuredClone(defaultState.profile),
+          id: generate8DigitId()
+        };
+        saveState();
+        applySettingsToUI();
+        renderFriends();
+        showToast("Účet byl smazán");
+        openAuthOverlay("register");
+      };
+
+      document.getElementById("btnQuickSwitchAccount").onclick = () => openAuthOverlay("login");
+      document.getElementById("btnQuickLogoutAccount").onclick = performLogout;
+      document.getElementById("btnQuickDeleteAccount").onclick = performDeleteAccount;
+
+      document.getElementById("btnIosBack").onclick = () => {
+        if (document.getElementById("tutorialOverlay").classList.contains("open")) {
+          if (tutorialStepIndex > 0) {
+            tutorialStepIndex -= 1;
+            renderTutorialStep();
+          } else {
+            closeTutorial();
+          }
+          return;
+        }
+        if (document.getElementById("photoLightboxModal").classList.contains("open")) {
+          document.getElementById("photoLightboxModal").classList.remove("open");
+          return;
+        }
+        if (document.getElementById("toolsModal").classList.contains("open")) {
+          document.getElementById("btnCloseToolsModal").click();
+          return;
+        }
+        if (document.getElementById("editorModal").classList.contains("open")) {
+          document.getElementById("btnCloseEditor").click();
+          return;
+        }
+        if (document.getElementById("poseModal").classList.contains("open")) {
+          document.getElementById("poseModal").classList.remove("open");
+          return;
+        }
+        if (activeTab === "settings" && document.getElementById("settingsMainMenu").style.display === "none") {
+          closeSettingsSubpage();
+          return;
+        }
+        if (tabHistory.length > 1) {
+          tabHistory.pop();
+          const prev = tabHistory[tabHistory.length - 1] || "ideas";
+          switchTab(prev, false);
+        } else if (activeTab !== "ideas") {
+          switchTab("ideas", false);
+        }
+      };
+
       document.querySelectorAll(".nav-btn").forEach((btn) => {
         btn.onclick = () => switchTab(btn.dataset.tab);
       });
@@ -2155,13 +3808,121 @@
         renderPoseGrid();
       };
 
+      document.getElementById("posePeopleFilter").onchange = (e) => {
+        peopleFilter = e.target.value;
+        renderPoseGrid();
+      };
+      document.getElementById("poseCollectionFilter").onchange = (e) => {
+        collectionFilter = e.target.value;
+        renderPoseGrid();
+      };
+      document.getElementById("poseSortSelect").onchange = (e) => {
+        sortMode = e.target.value;
+        renderPoseGrid();
+      };
+      document.getElementById("btnNewCollection").onclick = () => {
+        const name = prompt("Název nové sbírky póz (např. Rande, Auto, Večer):");
+        if (!name || !name.trim()) return;
+        const clean = name.trim();
+        if (!state.collections.includes(clean)) {
+          state.collections.push(clean);
+          saveState();
+          renderCollectionSelects();
+          showToast(`Sbírka „${clean}“ vytvořena`);
+        }
+      };
+      document.getElementById("btnResetPoseFilters").onclick = () => {
+        activeCategory = "Vše";
+        peopleFilter = "all";
+        collectionFilter = "all";
+        sortMode = "num-asc";
+        searchQuery = "";
+        document.getElementById("poseSearch").value = "";
+        document.getElementById("posePeopleFilter").value = "all";
+        document.getElementById("poseCollectionFilter").value = "all";
+        document.getElementById("poseSortSelect").value = "num-asc";
+        renderChips();
+        renderPoseGrid();
+      };
+
+      document.getElementById("btnGenPlan").onclick = generatePlan3Poses;
+      document.getElementById("btnCfgGenPlan").onclick = () => {
+        switchTab("ideas");
+        generatePlan3Poses();
+      };
+
+      document.getElementById("btnOpenToolsModal").onclick = () => {
+        renderQuickNotes();
+        document.getElementById("toolsModal").classList.add("open");
+      };
+      document.getElementById("btnCloseToolsModal").onclick = () => {
+        document.getElementById("toolsModal").classList.remove("open");
+      };
+      document.getElementById("btnAddQuickNote").onclick = () => {
+        const inp = document.getElementById("newQuickNoteInput");
+        const val = inp.value.trim();
+        if (!val) return;
+        state.quickNotes.unshift(val);
+        inp.value = "";
+        saveState();
+        renderQuickNotes();
+      };
+
       document.getElementById("btnCloseModal").onclick = () => {
         document.getElementById("poseModal").classList.remove("open");
+      };
+      document.getElementById("btnSavePoseNote").onclick = () => {
+        const val = document.getElementById("modalPoseNoteInput").value.trim();
+        const col = document.getElementById("modalPoseCollectionSelect").value;
+        if (val) state.poseNotes[modalPoseId] = val;
+        else delete state.poseNotes[modalPoseId];
+        if (col) state.poseCollections[modalPoseId] = col;
+        else delete state.poseCollections[modalPoseId];
+        saveState();
+        renderPoseGrid();
+        showToast("Uloženo");
+      };
+      document.getElementById("btnSharePoseText").onclick = () => {
+        const pose = ALL_POSES.find((p) => p.id === modalPoseId);
+        if (!pose) return;
+        const txt = `Póza #${pose.id} – ${pose.title} (${pose.category}): ${pose.tip}`;
+        navigator.clipboard?.writeText(txt).catch(() => {});
+        showToast("Text pózy zkopírován");
       };
       document.getElementById("modalToggleFav").onclick = () => toggleFavorite(modalPoseId);
       document.getElementById("modalUseInCam").onclick = () => openPoseInCamera(modalPoseId);
 
-      // Editor modal po focení
+      document.getElementById("btnCloseLightbox").onclick = () => {
+        document.getElementById("photoLightboxModal").classList.remove("open");
+      };
+      document.getElementById("btnLightboxDownload").onclick = () => {
+        const ph = state.photos.find((p) => p.id === lightboxPhotoId);
+        if (ph) downloadPhotoItem(ph);
+      };
+      document.getElementById("btnLightboxToggleStar").onclick = () => {
+        const ph = state.photos.find((p) => p.id === lightboxPhotoId);
+        if (!ph) return;
+        ph.starred = !ph.starred;
+        saveState();
+        renderPhotos();
+        document.getElementById("btnLightboxToggleStar").textContent = ph.starred ? "★ V nejlepších" : "☆ Označit nejlepší";
+        showToast(ph.starred ? "Označeno jako nejlepší záběr" : "Značka odebrána");
+      };
+
+      document.getElementById("galleryFilterSelect").onchange = (e) => {
+        galleryFilter = e.target.value;
+        renderPhotos();
+      };
+      document.getElementById("btnDownloadAllPhotos").onclick = () => {
+        if (!state.photos.length) {
+          showToast("V galerii nejsou žádné fotky");
+          return;
+        }
+        state.photos.forEach((ph, idx) => {
+          setTimeout(() => downloadPhotoItem(ph), idx * 180);
+        });
+      };
+
       document.getElementById("btnCloseEditor").onclick = () => {
         if (pendingPhotoDraft) {
           savePhotoDirect(pendingPhotoDraft);
@@ -2178,14 +3939,22 @@
       };
       document.getElementById("btnEditReset").onclick = () => {
         editRotateDeg = 0;
-        document.getElementById("editBrightness").value = "100";
+        document.getElementById("editBrightness").value = String(state.settings.defaultBrightness || 100);
         document.getElementById("editContrast").value = "100";
         document.getElementById("editSaturate").value = "100";
         updateEditorPreview();
       };
       document.getElementById("btnSaveEditedPhoto").onclick = commitEditedPhoto;
 
-      // Camera controls
+      document.getElementById("btnPrevPoseCam").onclick = () => {
+        selectedPoseId = selectedPoseId <= 1 ? ALL_POSES.length : selectedPoseId - 1;
+        updateCameraOverlay();
+      };
+      document.getElementById("btnNextPoseCam").onclick = () => {
+        selectedPoseId = selectedPoseId >= ALL_POSES.length ? 1 : selectedPoseId + 1;
+        updateCameraOverlay();
+      };
+
       document.getElementById("btnStartCam").onclick = startCamera;
       document.getElementById("btnSwitchCam").onclick = () => {
         camFacingMode = camFacingMode === "environment" ? "user" : "environment";
@@ -2193,39 +3962,54 @@
       };
       document.getElementById("camUploadBg").onchange = (e) => setCameraBgFile(e.target.files?.[0]);
 
+      document.getElementById("zoomSlider").oninput = (e) => setZoomValue(e.target.value);
+
       document.querySelectorAll(".zoom-btn").forEach((btn) => {
         btn.onclick = () => {
-          camZoom = Number(btn.dataset.zoom) || 1;
-          document.querySelectorAll(".zoom-btn").forEach((b) => b.classList.remove("active"));
+          setZoomValue(Number(btn.dataset.zoom) || 1);
+        };
+      });
+
+      document.querySelectorAll(".color-dot").forEach((dot) => {
+        dot.onclick = () => {
+          lightColor = dot.dataset.color || "none";
+          document.querySelectorAll(".color-dot").forEach((d) => d.classList.remove("active"));
+          dot.classList.add("active");
+          applyLightTint();
+        };
+      });
+
+      document.getElementById("customLightColor").oninput = (e) => {
+        lightColor = e.target.value;
+        document.querySelectorAll(".color-dot").forEach((d) => d.classList.remove("active"));
+        applyLightTint();
+      };
+
+      document.querySelectorAll(".mode-btn").forEach((btn) => {
+        btn.onclick = () => {
+          overlayMode = btn.dataset.mode || "transparent";
+          document.querySelectorAll(".mode-btn").forEach((b) => b.classList.remove("active"));
           btn.classList.add("active");
-          applyCameraZoom();
+          updateCameraOverlay();
         };
       });
 
       document.getElementById("overlayOpacity").oninput = updateCameraOverlay;
-      document.getElementById("overlayScale").oninput = updateCameraOverlay;
-      document.getElementById("btnToggleOverlay").onclick = () => {
-        overlayVisible = !overlayVisible;
-        updateCameraOverlay();
-      };
       document.getElementById("btnMirrorOverlay").onclick = () => {
         overlayMirrored = !overlayMirrored;
+        updateCameraOverlay();
+      };
+      document.getElementById("btnRotateOverlay").onclick = () => {
+        overlayRotateDeg = (overlayRotateDeg + 90) % 360;
         updateCameraOverlay();
       };
       document.getElementById("btnToggleGrid").onclick = () => {
         gridVisible = !gridVisible;
         document.getElementById("camGrid").classList.toggle("active", gridVisible);
       };
-      document.getElementById("camRatioSelect").onchange = (e) => {
-        const st = document.getElementById("camStage");
-        st.className = "cam-stage";
-        if (e.target.value === "4/5") st.classList.add("ratio-4-5");
-        if (e.target.value === "1/1") st.classList.add("ratio-1-1");
-        if (e.target.value === "16/9") st.classList.add("ratio-16-9");
-      };
+      document.getElementById("camRatioSelect").onchange = (e) => applyStageRatio(e.target.value);
       document.getElementById("btnShutter").onclick = triggerShutter;
 
-      // Friends
       document.getElementById("btnCopyMyId").onclick = () => {
         navigator.clipboard?.writeText(state.profile.id).catch(() => {});
         showToast(`Zkopírováno ID: ${state.profile.id}`);
@@ -2239,7 +4023,7 @@
         const newFriend = {
           id: isDigits ? raw : generate8DigitId(),
           name: isDigits ? `Uživatel ${raw}` : raw,
-          note: "Přidáno v aplikaci"
+          note: state.settings.defaultFriendNote || "Přidáno ručně"
         };
         state.friends.unshift(newFriend);
         inp.value = "";
@@ -2249,7 +4033,6 @@
         showToast(`Přidán: ${newFriend.name}`);
       };
 
-      // Profile
       document.getElementById("inputAvatarUpload").onchange = (e) => {
         const file = e.target.files?.[0];
         if (!file) return;
@@ -2270,22 +4053,94 @@
         showToast("Profilovka odebrána");
       };
 
+      document.getElementById("btnOpenAuthFromProfile").onclick = () => openAuthOverlay("login");
+
       document.getElementById("btnSaveProfile").onclick = () => {
         state.profile.name = document.getElementById("editProfileName").value.trim() || "Martin";
+        state.profile.gender = document.getElementById("editProfileGender").value;
+        state.profile.age = document.getElementById("editProfileAge").value.trim();
+        state.profile.phone = document.getElementById("editProfilePhone").value.trim();
+        state.profile.email = document.getElementById("editProfileEmail").value.trim();
         state.profile.bio = document.getElementById("editProfileBio").value.trim() || "";
+        const idx = state.usersDb.findIndex((u) => u.id === state.profile.id);
+        if (idx >= 0) {
+          state.usersDb[idx] = {
+            ...state.usersDb[idx],
+            name: state.profile.name,
+            gender: state.profile.gender,
+            age: state.profile.age,
+            phone: state.profile.phone,
+            email: state.profile.email
+          };
+        }
         saveState();
         applySettingsToUI();
         showToast("Profil uložen");
       };
 
-      // Settings bindings
-      document.getElementById("setTheme").onchange = (e) => {
-        state.settings.theme = e.target.value;
+      document.querySelectorAll(".setting-link-item").forEach((btn) => {
+        btn.onclick = () => openSettingsSubpage(btn.dataset.subpage);
+      });
+      document.querySelectorAll(".btn-back-settings").forEach((btn) => {
+        btn.onclick = closeSettingsSubpage;
+      });
+
+      document.getElementById("btnSaveSubAccount").onclick = () => {
+        state.profile.name = document.getElementById("subEditName").value.trim() || "Martin";
+        state.profile.gender = document.getElementById("subEditGender").value;
+        state.profile.age = document.getElementById("subEditAge").value.trim();
+        state.profile.phone = document.getElementById("subEditPhone").value.trim();
+        state.profile.email = document.getElementById("subEditEmail").value.trim();
+        const idx = state.usersDb.findIndex((u) => u.id === state.profile.id);
+        if (idx >= 0) {
+          state.usersDb[idx] = {
+            ...state.usersDb[idx],
+            name: state.profile.name,
+            gender: state.profile.gender,
+            age: state.profile.age,
+            phone: state.profile.phone,
+            email: state.profile.email
+          };
+        }
         saveState();
         applySettingsToUI();
+        showToast("Údaje uloženy do databáze");
       };
-      document.getElementById("setAccent").onchange = (e) => {
-        state.settings.accent = e.target.value;
+
+      document.getElementById("btnSaveNewPassword").onclick = async () => {
+        const np = document.getElementById("subNewPassword").value;
+        if (np.length < 6) {
+          showToast("Heslo musí mít alespoň 6 znaků");
+          return;
+        }
+        const salt = generate8DigitId();
+        const pwHash = await hashPassword(np, salt);
+        const existingIdx = state.usersDb.findIndex((u) => u.id === state.profile.id);
+        const rec = {
+          id: state.profile.id,
+          name: state.profile.name,
+          phone: state.profile.phone,
+          email: state.profile.email,
+          gender: state.profile.gender,
+          age: state.profile.age,
+          salt,
+          pwHash,
+          tutorialSeen: true
+        };
+        if (existingIdx >= 0) state.usersDb[existingIdx] = rec;
+        else state.usersDb.push(rec);
+        state.currentUser = { id: rec.id, name: rec.name, phone: rec.phone, email: rec.email };
+        document.getElementById("subNewPassword").value = "";
+        saveState();
+        syncProfileInputs();
+        showToast("Nové heslo uloženo do databáze");
+      };
+
+      document.getElementById("btnOpenAuthModal").onclick = () => openAuthOverlay("login");
+      document.getElementById("btnLogoutAccount").onclick = performLogout;
+
+      document.getElementById("setTheme").onchange = (e) => {
+        state.settings.theme = e.target.value;
         saveState();
         applySettingsToUI();
       };
@@ -2322,7 +4177,7 @@
       document.getElementById("setDefaultRatio").onchange = (e) => {
         state.settings.defaultRatio = e.target.value;
         document.getElementById("camRatioSelect").value = e.target.value;
-        document.getElementById("camRatioSelect").dispatchEvent(new Event("change"));
+        applyStageRatio(e.target.value);
         saveState();
       };
       document.getElementById("setDefaultTimer").onchange = (e) => {
@@ -2331,14 +4186,8 @@
         saveState();
       };
       document.getElementById("setDefaultOpacity").onchange = (e) => {
-        state.settings.defaultOpacity = Number(e.target.value) || 65;
+        state.settings.defaultOpacity = Number(e.target.value) || 75;
         document.getElementById("overlayOpacity").value = String(state.settings.defaultOpacity);
-        saveState();
-        updateCameraOverlay();
-      };
-      document.getElementById("setDefaultOverlay").onchange = (e) => {
-        state.settings.defaultOverlay = e.target.checked;
-        overlayVisible = e.target.checked;
         saveState();
         updateCameraOverlay();
       };
@@ -2382,13 +4231,104 @@
         saveState();
       };
 
-      // Backup & Reset
+      document.getElementById("setAllowFriendTips").onchange = (e) => {
+        state.settings.allowFriendTips = e.target.checked;
+        saveState();
+      };
+      document.getElementById("setDefaultFriendNote").onchange = (e) => {
+        state.settings.defaultFriendNote = e.target.value;
+        saveState();
+      };
+      document.getElementById("btnRegenFriendId").onclick = () => {
+        state.profile.id = generate8DigitId();
+        saveState();
+        renderFriends();
+        showToast(`Nové ID: ${state.profile.id}`);
+      };
+
+      document.getElementById("setDefaultCategory").onchange = (e) => {
+        state.settings.defaultCategory = e.target.value;
+        activeCategory = e.target.value;
+        saveState();
+        renderChips();
+        renderPoseGrid();
+      };
+      document.getElementById("setDailyShowTip").onchange = (e) => {
+        state.settings.dailyShowTip = e.target.checked;
+        saveState();
+        updateDailyPoseBanner();
+      };
+
+      document.getElementById("setShowPhotoMeta").onchange = (e) => {
+        state.settings.showPhotoMeta = e.target.checked;
+        saveState();
+        renderPhotos();
+      };
+      document.getElementById("setDefaultBrightness").onchange = (e) => {
+        state.settings.defaultBrightness = Number(e.target.value) || 100;
+        saveState();
+      };
+
+      document.getElementById("setShowToasts").onchange = (e) => {
+        state.settings.showToasts = e.target.checked;
+        saveState();
+      };
+      document.getElementById("setSilentMode").onchange = (e) => {
+        state.settings.silentMode = e.target.checked;
+        saveState();
+      };
+      document.getElementById("setKeyboardShortcuts").onchange = (e) => {
+        state.settings.keyboardShortcuts = e.target.checked;
+        saveState();
+      };
+      document.getElementById("setStorageWarn").onchange = (e) => {
+        state.settings.storageWarn = e.target.checked;
+        saveState();
+      };
+      document.getElementById("setHighContrast").onchange = (e) => {
+        state.settings.highContrast = e.target.checked;
+        saveState();
+        applySettingsToUI();
+      };
+
+      document.getElementById("btnSaveBackendUrl").onclick = () => {
+        state.settings.backendUrl = document.getElementById("setBackendUrl").value.trim();
+        saveState();
+        showToast("URL uložena");
+      };
+      document.getElementById("btnTestConnection").onclick = () => {
+        const url = state.settings.backendUrl;
+        showToast(url ? `Cíl nastaven: ${url}` : "Aktivní lokální databáze v prohlížeči");
+      };
+
+      document.getElementById("btnRunDiagnostics").onclick = () => {
+        const hasCamApi = Boolean(navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
+        const bytes = new Blob([JSON.stringify(state)]).size;
+        document.getElementById("diagReport").textContent =
+          `Kamera API: ${hasCamApi ? "dostupné" : "nedostupné"} • Úložiště: ${(bytes / 1024).toFixed(1)} KB • Účtů v DB: ${state.usersDb.length} • Póz: ${ALL_POSES.length}`;
+        showToast("Diagnostika dokončena");
+      };
+
+      document.addEventListener("keydown", (e) => {
+        if (!state.settings.keyboardShortcuts) return;
+        if (e.key === "Escape") {
+          document.getElementById("poseModal").classList.remove("open");
+          document.getElementById("toolsModal").classList.remove("open");
+          document.getElementById("photoLightboxModal").classList.remove("open");
+          return;
+        }
+        if (e.code === "Space" && activeTab === "camera" && document.activeElement?.tagName !== "INPUT") {
+          e.preventDefault();
+          triggerShutter();
+        }
+      });
+
       document.getElementById("btnExportBackup").onclick = () => {
         const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
         a.href = url;
-        a.download = `pozovac-zaloha-${new Date().toISOString().slice(0, 10)}.json`;
+        a.download = `posedrop-zaloha-${new Date().toISOString().slice(0, 10)}.json`;
         a.click();
         URL.revokeObjectURL(url);
         showToast("Záloha stažena");
@@ -2437,11 +4377,13 @@
         renderFriends();
         renderPhotos();
         showToast("Data byla vymazána");
+        openAuthOverlay("register");
       };
     }
 
     bindEvents();
     document.getElementById("camRatioSelect").value = state.settings.defaultRatio;
+    applyStageRatio(state.settings.defaultRatio);
     document.getElementById("camTimerSelect").value = String(state.settings.defaultTimer);
     document.getElementById("overlayOpacity").value = String(state.settings.defaultOpacity);
     document.getElementById("camGrid").classList.toggle("active", gridVisible);
@@ -2451,6 +4393,7 @@
     renderPhotos();
     applySettingsToUI();
     updateCameraOverlay();
+    openAuthOverlay(state.usersDb.length > 0 ? "login" : "register");
     setInterval(updateDailyPoseBanner, 30000);
   </script>
 </body>
