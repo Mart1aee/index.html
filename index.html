@@ -5,989 +5,494 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Pózovač" />
   <meta name="theme-color" content="#121116" />
-  <title>Pózovač — Pose, Camera & Social Studio</title>
+  <title>Pózovač — 100 póz, kamera & přátelé</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <!-- PeerJS for instant zero-config P2P encrypted chat & friend linking -->
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
   <style>
     :root {
-      --bg: #121116;
+      --bg-dark: #121116;
       --bg-card: #1C1A22;
-      --bg-soft: #26232E;
-      --border: #312D3B;
-      --text: #F5F2F7;
+      --bg-elevated: #26232E;
+      --text-primary: #F7F4EF;
       --text-muted: #9D96A8;
       --accent: #E8835C;
       --accent-soft: rgba(232, 131, 92, 0.16);
-      --accent-glow: rgba(232, 131, 92, 0.35);
-      --green: #38B86D;
-      --red: #FF4D6D;
-      --radius-lg: 24px;
-      --radius-md: 18px;
-      --radius-pill: 999px;
-      --font-serif: 'Instrument Serif', Georgia, serif;
-      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --border: rgba(255, 255, 255, 0.08);
+      --green: #4ADE80;
     }
 
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-      user-select: none;
-    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
+    input, textarea { user-select: text; }
 
     html, body {
-      margin: 0;
-      padding: 0;
-      width: 100%;
-      height: 100%;
-      background-color: var(--bg);
-      color: var(--text);
-      font-family: var(--font-sans);
+      margin: 0; padding: 0; width: 100%; height: 100%;
+      background-color: var(--bg-dark);
+      color: var(--text-primary);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       overflow: hidden;
     }
+
+    .serif { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; letter-spacing: -0.02em; line-height: 1.08; }
+    .serif em { font-style: italic; color: var(--accent); }
 
     #app {
-      width: 100%;
-      max-width: 480px;
-      height: 100dvh;
-      margin: 0 auto;
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      background: var(--bg);
-      overflow: hidden;
+      width: 100%; height: 100dvh; max-width: 480px; margin: 0 auto;
+      position: relative; display: flex; flex-direction: column;
+      background: var(--bg-dark); overflow: hidden;
     }
 
-    .serif {
-      font-family: var(--font-serif);
-      font-weight: 400;
-      letter-spacing: 0.01em;
-    }
-    .serif em {
-      font-style: italic;
-      color: var(--accent);
-    }
-
-    /* Header with Notifications Bell */
-    .brand-header {
-      padding: calc(env(safe-area-inset-top, 10px) + 6px) 18px 6px;
-      font-family: var(--font-serif);
-      font-size: 24px;
-      color: var(--text);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-shrink: 0;
-    }
-    .header-icon-btn {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      color: var(--text);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 15px;
-      cursor: pointer;
-      position: relative;
-    }
-    .notif-badge {
-      position: absolute;
-      top: -2px;
-      right: -2px;
-      min-width: 16px;
-      height: 16px;
-      padding: 0 4px;
-      border-radius: 99px;
-      background: var(--red);
-      color: #fff;
-      font-family: var(--font-sans);
-      font-size: 10px;
-      font-weight: 700;
-      display: none;
-      align-items: center;
-      justify-content: center;
-    }
-    .notif-badge.show { display: flex; }
-
-    /* Onboarding */
+    /* --- ONBOARDING --- */
     #onboarding {
-      position: absolute;
-      inset: 0;
-      z-index: 50;
-      background: var(--bg);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: calc(env(safe-area-inset-top, 16px) + 12px) 22px calc(env(safe-area-inset-bottom, 20px) + 16px);
-      overflow-y: auto;
+      position: absolute; inset: 0; z-index: 100; background: var(--bg-dark);
+      display: flex; flex-direction: column; padding: calc(16px + env(safe-area-inset-top)) 22px calc(24px + env(safe-area-inset-bottom));
+      transition: opacity 0.35s ease, transform 0.35s ease;
     }
-    #onboarding.hidden { display: none; }
+    #onboarding.hidden { opacity: 0; pointer-events: none; transform: translateY(14px); }
 
-    .ob-progress { display: flex; gap: 6px; margin-bottom: 12px; }
-    .ob-bar { flex: 1; height: 3px; background: var(--border); border-radius: 3px; transition: background 0.3s; }
+    .ob-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+    .ob-progress { display: flex; gap: 6px; flex: 1; margin-right: 16px; }
+    .ob-bar { height: 3px; flex: 1; border-radius: 99px; background: rgba(255,255,255,0.14); transition: background 0.3s; }
     .ob-bar.active { background: var(--accent); }
+    .btn-ghost { background: none; border: none; color: var(--text-muted); font-size: 13px; font-weight: 600; cursor: pointer; padding: 6px; }
 
-    .ob-step { display: none; flex-direction: column; align-items: center; text-align: center; flex: 1; justify-content: center; }
+    .ob-step { display: none; flex-direction: column; flex: 1; justify-content: space-between; animation: fadeIn 0.3s ease; }
     .ob-step.active { display: flex; }
 
-    .ob-arch {
-      width: 210px;
-      height: 245px;
-      background: linear-gradient(180deg, #32243B 0%, #6E3E4C 55%, #D97E58 100%);
-      border-radius: 120px 120px 20px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 16px;
-      overflow: hidden;
-      border: 1px solid rgba(255,255,255,0.1);
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+    .hero-illustration {
+      height: 210px; border-radius: 26px;
+      background: linear-gradient(180deg, #2A2136 0%, #5A3547 58%, #C46F4E 100%);
+      position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center;
+      margin-bottom: 18px; box-shadow: 0 18px 40px rgba(0,0,0,0.45);
     }
 
-    .ob-title { font-family: var(--font-serif); font-size: 36px; line-height: 1.05; margin: 0 0 10px; color: var(--text); }
-    .ob-sub { font-size: 13.5px; color: var(--text-muted); line-height: 1.45; margin: 0 0 20px; max-width: 310px; }
-
-    .name-input-wrap { width: 100%; max-width: 280px; margin: 10px auto 12px; }
-    .name-input {
-      width: 100%;
-      background: transparent;
-      border: none;
-      border-bottom: 2px solid var(--accent);
-      font-family: var(--font-serif);
-      font-size: 36px;
-      text-align: center;
-      color: var(--text);
-      padding: 6px 8px;
-      outline: none;
-      user-select: text;
-    }
-    .name-input::placeholder { color: #564E63; font-style: italic; }
-
-    .pill-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; margin-bottom: 16px; }
-    .choice-card {
-      background: var(--bg-card);
-      border: 1.5px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 14px 12px;
-      text-align: center;
-      cursor: pointer;
-    }
-    .choice-card.selected { border-color: var(--accent); background: var(--accent-soft); }
-    .choice-card .emoji { font-size: 24px; margin-bottom: 6px; display: block; }
-    .choice-card .c-title { font-family: var(--font-serif); font-size: 20px; display: block; color: var(--text); }
-    .choice-card .c-desc { font-size: 11.5px; color: var(--text-muted); margin-top: 2px; display: block; }
-
-    .btn-primary {
-      width: 100%;
-      background: var(--accent);
-      color: #121116;
-      border: none;
-      border-radius: var(--radius-pill);
-      padding: 15px 22px;
-      font-family: var(--font-sans);
-      font-size: 14.5px;
-      font-weight: 700;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      box-shadow: 0 8px 24px var(--accent-glow);
-    }
-    .btn-primary:active { transform: scale(0.98); }
-
-    .btn-secondary {
-      background: var(--bg-soft);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-pill);
-      padding: 10px 16px;
-      font-size: 12.5px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .btn-link { background: none; border: none; color: var(--text-muted); font-size: 13px; margin-top: 12px; cursor: pointer; text-decoration: underline; }
-
-    /* Main Views */
-    .view {
-      display: none;
-      flex: 1;
-      overflow-y: auto;
-      padding: 4px 16px calc(76px + env(safe-area-inset-bottom, 8px));
-      flex-direction: column;
-    }
-    .view.active { display: flex; }
-
-    /* Filters & Chips */
-    .filter-row {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 10px;
-      margin-bottom: 8px;
-      scrollbar-width: none;
-      flex-shrink: 0;
-    }
-    .filter-row::-webkit-scrollbar { display: none; }
-    .chip {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      color: var(--text-muted);
-      padding: 7px 14px;
-      border-radius: var(--radius-pill);
-      font-size: 12px;
-      font-weight: 600;
-      white-space: nowrap;
-      cursor: pointer;
-    }
-    .chip.active { background: var(--accent); color: #121116; border-color: var(--accent); }
-
-    /* Pose Cards Grid */
-    .pose-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .pose-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      cursor: pointer;
-      position: relative;
-    }
-    .pose-preview {
-      height: 170px;
-      background: linear-gradient(180deg, #2A2136 0%, #583546 58%, #C46F4E 100%);
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .pose-badge {
-      position: absolute;
-      top: 8px;
-      left: 8px;
-      background: rgba(18, 17, 22, 0.72);
-      padding: 4px 9px;
-      border-radius: var(--radius-pill);
-      font-size: 10.5px;
-      font-weight: 600;
-      color: var(--accent);
-    }
-    .pose-fav {
-      position: absolute;
-      top: 8px;
-      right: 8px;
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      background: rgba(18, 17, 22, 0.72);
-      border: 1px solid rgba(255,255,255,0.08);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 13px;
-      cursor: pointer;
-      z-index: 2;
-    }
-    .pose-info { padding: 10px 12px 12px; }
-    .pose-title { font-family: var(--font-serif); font-size: 18.5px; margin: 0 0 3px; line-height: 1.15; color: var(--text); }
-    .pose-meta { font-size: 11px; color: var(--text-muted); }
-
-    /* Camera Studio View */
-    #view-camera {
-      padding: 0 12px calc(70px + env(safe-area-inset-bottom, 8px));
-      justify-content: space-between;
-      overflow: hidden;
-    }
-
-    .cam-top-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 4px;
-      margin-bottom: 5px;
-      flex-shrink: 0;
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
-    .cam-top-bar::-webkit-scrollbar { display: none; }
-    .cam-pill {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      color: var(--text);
-      border-radius: var(--radius-pill);
-      padding: 5px 10px;
-      font-size: 11px;
-      font-weight: 600;
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-    .cam-pill.active {
-      background: var(--accent-soft);
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    .ring-light-wrapper {
-      position: relative;
-      flex: 1;
-      min-height: 220px;
-      border-radius: 26px;
-      padding: 0px;
-      background: transparent;
-      transition: padding 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-    }
-    .ring-light-wrapper.lit {
-      padding: 11px;
-      box-shadow: 0 0 38px var(--ring-glow, rgba(232,131,92,0.55));
-    }
-
-    .viewfinder {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      background: #0D0C10;
-      border-radius: 20px;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border: 1px solid var(--border);
-      touch-action: none;
-    }
-
-    #camVideo {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transform-origin: center center;
-      transition: transform 0.1s ease-out;
-    }
-
-    /* Rule of Thirds Grid & Level Horizon */
-    #gridOverlay {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      z-index: 3;
-      display: none;
-    }
-    #gridOverlay.show { display: block; }
-    .grid-line-v1, .grid-line-v2, .grid-line-h1, .grid-line-h2 {
-      position: absolute;
-      background: rgba(255,255,255,0.22);
-    }
-    .grid-line-v1 { left: 33.33%; top: 0; bottom: 0; width: 1px; }
-    .grid-line-v2 { left: 66.66%; top: 0; bottom: 0; width: 1px; }
-    .grid-line-h1 { top: 33.33%; left: 0; right: 0; height: 1px; }
-    .grid-line-h2 { top: 66.66%; left: 0; right: 0; height: 1px; }
-
-    #horizonLevel {
-      position: absolute;
-      top: 50%;
-      left: 25%;
-      right: 25%;
-      height: 2px;
-      background: rgba(255, 255, 255, 0.45);
-      z-index: 4;
-      pointer-events: none;
-      display: none;
-      transition: background 0.15s, transform 0.1s;
-    }
-    #horizonLevel.show { display: block; }
-    #horizonLevel.flat {
-      background: var(--green);
-      box-shadow: 0 0 8px var(--green);
-    }
-
-    #lightTintOverlay {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      mix-blend-mode: soft-light;
-      opacity: 0;
-      z-index: 3;
-    }
-
-    #screenFlashOverlay {
-      position: fixed;
-      inset: 0;
-      background: #FFF8EB;
-      z-index: 999;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.15s;
-    }
-
-    #poseGuideLayer {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      padding-bottom: 48px;
-      pointer-events: none;
-      z-index: 4;
-      transform-origin: center center;
-    }
-    #poseGuideLayer svg, #poseGuideLayer img.custom-ref {
-      height: 75%;
-      width: auto;
-      max-width: 88%;
-      object-fit: contain;
-    }
-    #poseGuideLayer img.custom-ref {
-      opacity: 0.42;
-      mix-blend-mode: screen;
-      border-radius: 14px;
-    }
-
-    .cam-hud-top {
-      position: absolute;
-      top: 8px;
-      left: 8px;
-      right: 8px;
-      z-index: 6;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
-      pointer-events: none;
-    }
-    .coach-box {
-      background: rgba(18, 17, 22, 0.78);
-      backdrop-filter: blur(10px);
-      color: var(--text);
-      padding: 8px 11px;
-      border-radius: 14px;
-      font-size: 11.5px;
-      line-height: 1.3;
-      flex: 1;
-      border: 1px solid rgba(255,255,255,0.1);
-    }
-    .coach-sub { font-size: 10.5px; color: var(--accent); margin-top: 2px; display: block; }
-    .match-ring {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      background: rgba(18, 17, 22, 0.85);
-      border: 2.5px solid var(--green);
-      color: #FFF;
-      font-weight: 700;
-      font-size: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .cam-hud-bottom {
-      position: absolute;
-      bottom: 8px;
-      left: 8px;
-      right: 8px;
-      z-index: 6;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .zoom-bar {
-      background: rgba(18, 17, 22, 0.78);
-      backdrop-filter: blur(8px);
-      border: 1px solid rgba(255,255,255,0.12);
-      border-radius: var(--radius-pill);
-      padding: 2px;
-      display: flex;
-      align-items: center;
-      gap: 2px;
-    }
-    .zoom-btn {
-      min-width: 34px;
-      height: 24px;
-      padding: 0 7px;
-      border-radius: var(--radius-pill);
-      border: none;
-      background: transparent;
-      color: var(--text);
-      font-size: 10.5px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .zoom-btn.active { background: var(--accent); color: #121116; }
-
-    .mode-switch {
-      background: rgba(28, 26, 34, 0.92);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-pill);
-      padding: 2px;
-      display: flex;
-      gap: 2px;
-    }
-    .mode-btn {
-      border: none;
-      background: transparent;
-      padding: 4px 10px;
-      border-radius: var(--radius-pill);
-      font-size: 10.5px;
-      font-weight: 600;
-      color: var(--text-muted);
-      cursor: pointer;
-    }
-    .mode-btn.active { background: var(--accent); color: #121116; }
-
-    #camFallback {
-      position: absolute;
-      inset: 0;
-      z-index: 5;
-      background: rgba(18, 17, 22, 0.9);
-      color: var(--text);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 24px;
-    }
-    #camFallback.hidden { display: none; }
-
-    .light-bar {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      padding: 5px 0 2px;
-      flex-shrink: 0;
-    }
-    .color-dot {
-      width: 21px;
-      height: 21px;
-      border-radius: 50%;
-      border: 2px solid rgba(255,255,255,0.25);
-      cursor: pointer;
-    }
-    .color-dot.active { transform: scale(1.2); border-color: #FFF; }
-    .color-dot.off-dot {
-      background: var(--bg-soft);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 10px;
-      color: var(--text-muted);
-    }
-
-    .shutter-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-around;
-      padding: 4px 10px 4px;
-      flex-shrink: 0;
-    }
-    .side-action {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 2px;
-      background: none;
-      border: none;
-      color: var(--text-muted);
-      font-size: 10.5px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .side-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      color: var(--text);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 15px;
-    }
-    .shutter-btn {
-      width: 58px;
-      height: 58px;
-      border-radius: 50%;
-      background: var(--accent);
-      border: 3px solid var(--bg-card);
-      outline: 2px solid var(--accent);
-      box-shadow: 0 4px 18px var(--accent-glow);
-      cursor: pointer;
-    }
-    .shutter-btn:active { transform: scale(0.92); }
-
-    /* FRIENDS & SOCIAL VIEW */
-    .id-banner {
-      background: linear-gradient(135deg, #241F2E 0%, #33252C 100%);
-      border: 1px solid var(--accent);
-      border-radius: var(--radius-md);
-      padding: 14px;
-      margin-bottom: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    .id-code {
-      font-family: monospace;
-      font-size: 20px;
-      font-weight: 700;
-      color: var(--accent);
-      letter-spacing: 1px;
-    }
-
-    .search-box-row {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
     .dark-input {
-      flex: 1;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-pill);
-      padding: 11px 16px;
-      color: var(--text);
-      font-family: var(--font-sans);
-      font-size: 13.5px;
-      outline: none;
-      user-select: text;
+      width: 100%; background: var(--bg-card); border: 1.5px solid var(--border);
+      border-radius: 16px; padding: 14px 16px; color: var(--text-primary);
+      font-size: 15px; font-family: inherit; outline: none; transition: border-color 0.2s;
     }
     .dark-input:focus { border-color: var(--accent); }
 
-    .friend-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 12px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 10px;
+    .choice-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+    .choice-card {
+      background: var(--bg-card); border: 1.5px solid var(--border); border-radius: 18px;
+      padding: 14px 12px; text-align: left; cursor: pointer; transition: all 0.2s;
     }
-    .friend-avatar {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      background: var(--accent-soft);
-      border: 1.5px solid var(--accent);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: var(--font-serif);
-      font-size: 22px;
-      color: var(--accent);
-      flex-shrink: 0;
+    .choice-card.selected { border-color: var(--accent); background: var(--accent-soft); }
+    .choice-icon { font-size: 20px; margin-bottom: 6px; display: block; }
+    .choice-title { font-size: 13.5px; font-weight: 700; color: var(--text-primary); display: block; }
+    .choice-sub { font-size: 11px; color: var(--text-muted); margin-top: 2px; display: block; }
+
+    .btn-primary {
+      width: 100%; background: var(--accent); color: #121116; border: none; border-radius: 99px;
+      padding: 15px 20px; font-size: 15px; font-weight: 700; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 8px; transition: transform 0.15s;
     }
-    .online-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: var(--green);
-      display: inline-block;
-      margin-right: 4px;
+    .btn-primary:active { transform: scale(0.97); }
+    .btn-secondary {
+      background: var(--bg-elevated); color: var(--text-primary); border: 1px solid var(--border);
+      border-radius: 99px; padding: 10px 14px; font-size: 12.5px; font-weight: 600; cursor: pointer;
     }
 
-    /* Saved / Profile View */
+    /* --- MAIN VIEWS --- */
+    .view {
+      display: none; flex: 1; flex-direction: column; overflow-y: auto;
+      padding: calc(14px + env(safe-area-inset-top)) 16px calc(86px + env(safe-area-inset-bottom));
+    }
+    .view.active { display: flex; }
+    .view::-webkit-scrollbar { display: none; }
+
+    .header-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; gap: 8px; }
+    .icon-circle {
+      width: 38px; height: 38px; border-radius: 50%; background: var(--bg-card);
+      border: 1px solid var(--border); color: var(--text-primary);
+      display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 15px; flex-shrink: 0;
+      position: relative;
+    }
+    .notif-badge {
+      position: absolute; top: -3px; right: -3px; background: #FF4D4D; color: #fff;
+      font-size: 10px; font-weight: 700; min-width: 17px; height: 17px; border-radius: 99px;
+      display: none; align-items: center; justify-content: center; padding: 0 4px;
+    }
+    .notif-badge.show { display: flex; }
+
+    /* Search bar */
+    .search-wrap { position: relative; margin-bottom: 10px; }
+    .search-input {
+      width: 100%; background: var(--bg-card); border: 1px solid var(--border); border-radius: 99px;
+      padding: 10px 16px 10px 38px; color: var(--text-primary); font-size: 13px; font-family: inherit; outline: none;
+    }
+    .search-input:focus { border-color: var(--accent); }
+    .search-icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); font-size: 14px; color: var(--text-muted); }
+
+    .chips-row { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px; flex-shrink: 0; }
+    .chips-row::-webkit-scrollbar { display: none; }
+    .chip {
+      padding: 7px 13px; border-radius: 99px; font-size: 12px; font-weight: 600; white-space: nowrap;
+      background: var(--bg-card); color: var(--text-muted); border: 1px solid var(--border); cursor: pointer;
+    }
+    .chip.active { background: var(--text-primary); color: var(--bg-dark); border-color: var(--text-primary); }
+
+    .pose-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
+    .pose-card {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 20px;
+      overflow: hidden; cursor: pointer; display: flex; flex-direction: column; transition: transform 0.15s;
+    }
+    .pose-card:active { transform: scale(0.97); }
+    .pose-preview {
+      height: 158px; position: relative; display: flex; align-items: center; justify-content: center;
+      background: radial-gradient(circle at 50% 35%, #372D45 0%, #1C1A22 100%);
+    }
+    .pose-badge {
+      position: absolute; top: 8px; left: 8px; background: rgba(18, 17, 22, 0.72);
+      backdrop-filter: blur(8px); padding: 3px 8px; border-radius: 99px; font-size: 10px; font-weight: 600; color: var(--text-primary);
+    }
+    .pose-fav {
+      position: absolute; top: 8px; right: 8px; width: 28px; height: 28px; border-radius: 50%;
+      background: rgba(18, 17, 22, 0.65); border: none; color: #fff; font-size: 13px;
+      display: flex; align-items: center; justify-content: center; cursor: pointer;
+    }
+    .pose-info { padding: 10px 11px 12px; }
+    .pose-title { font-size: 13px; font-weight: 700; margin: 0 0 3px; color: var(--text-primary); line-height: 1.25; }
+    .pose-meta { font-size: 11px; color: var(--text-muted); }
+
+    /* --- CAMERA STUDIO --- */
+    #view-camera { padding: 0; background: #000; position: relative; overflow: hidden; }
+    #ringLightWrapper {
+      position: relative; width: 100%; height: 100%; padding: 0;
+      transition: padding 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+      background: #000;
+    }
+    #ringLightWrapper.lit {
+      padding: calc(14px + env(safe-area-inset-top)) 14px calc(84px + env(safe-area-inset-bottom));
+      box-shadow: inset 0 0 65px var(--ring-glow, rgba(255,228,196,0.9));
+    }
+
+    #viewfinder {
+      position: relative; width: 100%; height: 100%; border-radius: 0; overflow: hidden;
+      background: #0A090D; transition: border-radius 0.25s ease; touch-action: none;
+    }
+    #ringLightWrapper.lit #viewfinder { border-radius: 26px; }
+
+    #camVideo {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      transform-origin: center center; transition: transform 0.12s ease-out;
+    }
+    #camFallback {
+      position: absolute; inset: 0; background: linear-gradient(160deg, #1E1A26 0%, #3A2634 55%, #8C4E38 100%);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 24px; color: var(--text-primary);
+    }
+    #camFallback.hidden { display: none; }
+
+    #lightTintOverlay {
+      position: absolute; inset: 0; pointer-events: none; mix-blend-mode: soft-light;
+      opacity: 0; transition: opacity 0.25s ease, background-color 0.25s ease; z-index: 2;
+    }
+    #screenFlashOverlay {
+      position: absolute; inset: 0; pointer-events: none; opacity: 0; z-index: 25;
+      transition: opacity 0.12s ease-out;
+    }
+
+    /* Rule of Thirds & Horizon Level */
+    #gridOverlay { position: absolute; inset: 0; pointer-events: none; z-index: 3; display: none; }
+    #gridOverlay.show { display: block; }
+    .grid-line-v1, .grid-line-v2 { position: absolute; top: 0; bottom: 0; width: 1px; background: rgba(255,255,255,0.22); }
+    .grid-line-v1 { left: 33.33%; } .grid-line-v2 { left: 66.66%; }
+    .grid-line-h1, .grid-line-h2 { position: absolute; left: 0; right: 0; height: 1px; background: rgba(255,255,255,0.22); }
+    .grid-line-h1 { top: 33.33%; } .grid-line-h2 { top: 66.66%; }
+    #horizonLevel {
+      position: absolute; top: 50%; left: 50%; width: 90px; height: 2px; margin-left: -45px; margin-top: -1px;
+      background: rgba(255,255,255,0.45); pointer-events: none; z-index: 4; display: none; transition: background 0.15s;
+    }
+    #horizonLevel.show { display: block; }
+    #horizonLevel.flat { background: #4ADE80; box-shadow: 0 0 8px #4ADE80; }
+
+    #poseGuideLayer {
+      position: absolute; inset: 0; pointer-events: none; display: flex; align-items: center; justify-content: center;
+      padding: 68px 20px 140px; z-index: 4; transition: transform 0.2s ease;
+    }
+    #poseGuideLayer img.custom-ref {
+      max-width: 82%; max-height: 82%; object-fit: contain; opacity: 0.48;
+      filter: drop-shadow(0 0 10px rgba(0,0,0,0.6)); border-radius: 16px;
+    }
+
+    .cam-top-bar {
+      position: absolute; top: calc(10px + env(safe-area-inset-top)); left: 10px; right: 10px; z-index: 10;
+      display: flex; align-items: center; justify-content: space-between; gap: 4px;
+    }
+    .glass-pill {
+      background: rgba(18, 17, 22, 0.65); backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.14); color: #fff; border-radius: 99px;
+      padding: 6px 10px; font-size: 11px; font-weight: 600; display: flex; align-items: center; gap: 4px; cursor: pointer;
+    }
+    .glass-pill.active { border-color: var(--accent); color: var(--accent); }
+
+    .coach-hud {
+      position: absolute; top: calc(50px + env(safe-area-inset-top)); left: 12px; right: 12px; z-index: 10;
+      background: rgba(18, 17, 22, 0.58); backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.12); border-radius: 14px; padding: 7px 11px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .coach-hud h4 { margin: 0; font-size: 12px; font-weight: 700; color: var(--accent); }
+    .coach-hud p { margin: 1px 0 0; font-size: 10.5px; color: rgba(255,255,255,0.88); line-height: 1.25; }
+
+    .zoom-bar {
+      position: absolute; bottom: calc(178px + env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); z-index: 10;
+      display: flex; gap: 4px; background: rgba(18, 17, 22, 0.65); backdrop-filter: blur(10px);
+      padding: 3px; border-radius: 99px; border: 1px solid rgba(255,255,255,0.14);
+    }
+    .zoom-btn {
+      min-width: 34px; height: 26px; border-radius: 99px; border: none; background: transparent;
+      color: #fff; font-size: 11px; font-weight: 700; cursor: pointer; padding: 0 6px;
+    }
+    .zoom-btn.active { background: var(--accent); color: #121116; }
+
+    .cam-controls {
+      position: absolute; bottom: calc(84px + env(safe-area-inset-bottom)); left: 0; right: 0; z-index: 10;
+      display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 0 16px;
+    }
+    .light-strip {
+      display: flex; align-items: center; gap: 8px; background: rgba(18, 17, 22, 0.65);
+      backdrop-filter: blur(12px); padding: 5px 11px; border-radius: 99px; border: 1px solid rgba(255,255,255,0.12);
+    }
+    .color-dot {
+      width: 20px; height: 20px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.35);
+      cursor: pointer; transition: transform 0.15s;
+    }
+    .color-dot.active { transform: scale(1.22); border-color: #fff; }
+
+    .shutter-row { width: 100%; display: flex; align-items: center; justify-content: space-around; margin-top: 2px; }
+    .shutter-btn {
+      width: 68px; height: 68px; border-radius: 50%; background: transparent;
+      border: 3.5px solid #fff; padding: 4px; cursor: pointer; transition: transform 0.12s;
+    }
+    .shutter-btn:active { transform: scale(0.92); }
+    .shutter-inner { width: 100%; height: 100%; border-radius: 50%; background: #fff; }
+
+    .mode-switch {
+      display: flex; background: rgba(18, 17, 22, 0.65); backdrop-filter: blur(12px);
+      border-radius: 99px; padding: 3px; border: 1px solid rgba(255,255,255,0.12);
+    }
+    .mode-btn {
+      border: none; background: transparent; color: var(--text-muted); font-size: 10.5px; font-weight: 700;
+      padding: 5px 9px; border-radius: 99px; cursor: pointer;
+    }
+    .mode-btn.active { background: var(--accent); color: #121116; }
+
+    /* --- FRIENDS & CHAT --- */
+    .id-banner {
+      background: linear-gradient(135deg, #262033 0%, #1C1A22 100%);
+      border: 1px solid var(--border); border-radius: 20px; padding: 14px 16px; margin-bottom: 14px;
+    }
+    .id-code-box {
+      display: flex; align-items: center; justify-content: space-between;
+      background: rgba(0,0,0,0.35); border: 1px dashed rgba(232,131,92,0.5);
+      border-radius: 12px; padding: 10px 14px; margin-top: 8px;
+    }
+    .friend-card {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 18px;
+      padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 9px;
+    }
+    .friend-avatar {
+      width: 44px; height: 44px; border-radius: 50%; background: var(--accent-soft);
+      border: 1.5px solid var(--accent); color: var(--accent); font-weight: 700; font-size: 16px;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0; overflow: hidden;
+    }
+    .friend-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .online-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--green); display: inline-block; margin-right: 5px; }
+
+    /* --- OWN IG PROFILE & GALLERY --- */
     .profile-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 16px;
-      margin-bottom: 14px;
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 22px;
+      padding: 16px; margin-bottom: 14px;
     }
     .profile-top { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }
     .avatar-circle {
-      width: 56px;
-      height: 56px;
-      border-radius: 50%;
-      background: var(--accent-soft);
-      border: 2px solid var(--accent);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: var(--font-serif);
-      font-size: 26px;
-      color: var(--accent);
+      width: 68px; height: 68px; border-radius: 50%; background: linear-gradient(135deg, #E8835C, #9B4D6A);
+      display: flex; align-items: center; justify-content: center; font-size: 26px; font-weight: 700; color: #121116;
+      flex-shrink: 0; overflow: hidden; position: relative; cursor: pointer; border: 2px solid var(--accent);
+    }
+    .avatar-circle img { width: 100%; height: 100%; object-fit: cover; }
+    .avatar-edit-badge {
+      position: absolute; bottom: 0; left: 0; right: 0; background: rgba(18,17,22,0.75);
+      color: #fff; font-size: 9px; text-align: center; padding: 2px 0; font-weight: 700;
     }
     .stats-row { display: flex; gap: 18px; }
-    .stat-num { font-weight: 700; font-size: 16px; display: block; color: var(--text); }
+    .stat-num { font-size: 16px; font-weight: 700; display: block; }
     .stat-lbl { font-size: 11px; color: var(--text-muted); }
 
-    .feed-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 10px; }
+    .feed-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .feed-item {
-      aspect-ratio: 3/4;
-      border-radius: 12px;
-      overflow: hidden;
-      background: var(--bg-soft);
-      border: 1px solid var(--border);
-      position: relative;
-      cursor: pointer;
+      border-radius: 16px; overflow: hidden; background: var(--bg-card);
+      border: 1px solid var(--border); aspect-ratio: 3/4; position: relative; cursor: pointer;
     }
     .feed-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .pub-tag {
-      position: absolute;
-      bottom: 4px;
-      right: 4px;
-      background: rgba(18,17,22,0.78);
-      padding: 2px 6px;
-      border-radius: 6px;
-      font-size: 9.5px;
-      color: var(--accent);
+    .feed-item .pub-tag {
+      position: absolute; bottom: 6px; left: 6px; background: rgba(18,17,22,0.72);
+      padding: 3px 7px; border-radius: 99px; font-size: 10px; font-weight: 600;
     }
 
-    /* Bottom Navigation */
+    /* --- BOTTOM NAV --- */
     .bottom-nav {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      height: calc(62px + env(safe-area-inset-bottom, 8px));
-      padding-bottom: env(safe-area-inset-bottom, 8px);
-      background: rgba(28, 26, 34, 0.96);
-      backdrop-filter: blur(14px);
-      border-top: 1px solid var(--border);
-      display: flex;
-      justify-content: space-around;
-      align-items: center;
-      z-index: 30;
+      position: absolute; bottom: 0; left: 0; right: 0; z-index: 30;
+      height: calc(68px + env(safe-area-inset-bottom)); padding-bottom: env(safe-area-inset-bottom);
+      background: rgba(18, 17, 22, 0.92); backdrop-filter: blur(18px);
+      border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-around;
     }
     .nav-btn {
-      background: none;
-      border: none;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 3px;
-      color: var(--text-muted);
-      font-size: 10.5px;
-      font-weight: 600;
-      cursor: pointer;
-      padding: 6px 10px;
+      background: none; border: none; color: var(--text-muted); display: flex; flex-direction: column;
+      align-items: center; gap: 3px; font-size: 10.5px; font-weight: 600; cursor: pointer; padding: 6px 12px;
       position: relative;
     }
     .nav-btn.active { color: var(--accent); }
-    .nav-btn svg { width: 20px; height: 20px; stroke-width: 1.9; }
+    .nav-btn svg { width: 21px; height: 21px; stroke-width: 1.9; }
 
-    /* Modals */
+    /* --- MODALS --- */
     .modal {
-      position: absolute;
-      inset: 0;
-      z-index: 60;
-      background: var(--bg);
-      display: flex;
-      flex-direction: column;
-      padding: calc(env(safe-area-inset-top, 14px) + 10px) 18px calc(env(safe-area-inset-bottom, 18px) + 14px);
+      position: absolute; inset: 0; z-index: 80; background: rgba(12, 11, 15, 0.96);
+      backdrop-filter: blur(18px); display: flex; flex-direction: column;
+      padding: calc(14px + env(safe-area-inset-top)) 18px calc(20px + env(safe-area-inset-bottom));
       overflow-y: auto;
     }
     .modal.hidden { display: none; }
+    .modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; gap: 8px; }
 
-    .modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; flex-shrink: 0; }
-    .icon-circle {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      color: var(--text);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 16px;
-      cursor: pointer;
+    .look-strip { display: flex; gap: 8px; overflow-x: auto; padding: 10px 0; }
+    .look-strip::-webkit-scrollbar { display: none; }
+    .look-chip {
+      padding: 7px 13px; border-radius: 99px; background: var(--bg-card); border: 1px solid var(--border);
+      color: var(--text-primary); font-size: 12px; font-weight: 600; white-space: nowrap; cursor: pointer;
     }
+    .look-chip.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
 
     /* Chat Window */
     .chat-messages {
-      flex: 1;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      padding: 8px 2px;
+      flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 8px;
+      padding: 8px 2px; margin-bottom: 10px;
     }
     .msg-bubble {
-      max-width: 78%;
-      padding: 10px 14px;
-      border-radius: 18px;
-      font-size: 13.5px;
-      line-height: 1.38;
-      word-break: break-word;
+      max-width: 78%; padding: 10px 13px; border-radius: 18px; font-size: 13.5px; line-height: 1.35; word-break: break-word;
     }
-    .msg-bubble.me {
-      align-self: flex-end;
-      background: var(--accent);
-      color: #121116;
-      border-bottom-right-radius: 4px;
-      font-weight: 500;
-    }
-    .msg-bubble.them {
-      align-self: flex-start;
-      background: var(--bg-card);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-bottom-left-radius: 4px;
-    }
-    .msg-img {
-      max-width: 100%;
-      border-radius: 12px;
-      margin-top: 4px;
-      display: block;
-    }
-    .chat-input-bar {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding-top: 10px;
-      border-top: 1px solid var(--border);
-      flex-shrink: 0;
-    }
+    .msg-bubble.me { align-self: flex-end; background: var(--accent); color: #121116; border-bottom-right-radius: 4px; font-weight: 500; }
+    .msg-bubble.them { align-self: flex-start; background: var(--bg-elevated); color: var(--text-primary); border-bottom-left-radius: 4px; }
+    .msg-img { max-width: 100%; border-radius: 12px; margin-top: 4px; display: block; }
+    .chat-input-bar { display: flex; gap: 8px; align-items: center; }
 
-    .look-strip { display: flex; gap: 8px; overflow-x: auto; padding: 10px 0; scrollbar-width: none; }
-    .look-chip {
-      padding: 7px 13px;
-      border-radius: var(--radius-pill);
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      color: var(--text-muted);
-      font-size: 12px;
-      font-weight: 600;
-      white-space: nowrap;
-      cursor: pointer;
+    #toast {
+      position: absolute; top: calc(16px + env(safe-area-inset-top)); left: 50%; transform: translateX(-50%) translateY(-20px);
+      background: var(--text-primary); color: var(--bg-dark); padding: 8px 16px; border-radius: 99px;
+      font-size: 12.5px; font-weight: 700; z-index: 200; opacity: 0; pointer-events: none; transition: all 0.25s;
+      white-space: nowrap; box-shadow: 0 8px 24px rgba(0,0,0,0.4);
     }
-    .look-chip.active { background: var(--accent); color: #121116; border-color: var(--accent); }
-
-    .toast {
-      position: fixed;
-      top: calc(env(safe-area-inset-top, 16px) + 52px);
-      left: 50%;
-      transform: translateX(-50%);
-      background: var(--bg-soft);
-      color: var(--text);
-      border: 1px solid var(--accent);
-      padding: 8px 15px;
-      border-radius: var(--radius-pill);
-      font-size: 12px;
-      font-weight: 600;
-      z-index: 120;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s;
-      white-space: nowrap;
-    }
-    .toast.show { opacity: 1; }
+    #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
   </style>
 </head>
 <body>
 <div id="app">
-  <div id="toast" class="toast"></div>
-  <div id="screenFlashOverlay"></div>
-  <input type="file" id="customPoseInput" accept="image/*" style="display:none;" onchange="handleCustomPoseUpload(event)" />
-  <input type="file" id="chatPhotoInput" accept="image/*" style="display:none;" onchange="handleChatPhotoUpload(event)" />
+  <div id="toast">Uloženo</div>
+  <input type="file" id="customPoseInput" accept="image/*" style="display:none" onchange="handleCustomPoseUpload(event)" />
+  <input type="file" id="chatPhotoInput" accept="image/*" style="display:none" onchange="handleChatPhotoUpload(event)" />
+  <input type="file" id="avatarUploadInput" accept="image/*" style="display:none" onchange="handleAvatarUpload(event)" />
 
-  <!-- ONBOARDING -->
+  <!-- 3-STEP ONBOARDING -->
   <div id="onboarding">
-    <div class="ob-progress">
-      <div class="ob-bar active" id="obBar0"></div>
-      <div class="ob-bar" id="obBar1"></div>
-      <div class="ob-bar" id="obBar2"></div>
+    <div class="ob-top">
+      <div class="ob-progress">
+        <div class="ob-bar active" id="bar-0"></div>
+        <div class="ob-bar" id="bar-1"></div>
+        <div class="ob-bar" id="bar-2"></div>
+      </div>
+      <button class="btn-ghost" onclick="skipOb()">Přeskočit</button>
     </div>
 
-    <div class="ob-step active" id="obStep0">
-      <div class="serif" style="font-size:25px; margin-bottom:14px;">Pózovač</div>
-      <div class="ob-arch" id="obHeroMannequin"></div>
-      <h1 class="ob-title">Už nikdy strnule<br>na <em>fotkách.</em></h1>
-      <p class="ob-sub">Živé 3D vedení póz v plném rozlišení kamery, hlasový kouč i sdílení fotek s přáteli.</p>
+    <div class="ob-step active" id="ob-0">
+      <div>
+        <div class="hero-illustration" id="obHeroMannequin"></div>
+        <h1 class="serif" style="font-size:38px; margin:0 0 10px;">100 reálných póz<br><em>přímo do kamery.</em></h1>
+        <p style="font-size:14.5px; line-height:1.5; color:var(--text-muted); margin:0;">
+          Vyber si ze 100 reálných póz pro kluka, holku, pár, u auta i v zrcadle, srovnej se podle šablony a foť v plném rozlišení.
+        </p>
+      </div>
       <button class="btn-primary" onclick="nextOb(1)">Začít →</button>
     </div>
 
-    <div class="ob-step" id="obStep1">
-      <div class="serif" style="font-size:25px; margin-bottom:18px;">Pózovač</div>
-      <h1 class="ob-title">Jak ti máme<br><em>říkat?</em></h1>
-      <p class="ob-sub">Zadej své jméno. Automaticky ti vytvoříme tvé 8místné ID pro přidávání přátel.</p>
-      <div class="name-input-wrap">
-        <input type="text" id="userNameInput" class="name-input" placeholder="Tvoje jméno..." autocomplete="off" />
+    <div class="ob-step" id="ob-1">
+      <div>
+        <h1 class="serif" style="font-size:36px; margin:8px 0 10px;">Jak ti máme<br><em>říkat?</em></h1>
+        <p style="font-size:14px; color:var(--text-muted); margin:0 0 18px;">
+          Jméno i profilovku si můžeš kdykoliv změnit ve svém profilu.
+        </p>
+        <input type="text" id="userNameInput" class="dark-input" placeholder="Tvoje jméno nebo přezdívka..." maxlength="24" />
       </div>
-      <button class="btn-primary" onclick="nextOb(2)" style="margin-top:24px;">Pokračovat →</button>
-      <button class="btn-link" onclick="skipOb()">Přeskočit</button>
+      <button class="btn-primary" onclick="nextOb(2)">Pokračovat →</button>
     </div>
 
-    <div class="ob-step" id="obStep2">
-      <div class="serif" style="font-size:25px; margin-bottom:12px;">Pózovač</div>
-      <h1 class="ob-title" id="obMomentTitle">Co budeš fotit<br><em>nejčastěji?</em></h1>
-      <p class="ob-sub">Připravíme ti pózy přesně na míru.</p>
-      <div class="pill-grid">
-        <div class="choice-card selected" data-cat="Romantika & Pár" onclick="selectMoment(this)">
-          <span class="emoji">🥂</span>
-          <span class="c-title">Rande & Pár</span>
-          <span class="c-desc">Objetí, polibky, ve dvou</span>
-        </div>
-        <div class="choice-card" data-cat="Město & Ulice" onclick="selectMoment(this)">
-          <span class="emoji">☕</span>
-          <span class="c-title">Město & Káva</span>
-          <span class="c-desc">Street style a momentky</span>
-        </div>
-        <div class="choice-card" data-cat="Dovolená & Výhledy" onclick="selectMoment(this)">
-          <span class="emoji">🏔️</span>
-          <span class="c-title">Výhledy & Příroda</span>
-          <span class="c-desc">Západ slunce a cestování</span>
-        </div>
-        <div class="choice-card" data-cat="Večer & Selfie" onclick="selectMoment(this)">
-          <span class="emoji">✨</span>
-          <span class="c-title">Večer & Selfie</span>
-          <span class="c-desc">Selfie se světlem displeje</span>
+    <div class="ob-step" id="ob-2">
+      <div>
+        <h1 class="serif" style="font-size:34px; margin:6px 0 8px;" id="obMomentTitle">Koho budeš fotit<br><em>nejčastěji?</em></h1>
+        <p style="font-size:13.5px; color:var(--text-muted); margin:0;">Vyber hlavní kategorii – ostatní pózy máš vždy po ruce.</p>
+        <div class="choice-grid">
+          <div class="choice-card selected" data-cat="Pár" onclick="selectMoment(this)">
+            <span class="choice-icon">🤍</span>
+            <span class="choice-title">Ve dvou / Pár</span>
+            <span class="choice-sub">25 póz pro dvojici</span>
+          </div>
+          <div class="choice-card" data-cat="Kluk" onclick="selectMoment(this)">
+            <span class="choice-icon">🧢</span>
+            <span class="choice-title">Pro kluka</span>
+            <span class="choice-sub">25 street & solo póz</span>
+          </div>
+          <div class="choice-card" data-cat="Holka" onclick="selectMoment(this)">
+            <span class="choice-icon">✨</span>
+            <span class="choice-title">Pro holku</span>
+            <span class="choice-sub">25 portrét & IG póz</span>
+          </div>
+          <div class="choice-card" data-cat="all" onclick="selectMoment(this)">
+            <span class="choice-icon">🔥</span>
+            <span class="choice-title">Všechno (100)</span>
+            <span class="choice-sub">Auto, zrcadlo, fitko</span>
+          </div>
         </div>
       </div>
-      <button class="btn-primary" onclick="finishOb()">Otevřít aplikaci →</button>
+      <button class="btn-primary" onclick="finishOb()">Otevřít 100 póz →</button>
     </div>
   </div>
 
-  <!-- HEADER -->
-  <header class="brand-header">
-    <button class="header-icon-btn" title="Náhodná póza" onclick="randomPoseRoulette()">🎲</button>
-    <span>Pózovač</span>
-    <button class="header-icon-btn" title="Oznámení" onclick="openNotificationsModal()">
-      🔔
-      <span class="notif-badge" id="notifBadge">0</span>
-    </button>
-  </header>
-
-  <!-- VIEW 1: IDEAS / POSES -->
+  <!-- VIEW 1: 100 POSES DISCOVER -->
   <section id="view-ideas" class="view active">
-    <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-bottom: 10px;">
+    <div class="header-row">
       <div>
-        <h2 class="serif" style="font-size:29px; margin:0; line-height:1.1;" id="greetingHeader">Pózy, které ti <em>sednou.</em></h2>
-        <p style="font-size:12px; color:var(--text-muted); margin:4px 0 0;">Klepni na pózu nebo nahraj vlastní předlohu.</p>
+        <h1 class="serif" style="font-size:29px; margin:0;" id="greetingHeader">100 póz, které ti <em>sednou.</em></h1>
+        <div style="font-size:11.5px; color:var(--text-muted);" id="poseCountSubtitle">Zobrazeno 100 z 100 reálných póz</div>
       </div>
-      <button class="chip" style="border-color:var(--accent); color:var(--accent);" onclick="document.getElementById('customPoseInput').click()">+ Vlastní póza</button>
+      <div style="display:flex; gap:7px;">
+        <button class="icon-circle" title="Vlastní fotka jako šablona" onclick="document.getElementById('customPoseInput').click()">＋</button>
+        <button class="icon-circle" title="Oznámení" onclick="openNotificationsModal()">
+          🔔<span class="notif-badge" id="notifBadge">0</span>
+        </button>
+        <button class="icon-circle" title="Náhodná póza" onclick="randomPoseRoulette()">🎲</button>
+      </div>
     </div>
 
-    <div class="filter-row" id="categoryChips">
-      <button class="chip active" data-filter="all">Všechny (12)</button>
-      <button class="chip" data-filter="Romantika & Pár">♥ Romantika & Pár</button>
-      <button class="chip" data-filter="Město & Ulice">Město & Ulice</button>
-      <button class="chip" data-filter="Dovolená & Výhledy">Výhledy</button>
-      <button class="chip" data-filter="Večer & Selfie">Selfie & Večer</button>
-      <button class="chip" data-filter="Auto & Moto">Auto & Moto</button>
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="poseSearchInput" class="search-input" placeholder="Hledej pózu (např. auto, zrcadlo, západ, kavárna)..." oninput="filterPoses()" />
+    </div>
+
+    <div class="chips-row" id="categoryChips">
+      <button class="chip active" data-filter="all">Vše (100)</button>
+      <button class="chip" data-filter="Pár">Pár (25)</button>
+      <button class="chip" data-filter="Kluk">Kluk (25)</button>
+      <button class="chip" data-filter="Holka">Holka (25)</button>
+      <button class="chip" data-filter="Auto & Fitko">Auto & Fitko</button>
+      <button class="chip" data-filter="Selfie & Zrcadlo">Selfie & Zrcadlo</button>
+      <button class="chip" data-filter="Město & Výhledy">Město & Výhledy</button>
+      <button class="chip" style="border-color:var(--accent); color:var(--accent);" onclick="document.getElementById('customPoseInput').click()">＋ Vlastní fotka</button>
     </div>
 
     <div class="pose-grid" id="poseGrid"></div>
@@ -995,104 +500,101 @@
 
   <!-- VIEW 2: CAMERA STUDIO -->
   <section id="view-camera" class="view">
-    <div class="cam-top-bar">
-      <button class="cam-pill" id="activePosePill" onclick="cyclePose()">Pose: Objetí ▾</button>
-      <button class="cam-pill" id="timerPill" onclick="toggleTimer()">⏱ 0s</button>
-      <button class="cam-pill" id="voicePill" onclick="toggleVoiceCoach()">🔊 Hlas</button>
-      <button class="cam-pill" id="burstPill" onclick="toggleBurst()">⚡ 1x</button>
-      <button class="cam-pill" id="gridPill" onclick="toggleGrid()">⊞ Mřížka</button>
-      <button class="cam-pill" onclick="flipPoseMirror()">⇄ Zrcadlit</button>
-    </div>
-
-    <div class="ring-light-wrapper" id="ringLightWrapper">
-      <div class="viewfinder" id="viewfinder">
+    <div id="ringLightWrapper">
+      <div id="viewfinder">
         <video id="camVideo" autoplay playsinline muted></video>
+        <div id="lightTintOverlay"></div>
+        <div id="screenFlashOverlay"></div>
+
         <div id="gridOverlay">
-          <div class="grid-line-v1"></div>
-          <div class="grid-line-v2"></div>
-          <div class="grid-line-h1"></div>
-          <div class="grid-line-h2"></div>
+          <div class="grid-line-v1"></div><div class="grid-line-v2"></div>
+          <div class="grid-line-h1"></div><div class="grid-line-h2"></div>
         </div>
         <div id="horizonLevel"></div>
-        <div id="lightTintOverlay"></div>
+
+        <div id="camFallback" class="hidden">
+          <p style="font-size:14px; font-weight:600; margin:0 0 6px;">Živý náhled kamery čeká na povolení</p>
+          <p style="font-size:12px; color:rgba(255,255,255,0.75); max-width:260px; margin:0 0 14px;">Povol přístup ke kameře v prohlížeči (HTTPS), nebo otestuj spoušť nanečisto.</p>
+          <button class="btn-primary" style="width:auto; padding:10px 18px; font-size:13px;" onclick="startCamera()">Povolit kameru</button>
+        </div>
+
         <div id="poseGuideLayer"></div>
 
-        <div class="cam-hud-top">
-          <div class="coach-box">
-            <strong id="hudTitle">Objetí zezadu u výhledu</strong>
-            <span class="coach-sub" id="hudTip">Postav se za partnerku, ruce kolem pasu, hlavy k sobě.</span>
+        <div class="cam-top-bar">
+          <button class="glass-pill" id="activePosePill" onclick="cyclePose()">#1 Póza ▾</button>
+          <div style="display:flex; gap:5px;">
+            <button class="glass-pill" id="gridPill" onclick="toggleGrid()" title="Mřížka a vodováha">⊞</button>
+            <button class="glass-pill active" id="voicePill" onclick="toggleVoiceCoach()" title="Hlasový kouč">🔊</button>
+            <button class="glass-pill" id="burstPill" onclick="toggleBurst()" title="3 snímky za sebou">⚡ 1x</button>
+            <button class="glass-pill" id="timerPill" onclick="toggleTimer()">⏱ 0s</button>
           </div>
-          <div class="match-ring" id="matchScore">94</div>
         </div>
 
-        <div id="camFallback">
-          <div style="font-size:34px; margin-bottom:10px;">📷</div>
-          <div class="serif" style="font-size:24px; margin-bottom:6px;">Zapni živý fotoaparát</div>
-          <p style="font-size:12.5px; color:var(--text-muted); max-width:250px; margin:0 0 16px;">Povol přístup ke kameře v plném nativním rozlišení senzoru.</p>
-          <button class="btn-primary" style="width:auto; padding:12px 22px;" onclick="startCamera()">Povolit fotoaparát</button>
+        <div class="coach-hud">
+          <div style="flex:1; min-width:0;">
+            <h4 id="hudTitle" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Objetí zezadu u výhledu</h4>
+            <p id="hudTip">Postav se za ni, obejmi ji kolem pasu a opřete si hlavy o sebe.</p>
+          </div>
+          <button class="glass-pill" style="padding:5px 9px;" onclick="flipPoseMirror()" title="Zrcadlit pózu">⇄</button>
         </div>
 
-        <div class="cam-hud-bottom">
-          <div class="zoom-bar" id="zoomBar">
-            <button class="zoom-btn" data-zoom="0.5" onclick="setZoomLevel(0.5)">0.5x</button>
-            <button class="zoom-btn active" data-zoom="1" onclick="setZoomLevel(1)">1x</button>
-            <button class="zoom-btn" data-zoom="2" onclick="setZoomLevel(2)">2x</button>
+        <div class="zoom-bar" id="zoomBar">
+          <button class="zoom-btn" data-zoom="0.5" onclick="setZoomLevel(0.5)">0.5x</button>
+          <button class="zoom-btn active" data-zoom="1" onclick="setZoomLevel(1)">1x</button>
+          <button class="zoom-btn" data-zoom="2" onclick="setZoomLevel(2)">2x</button>
+        </div>
+
+        <div class="cam-controls">
+          <div class="light-strip">
+            <span style="font-size:10px; font-weight:700; color:var(--text-muted); margin-right:2px;">SVĚTLO</span>
+            <div class="color-dot active" style="background:#2A2832;" onclick="setScreenLight('none', '', this)" title="Vypnuto"></div>
+            <div class="color-dot" style="background:#FFF4E4;" onclick="setScreenLight('#FFF4E4', 'rgba(255,244,228,0.9)', this)" title="Teplá bílá"></div>
+            <div class="color-dot" style="background:#FFAD7A;" onclick="setScreenLight('#FFAD7A', 'rgba(255,173,122,0.9)', this)" title="Golden Hour"></div>
+            <div class="color-dot" style="background:#FF94C2;" onclick="setScreenLight('#FF94C2', 'rgba(255,148,194,0.9)', this)" title="Růžová"></div>
+            <div class="color-dot" style="background:#8AE2FF;" onclick="setScreenLight('#8AE2FF', 'rgba(138,226,255,0.9)', this)" title="Studená"></div>
+          </div>
+
+          <div class="shutter-row">
+            <button class="icon-circle" id="lastThumbBtn" onclick="openLastPhoto()" style="width:44px; height:44px; overflow:hidden; padding:0;">
+              <span id="lastThumbIcon">🖼️</span>
+            </button>
+            <button class="shutter-btn" onclick="triggerShutter()" aria-label="Vyfotit">
+              <div class="shutter-inner"></div>
+            </button>
+            <button class="icon-circle" onclick="flipCamera()" style="width:44px; height:44px;" title="Otočit kameru">🔄</button>
           </div>
 
           <div class="mode-switch">
-            <button class="mode-btn active" data-guide="ghost" onclick="setGuideMode('ghost', this)">Postava</button>
-            <button class="mode-btn" data-guide="outline" onclick="setGuideMode('outline', this)">Obrys</button>
-            <button class="mode-btn" data-guide="off" onclick="setGuideMode('off', this)">Vypnout</button>
+            <button class="mode-btn active" onclick="setGuideMode('ghost', this)">Průhledná</button>
+            <button class="mode-btn" onclick="setGuideMode('outline', this)">Obrys</button>
+            <button class="mode-btn" onclick="setGuideMode('off', this)">Bez</button>
           </div>
         </div>
       </div>
     </div>
-
-    <!-- Screen Light Color Selector -->
-    <div class="light-bar">
-      <button class="color-dot off-dot active" title="Bez světla" onclick="setScreenLight('none', '', this)">✕</button>
-      <button class="color-dot" style="background:#FF3B5C;" onclick="setScreenLight('#FF3B5C', 'rgba(255,59,92,0.6)', this)"></button>
-      <button class="color-dot" style="background:#FFD60A;" onclick="setScreenLight('#FFD60A', 'rgba(255,214,10,0.6)', this)"></button>
-      <button class="color-dot" style="background:#E8835C;" onclick="setScreenLight('#E8835C', 'rgba(232,131,92,0.6)', this)"></button>
-      <button class="color-dot" style="background:#FF5EBA;" onclick="setScreenLight('#FF5EBA', 'rgba(255,94,186,0.6)', this)"></button>
-      <button class="color-dot" style="background:#9D6BFF;" onclick="setScreenLight('#9D6BFF', 'rgba(157,107,255,0.6)', this)"></button>
-      <button class="color-dot" style="background:#38D9F5;" onclick="setScreenLight('#38D9F5', 'rgba(56,217,245,0.6)', this)"></button>
-      <button class="color-dot" style="background:#FFF6E5;" onclick="setScreenLight('#FFF6E5', 'rgba(255,246,229,0.75)', this)"></button>
-    </div>
-
-    <!-- Shutter & Flip Camera -->
-    <div class="shutter-row">
-      <button class="side-action" onclick="openLastPhoto()">
-        <div class="side-icon" id="lastThumbIcon">🖼️</div>
-        <span>Galerie</span>
-      </button>
-
-      <button class="shutter-btn" id="btnShutter" onclick="triggerShutter()"></button>
-
-      <button class="side-action" onclick="flipCamera()">
-        <div class="side-icon">🔄</div>
-        <span>Otočit</span>
-      </button>
-    </div>
   </section>
 
-  <!-- VIEW 3: FRIENDS, 8-DIGIT ID, IG PROFILES & ENCRYPTED CHAT -->
+  <!-- VIEW 3: FRIENDS & REAL-TIME ENCRYPTED CHAT -->
   <section id="view-friends" class="view">
-    <div class="id-banner">
-      <div>
-        <div style="font-size:11px; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.06em;">Tvoje 8místné ID účtu</div>
-        <div class="id-code" id="myFriendIdDisplay">0000-0000</div>
-        <div style="font-size:11px; color:var(--green); margin-top:2px;" id="connectionStatusText">● Připojeno k síti Pózovač</div>
-      </div>
-      <button class="btn-secondary" style="border-color:var(--accent); color:var(--accent);" onclick="copyInviteLink()">🔗 Sdílet odkaz</button>
+    <div class="header-row">
+      <h1 class="serif" style="font-size:30px; margin:0;">Přátelé & <em>Chat</em></h1>
+      <button class="icon-circle" onclick="copyInviteLink()" title="Sdílet odkaz">📤</button>
     </div>
 
-    <div class="search-box-row">
+    <div class="id-banner">
+      <div style="font-size:12px; color:var(--text-muted);">Tvoje osobní 8místné ID pro přidání přátel:</div>
+      <div class="id-code-box">
+        <strong id="myFriendIdDisplay" style="font-size:18px; letter-spacing:1.5px; color:var(--accent);">---- ----</strong>
+        <button class="btn-secondary" style="padding:6px 12px; font-size:11.5px;" onclick="copyInviteLink()">Kopírovat odkaz</button>
+      </div>
+      <div style="font-size:11px; color:var(--green); margin-top:7px;" id="connectionStatusText">● Připojování k síti...</div>
+    </div>
+
+    <div style="display:flex; gap:8px; margin-bottom:14px;">
       <input type="text" id="friendSearchInput" class="dark-input" placeholder="Zadej 8místné ID kámoše (např. 4829-1053)..." />
       <button class="btn-primary" style="width:auto; padding:0 18px;" onclick="sendFriendRequestById()">Přidat</button>
     </div>
 
-    <!-- Pending Requests -->
     <div id="pendingRequestsSection" style="display:none; margin-bottom:14px;">
       <h3 class="serif" style="font-size:21px; margin:0 0 8px;">Žádosti o přidání</h3>
       <div id="pendingRequestsList"></div>
@@ -1109,10 +611,14 @@
   <section id="view-saved" class="view">
     <div class="profile-card">
       <div class="profile-top">
-        <div class="avatar-circle" id="profileInitial">P</div>
-        <div style="flex:1;">
+        <div class="avatar-circle" id="profileAvatarBox" onclick="document.getElementById('avatarUploadInput').click()" title="Změnit profilovku">
+          <span id="profileInitial">P</span>
+          <span class="avatar-edit-badge">UPRAVIT</span>
+        </div>
+        <div style="flex:1; min-width:0;">
           <div class="serif" style="font-size:26px;" id="profileNameDisplay">Tvůj profil</div>
-          <div style="font-size:11.5px; color:var(--text-muted); margin-bottom:6px;">ID: <strong id="profileIdSmall" style="color:var(--accent);">----</strong></div>
+          <div style="font-size:12px; color:var(--text-primary); opacity:0.85; margin:2px 0 4px;" id="profileBioDisplay">Klikni na „Upravit profil“ pro přidání bio.</div>
+          <div style="font-size:11px; color:var(--text-muted); margin-bottom:6px;">ID: <strong id="profileIdSmall" style="color:var(--accent);">----</strong></div>
           <div class="stats-row">
             <div><span class="stat-num" id="statShots">0</span><span class="stat-lbl">snímků</span></div>
             <div><span class="stat-num" id="statPublic">0</span><span class="stat-lbl">veřejných</span></div>
@@ -1121,7 +627,7 @@
         </div>
       </div>
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
-        <button class="chip" style="font-size:11.5px;" onclick="editNamePrompt()">✎ Změnit jméno</button>
+        <button class="chip" style="font-size:11.5px;" onclick="openEditProfileModal()">✎ Upravit profil & fotku</button>
         <button class="chip" id="privacyToggleBtn" style="font-size:11.5px; border-color:var(--accent); color:var(--accent);" onclick="toggleProfilePrivacy()">🌐 Veřejný profil: ZAP</button>
       </div>
     </div>
@@ -1131,7 +637,7 @@
     <p id="emptyFeedMsg" style="font-size:13px; color:var(--text-muted); text-align:center; padding:24px 0;">Zatím žádné vyfocené snímky. Otevři Kameru a vyfoť první pózu!</p>
   </section>
 
-  <!-- BOTTOM NAVIGATION (4 Tabs) -->
+  <!-- BOTTOM NAVIGATION -->
   <nav class="bottom-nav">
     <button class="nav-btn active" data-tab="ideas" onclick="switchTab('ideas')">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
@@ -1162,13 +668,14 @@
 
     <div id="modalPreviewBox" style="height:230px; background:linear-gradient(180deg, #2A2136 0%, #583546 58%, #C46F4E 100%); border-radius:22px; display:flex; align-items:center; justify-content:center; margin-bottom:14px; border:1px solid var(--border);"></div>
 
+    <div style="display:flex; gap:6px; margin-bottom:6px;" id="modalMetaTags"></div>
     <h2 class="serif" style="font-size:30px; margin:0 0 10px;" id="modalPoseTitle">Název pózy</h2>
     <div id="modalSteps" style="display:flex; flex-direction:column; gap:8px; font-size:13.5px;"></div>
 
     <button class="btn-primary" style="margin-top:16px;" onclick="tryPoseInCamera()">Vyzkoušet v kameře →</button>
   </div>
 
-  <!-- MODAL 2: PHOTO EDITOR, ADD TO GALLERY & SHARE -->
+  <!-- MODAL 2: PHOTO EDITOR & ADD TO GALLERY -->
   <div id="photoModal" class="modal hidden">
     <div class="modal-head">
       <button class="icon-circle" onclick="closeModal('photoModal')">✕</button>
@@ -1206,10 +713,11 @@
 
     <div class="profile-card">
       <div class="profile-top">
-        <div class="avatar-circle" id="fpAvatar">K</div>
+        <div class="avatar-circle" id="fpAvatar" style="cursor:default;">K</div>
         <div>
           <div class="serif" style="font-size:26px;" id="fpName">Kamarád</div>
-          <div style="font-size:12px; color:var(--text-muted);" id="fpIdLabel">ID: 0000-0000</div>
+          <div style="font-size:12px; color:var(--text-primary); opacity:0.85; margin:2px 0;" id="fpBio"></div>
+          <div style="font-size:11.5px; color:var(--text-muted);" id="fpIdLabel">ID: 0000-0000</div>
         </div>
       </div>
       <button class="btn-primary" onclick="openChatWithActiveFriend()">🔒 Otevřít šifrovaný chat</button>
@@ -1217,7 +725,7 @@
 
     <h3 class="serif" style="font-size:22px; margin:4px 0 8px;">Veřejné fotky (klepni pro lajk ❤️)</h3>
     <div class="feed-grid" id="fpFeedGrid"></div>
-    <p id="fpEmptyMsg" style="font-size:13px; color:var(--text-muted); text-align:center; padding:24px 0;">Tento uživatel zatím nemá žádné veřejné fotky (nebo má soukromý profil).</p>
+    <p id="fpEmptyMsg" style="font-size:13px; color:var(--text-muted); text-align:center; padding:24px 0;">Tento uživatel zatím nemá žádné veřejné fotky.</p>
   </div>
 
   <!-- MODAL 4: ENCRYPTED REAL-TIME CHAT -->
@@ -1250,23 +758,154 @@
     <div id="notifList" style="display:flex; flex-direction:column; gap:8px;"></div>
     <p id="emptyNotifMsg" style="font-size:13px; color:var(--text-muted); text-align:center; padding:30px 0;">Žádná nová oznámení.</p>
   </div>
-</div>
 
+  <!-- MODAL 6: EDIT PROFILE (AVATAR, NAME, BIO) -->
+  <div id="editProfileModal" class="modal hidden">
+    <div class="modal-head">
+      <button class="icon-circle" onclick="closeModal('editProfileModal')">✕</button>
+      <span class="serif" style="font-size:22px;">Upravit profil</span>
+      <div style="width:38px;"></div>
+    </div>
+
+    <div style="display:flex; flex-direction:column; align-items:center; gap:10px; margin:10px 0 18px;">
+      <div class="avatar-circle" id="editModalAvatar" style="width:92px; height:92px; font-size:34px;" onclick="document.getElementById('avatarUploadInput').click()">P</div>
+      <div style="display:flex; gap:8px;">
+        <button class="btn-secondary" onclick="document.getElementById('avatarUploadInput').click()">📷 Vybrat profilovku</button>
+        <button class="btn-secondary" style="color:#FF6B6B;" onclick="removeUserAvatar()">Smazat fotku</button>
+      </div>
+    </div>
+
+    <label style="font-size:12px; color:var(--text-muted); margin-bottom:6px; font-weight:600;">Jméno nebo přezdívka</label>
+    <input type="text" id="editProfileNameInput" class="dark-input" placeholder="Tvoje jméno..." maxlength="24" style="margin-bottom:14px;" />
+
+    <label style="font-size:12px; color:var(--text-muted); margin-bottom:6px; font-weight:600;">Popis profilu (Bio)</label>
+    <input type="text" id="editProfileBioInput" class="dark-input" placeholder="Napiš krátké bio o sobě..." maxlength="80" style="margin-bottom:20px;" />
+
+    <button class="btn-primary" onclick="saveProfileChanges()">✓ Uložit změny profilu</button>
+  </div>
+</div>
 <script>
-  const POSES = [
-    { id: 'hug-back', title: 'Objetí zezadu u výhledu', cat: 'Romantika & Pár', type: 'couple', tip: 'Postav se za ni, obejmi ji kolem pasu a opřete si hlavy o sebe.', steps: ['Partnerka stojí vpředu a dívá se mírně do strany.', 'Objímáš ji zezadu kolem pasu.', 'Jeden z vás se usměje do objektivu.'], mannequin: 'coupleHug' },
-    { id: 'forehead-kiss', title: 'Čelo na čelo & polibek', cat: 'Romantika & Pár', type: 'couple', tip: 'Stůjte těsně naproti sobě, opřete se čely a zavřete oči.', steps: ['Postavte se bokem ke kameře.', 'Ruku jí polož jemně na tvář.', 'Opřete se čely těsně před polibkem.'], mannequin: 'coupleForehead' },
-    { id: 'street-lean', title: 'Opření na ulici s kolenem', cat: 'Romantika & Pár', type: 'couple', tip: 'Nakloňte se k sobě rameny a oba zvedněte jedno koleno.', steps: ['Stojíte vedle sebe, dívka má ruku přes tvoje rameno.', 'Oba pokrčíte vnější nohu.', 'Uvolněný úsměv přímo do kamery.'], mannequin: 'coupleStreet' },
-    { id: 'walk-hand', title: 'Chůze za ruku & ohlédnutí', cat: 'Romantika & Pár', type: 'couple', tip: 'Jděte pomalu vpřed, držte se za ruce a jeden se ohlédne.', steps: ['Partnerka jde o půl kroku napřed.', 'V půlce kroku se ohlédne přes rameno.', 'Ty se díváš na ni, ne do fotoaparátu.'], mannequin: 'coupleWalk' },
-    { id: 'date-flowers', title: 'Rande na ulici v objetí', cat: 'Romantika & Pár', type: 'couple', tip: 'Stojíte těsně u sebe, ruce v kapsách nebo kolem krku.', steps: ['Partnerka stojí zády ke kameře.', 'Objímá tě kolem krku.', 'Přirozený moment uprostřed ulice.'], mannequin: 'coupleDate' },
-    { id: 'sunset-dip', title: 'Taneční záklon při západu', cat: 'Romantika & Pár', type: 'couple', tip: 'Pevně ji podepři v pase a jemně zakloň do strany.', steps: ['Vykroč jednou nohou dopředu.', 'Jednou rukou ji jistíš za zády.', 'Oba se díváte na sebe.'], mannequin: 'coupleDip' },
-    { id: 'cafe-chin', title: 'Kavárna & opřená brada', cat: 'Město & Ulice', type: 'solo', tip: 'Opři loket o stůl a jemně si podepři tvář dlaní.', steps: ['Nakloň se mírně dopředu přes stůl.', 'Prsty jedné ruky uvolněně polož na tvář.', 'Druhou rukou se dotkni šálku.'], mannequin: 'soloCafe' },
-    { id: 'city-cap', title: 'Street style s kšiltovkou', cat: 'Město & Ulice', type: 'solo', tip: 'Sklop mírně hlavu, jednou rukou se dotkni kšiltu.', steps: ['Váha těla na zadní noze.', 'Pravou rukou se dotkni kšiltu.', 'Druhou ruku dej do kapsy.'], mannequin: 'soloStreet' },
-    { id: 'waterfall-lean', title: 'Výhled & ruka v bok', cat: 'Dovolená & Výhledy', type: 'solo', tip: 'Jednu ruku dej v bok, pokrč jedno koleno a zvedni bradu.', steps: ['Opři se jednou rukou o zábradlí.', 'Druhou ruku polož na bok.', 'Zvedni mírně bradu ke světlu.'], mannequin: 'soloView' },
-    { id: 'car-selfie', title: 'Večerní selfie se světlem', cat: 'Večer & Selfie', type: 'solo', tip: 'Zapni barvu světla pod hledáčkem a nastav 0.5x nebo 1x.', steps: ['Vyber barvu světla dole.', 'Jednu ruku zvedni k vlasům.', 'Dívej se přímo do čočky.'], mannequin: 'soloSelfie' },
-    { id: 'car-hood', title: 'Opření o kapotu auta', cat: 'Auto & Moto', type: 'solo', tip: 'Opři se bokem o přední blatník a překřiž kotníky.', steps: ['Stůj u předního kola auta.', 'Překřiž jednu nohu přes druhou.', 'Podívej se mírně mimo objektiv.'], mannequin: 'soloStreet' },
-    { id: 'couple-car', title: 'Ve dvou u auta při západu', cat: 'Auto & Moto', type: 'couple', tip: 'Oba se opřete zády o bok auta a podívejte se na sebe.', steps: ['Opřete se zády o dveře auta.', 'Držte se za ruce.', 'Usmějte se na sebe.'], mannequin: 'coupleStreet' }
+  // --- 100 REAL-LIFE POSES DATABASE (25 PÁR, 25 KLUK, 25 HOLKA, 25 MÍSTA/AUTO/SELFIE/FITKO) ---
+  const RAW_POSES = [
+    // === 1–25: PÁR ===
+    ["Objetí zezadu u výhledu", "Pár", "Romantika", "Postav se za ni, obejmi ji kolem pasu a opřete si hlavy o sebe.", "Partnerka stojí vpředu a dívá se mírně do strany.", "Objímáš ji zezadu kolem pasu a položíš bradu k rameni.", "Jeden se usměje do objektivu, druhý na partnera.", "couple_hug_back"],
+    ["Čelo na čelo těsně před polibkem", "Pár", "Romantika", "Stůjte naproti sobě bokem ke kameře, opřete se čely a zavřete oči.", "Postavte se těsně k sobě bokem ke kameře.", "Polož jí dlaň jemně na tvář nebo za krk.", "Opřete se čely a lehce se usmějte.", "couple_forehead"],
+    ["Chůze za ruku s ohlédnutím", "Pár", "Ulice", "Partnerka jde o půl kroku napřed a ohlédne se přes rameno.", "Držíte se za ruku a jdete pomalu vpřed.", "Dívka se v kroku ohlédne do foťáku.", "Ty se díváš na ni, ne do kamery.", "couple_walk"],
+    ["Opření na ulici s pokrčeným kolenem", "Pár", "Ulice", "Nakloňte se k sobě rameny a oba pokrčte vnější nohu.", "Stojíte vedle sebe, ona má ruku přes tvoje rameno.", "Oba zvednete jednu nohu opřenou o druhou.", "Uvolněný úsměv přímo do objektivu.", "couple_street"],
+    ["Ruka za krkem & pohled z očí do očí", "Pár", "Romantika", "Ona má ruku za tvým krkem, ty ji držíš v pase.", "Stůjte blízko u sebe od pasu nahoru.", "Dívka položí ruku za tvůj krk a přitáhne si tě.", "Dívejte se na sebe, foťte zblízka.", "couple_neck"],
+    ["Taneční záklon při západu slunce", "Pár", "Západ", "Pevně ji podepři v pase a jemně zakloň do strany.", "Vykroč jednou nohou dopředu pro stabilitu.", "Jednou rukou ji jistíš za zády, druhou držíš.", "Oba se smějete a díváte na sebe.", "couple_dip"],
+    ["Polibek na tvář z profilu", "Pár", "Romantika", "Ty jí dáváš pusu na tvář, ona se usmívá do kamery.", "Stojíte blízko sebe čelem/bokem ke kameře.", "Ty se nakloníš a políbíš ji na tvář.", "Partnerka se směje přímo do objektivu.", "couple_cheek"],
+    ["Sedení vedle sebe na schodech", "Pár", "Město", "Sedíte na schodech, ona má hlavu opřenou o tvoje rameno.", "Sedněte si těsně vedle sebe na schod.", "Jednu nohu natáhni níž, druhou pokrč.", "Dívka si opře hlavu o tvoje rameno.", "couple_sit"],
+    ["Pusa na čelo v objetí", "Pár", "Romantika", "Ona má zavřené oči, ty jí dáváš pusu na čelo.", "Obejmi ji oběma rukama kolem ramen nebo pasu.", "Ona opře hlavu o tvůj hrudník.", "Polib ji na čelo, foťte na 1x nebo 2x portrét.", "couple_forehead"],
+    ["Rande u stolu v kavárně", "Pár", "Kavárna", "Nakloníte se k sobě přes stůl, ruce spojené uprostřed.", "Sedíte naproti sobě nebo v rohu stolu.", "Položte ruce na stůl přes sebe.", "Usmějte se na sebe nad šálky kávy.", "couple_cafe"],
+    ["Chůze k objektivu v smíchu", "Pár", "Ulice", "Jděte bok po boku přímo ke kameře a povídejte si.", "Vykročte přirozeným krokem proti fotografovi.", "Držte se za ruce nebo kolem pasu.", "Nedívejte se do čočky, smějte se spolu.", "couple_walk"],
+    ["Pohled zezadu přes rameno na výhled", "Pár", "Výhledy", "Stojíte zády ke kameře před výhledem, hlavy nakloněné k sobě.", "Postavte se u zábradlí nebo vyhlídky zády k foťáku.", "Ty máš ruku kolem jejích ramen, ona kolem tvého pasu.", "Dívejte se do krajiny, neotáčejte se.", "couple_hug_back"],
+    ["Výskok nebo zvednutí v objetí", "Pár", "Zábava", "Zvedni ji kolem pasu, ona ti dá ruce kolem krku.", "Stůjte naproti sobě, pevně ji chytni v pase.", "Zvedni ji kousek nad zem.", "Oba se smějete, foťte sériově (Burst).", "couple_lift"],
+    ["Ruce v zadních kapsách při chůzi", "Pár", "Ulice", "Jdete zezadu od kamery, ruka v zadní kapse džínsů.", "Jdete vedle sebe zády ke kameře.", "Polož dlaň do její zadní kapsy nebo kolem pasu.", "Ona se lehce ohlédne do strany.", "couple_walk"],
+    ["Selfie v zrcadle výtahu / pokoje", "Pár", "Zrcadlo", "Ty držíš mobil, ona stojí těsně za tebou nebo před tebou.", "Postavte se před zrcadlo, přepni na 1x.", "Ona tě obejme kolem pasu a vykoukne přes rameno.", "Telefon drž ve výšce hrudníku, nezakrývej obličej.", "couple_mirror"],
+    ["0.5x širokoúhlé selfie shora ve dvou", "Pár", "Selfie", "Zapni 0.5x přední/zadní kameru, zvedni ruku vysoko nad hlavy.", "Přepni na 0.5x a natáhni ruku šikmo nahoru.", "Oba se přitiskněte hlavami k sobě a zakloňte se.", "Usmějte se nebo udělejte bláznivý výraz.", "couple_selfie05"],
+    ["Piknik na dece v parku", "Pár", "Příroda", "Ležíte nebo sedíte na trávě vedle sebe, foťte mírně shora.", "Sedněte si na deku opření o ruce dozadu.", "Ona natáhne nohy přes tvoje.", "Přirozený smích při západu slunce.", "couple_sit"],
+    ["Oba v kapucích / bundách zády k sobě", "Pár", "Street", "Opřete se o sebe zády, ruce v kapsách, pohled do strany.", "Postavte se zády k sobě, ramena se dotýkají.", "Založte ruce nebo je dejte do kapes.", "Jeden kouká doleva, druhý doprava.", "couple_street"],
+    ["Tanec na prázdné ulici večer", "Pár", "Večer", "Chytni ji za ruku a zatoč ji pod paží.", "Zvedni levou ruku a nech ji pod ní protočit.", "Druhou rukou ji chytni za pas.", "Foťte pod pouliční lampou.", "couple_dip"],
+    ["Sedení na kapotě auta při západu", "Pár", "Auto", "Sedíte vedle sebe na přední kapotě auta, nohy u sebe.", "Opřete se nebo si sedněte na kapotu.", "Ty máš ruku kolem jejích ramen.", "Díváte se na sebe nebo do dálky.", "couple_car"],
+    ["Detail spojených rukou v chůzi", "Pár", "Detail", "Zaostři jen na vaše propletené prsty při chůzi.", "Jděte vedle sebe, ruce volně u těla.", "Propleťte prsty a vyfoťte detail od pasu dolů.", "Skvělé jako doplňková fotka na IG.", "couple_walk"],
+    ["Opření o zábradlí na mostě", "Pár", "Město", "Opřete se lokty o zábradlí vedle sebe, hlavy u sebe.", "Postavte se vedle sebe k zábradlí.", "Opřete se předloktím a nakloňte se k sobě.", "Foťte z boku s rozmazaným městem v pozadí.", "couple_rail"],
+    ["Silueta proti západu slunce", "Pár", "Západ", "Stůjte z profilu proti zapadajícímu slunci v polibku.", "Postavte se na vyvýšené místo proti slunci.", "V hledáčku stáhni jas (expozici) dolů.", "Vznikne čistá černá silueta na oranžovém nebi.", "couple_forehead"],
+    ["Ona sedí na vysoké zídce, ty stojíš", "Pár", "Město", "Ona sedí ve výšce tvého hrudníku, ty stojíš mezi jejími koleny.", "Partnerka sedí na zídce nebo stole.", "Postavíš se těsně k ní, ruce na jejích bocích.", "Ona má ruce na tvých ramenou.", "couple_wall"],
+    ["Společný smích v autě na předních sedadlech", "Pár", "Auto", "Foťte ze zadního sedadla nebo přes stažené okénko.", "Sedíte na místě řidiče a spolujezdce.", "Otočte se hlavami k sobě.", "Zapni teplé světlo displeje, pokud je večer.", "couple_car"],
+
+    // === 26–50: KLUK ===
+    ["Chůze po ulici s rukama v kapsách", "Kluk", "Street", "Vykroč přirozeně vpřed, ruce v kapsách bundy, pohled mimo kameru.", "Vykroč jednou nohou dopředu v přirozeném kroku.", "Dej ruce do kapes kalhot nebo bundy.", "Podívej se mírně do strany, ne přímo do objektivu.", "boy_walk"],
+    ["Sed na schodech s lokty na kolenou", "Kluk", "Město", "Sedni si na schody, rozkroč nohy, opři předloktí o kolena.", "Sedni si na schod, jednu nohu dej o stupeň níž.", "Opři předloktí o stehna a spoj ruce.", "Narovnej záda a podívej se sebevědomě do kamery.", "boy_stairs"],
+    ["Opření zády o zeď s pokrčenou nohou", "Kluk", "Street", "Opři se lopatkami o zeď a jednu nohu opři chodidlem o zeď za sebou.", "Postav se zády ke cihlové nebo betonové zdi.", "Pokrč pravou nohu a opři podrážku o zeď.", "Ruce dej do kapes nebo založ na hrudi.", "boy_wall_lean"],
+    ["Úprava hodinek / rukávu v kroku", "Kluk", "Elegantní", "Dívej se dolů na zápěstí, jako by sis zapínal hodinky nebo rukáv.", "Stůj mírně bokem ke kameře.", "Pravou rukou uchop zápěstí nebo manžetu levé ruky.", "Sklop pohled na ruce – vypadá to přirozeně a nenuceně.", "boy_watch"],
+    ["Dotek kšiltovky nebo kapuce", "Kluk", "Street", "Jednou rukou se chytni za kšilt čepice, druhou nech v kapse.", "Zvedni pravou ruku ke kšiltu nebo límci mikiny.", "Sklop mírně hlavu dolů.", "Druhou ruku nech uvolněně v kapse.", "boy_cap"],
+    ["Pohled přes rameno při odchodu", "Kluk", "Město", "Stojíš zády ke kameře, v kroku otočíš hlavu přes rameno.", "Otoč se zády k fotografovi a vykroč.", "Otoč jen hlavu přes levé rameno směrem ke kameře.", "Uvolni ramena dolů, ať nejsi strnulý.", "boy_lookback"],
+    ["Založené ruce & široký postoj", "Kluk", "Portrét", "Postav se na šířku ramen, založ ruce na hrudi, mírný úsměv.", "Nohy na šířku ramen, váha na jedné noze.", "Založ ruce, palce nech vidět venku.", "Bradu zvedni lehce dopředu pro ostřejší linii čelisti.", "boy_arms"],
+    ["Opření bokem o zábradlí na vyhlídce", "Kluk", "Výhledy", "Opři se jedním předloktím o zábradlí, druhá ruka v kapse.", "Stůj bokem k zábradlí nad městem nebo horami.", "Opři se jedním loktem, překřiž kotníky.", "Dívej se do výhledu mimo objektiv.", "boy_rail"],
+    ["Sed v kavárně se sklenicí / kávou", "Kluk", "Kavárna", "Jednu ruku polož na stůl ke kávě, druhou opři o opěradlo židle.", "Sedni si uvolněně ke stolku.", "Jednou rukou uchop šálek nebo sklenici.", "Podívej se stranou z okna kavárny.", "boy_cafe"],
+    ["Zrcadlovka v koupelně / pokoji s mobilem", "Kluk", "Zrcadlo", "Drž telefon v úrovni hrudníku, druhá ruka v kapse tepláků/džínů.", "Stůj mírně bokem před zrcadlem.", "Mobil drž jednou rukou v úrovni hrudníku.", "Druhou ruku dej do kapsy.", "boy_mirror"],
+    ["Nízký úhel zdola (Low Angle)", "Kluk", "Street", "Fotograf drží telefon nízko u země a míří mírně nahoru.", "Rozkroč se na šířku ramen, podívej se dolů na objektiv.", "Fotograf podřepne a fotí na 1x nebo 0.5x zdola.", "Postava vypadá vyšší a dominantnější.", "boy_stand"],
+    ["Bunda přehozená přes jedno rameno", "Kluk", "Elegantní", "Drž bundu nebo mikinu jedním prstem přehozenou přes rameno.", "Chytni bundu za poutko nebo límec.", "Přehoď ji přes jedno rameno dozadu.", "Druhou ruku dej do kapsy kalhot.", "boy_jacket"],
+    ["Sed na obrubníku / patníku u silnice", "Kluk", "Street", "Sedni si nízko na obrubník, jedno koleno nahoře, ruka přes něj.", "Sedni si na nízkou zídku nebo obrubník.", "Jednu nohu pokrč kolenem nahoru a opři o ni zápěstí.", "Druhou nohu natáhni dopředu.", "boy_stairs"],
+    ["Opření o dveře auta s rukama v kapsách", "Kluk", "Auto", "Opři se bokem o zavřené dveře auta, překřiž nohy.", "Stůj u boku auta, opři se o dveře nebo blatník.", "Překřiž kotníky a ruce dej do kapes.", "Pohled směřuj mimo objektiv.", "boy_car"],
+    ["Za volantem s pohledem z okénka", "Kluk", "Auto", "Jedna ruka nahoře na volantu, loket na staženém okénku.", "Sedni si za volant, stáhni okénko u řidiče.", "Levý loket polož na hranu dveří, pravou ruku na volant.", "Foťte zvenku přes otevřené okénko.", "boy_driver"],
+    ["Flex / uvolněný postoj ve fitku po sérii", "Kluk", "Fitko", "Zatni lehce ramena a břicho, ruce podél těla nebo na opasku.", "Stůj pod horním světlem ve fitku (zlepší stíny svalů).", "Vydechni a zpevni střed těla.", "Podívej se do zrcadla nebo mírně bokem.", "boy_gym"],
+    ["Sed na lavičce s rozpaženýma rukama", "Kluk", "Město", "Opři se zády o lavičku a roztáhni paže po opěradle.", "Sedni si doprostřed lavičky.", "Obě ruce natáhni podél horní hrany opěradla.", "Jednu nohu polož kotníkem přes druhé koleno.", "boy_bench"],
+    ["Chůze po přechodu pro chodce", "Kluk", "Město", "Dlouhý krok uprostřed přechodu, pohled do strany.", "Vykroč rázně na bílé pruhy přechodu.", "Ruce nech přirozeně v pohybu u těla.", "Foťte z podhledu na 1x.", "boy_walk"],
+    ["0.5x širokoúhlá fotka shora na ulici", "Kluk", "Street", "Kamarád zvedne telefon na 0.5x nad tebe, ty koukáš nahoru.", "Stůj rovně, fotograf zvedne ruku vysoko nad tebe.", "Přepněte na 0.5x objektiv.", "Zvedni hlavu přímo do čočky.", "boy_stand"],
+    ["Úprava slunečních brýlí jednou rukou", "Kluk", "Dovolená", "Jednou rukou si lehce stáhni nebo nasaď sluneční brýle.", "Uchop stranici brýlí dvěma prsty.", "Mírně nakloň hlavu a usměj se.", "Druhá ruka v kapse šortek.", "boy_cap"],
+    ["Zády u moře / hor s rozpažením nebo klidem", "Kluk", "Výhledy", "Stojíš zády ke kameře před velkým výhledem, ruce v kapsách.", "Postav se na kraj vyhlídky zády k foťáku.", "Nohy na šířku ramen, ruce v kapsách.", "Dívej se na horizont.", "boy_lookback"],
+    ["Večerní portrét pod pouliční lampou", "Kluk", "Večer", "Postav se přímo pod teplé světlo lampy, obličej mírně nahoru.", "Najdi teplou oranžovou pouliční lampu.", "Zvedni mírně bradu, aby světlo dopadlo na obličej.", "Foťte na portrétní režim / 2x.", "boy_stand"],
+    ["Selfie v autě se sluncem přes obličej", "Kluk", "Selfie", "Natoč auto tak, aby ti pruh slunce svítil přes oči.", "Drž mobil u volantu nebo z boku.", "Nech sluneční paprsek dopadnout na část obličeje.", "Uvolněný výraz, brada lehce dolů.", "boy_driver"],
+    ["Opření o sloup / lampu na ulici", "Kluk", "Street", "Opři se jedním ramenem o sloup, ruce v kapsách.", "Opři se pravým ramenem o pouliční sloup.", "Levou nohu překřiž přes pravou.", "Podívej se do kamery s lehkým úsměvem.", "boy_wall_lean"],
+    ["Sed na střeše / vysoké zídce nad městem", "Kluk", "Výhledy", "Sedíš na okraji zídky, nohy spuštěné dolů, pohled z profilu.", "Sedni si bezpečně na širokou kamennou zídku.", "Opři se dlaněmi vedle boků.", "Foťte z boku proti západu slunce.", "boy_stairs"],
+
+    // === 51–75: HOLKA ===
+    ["Ruka ve vlasech & lehký úsměv", "Holka", "Portrét", "Zvedni jednu ruku k vlasům u spánku, nakloň hlavu o 10°.", "Postav se mírně bokem ke světlu.", "Prsty jedné ruky uvolněně prohrábni vlasy.", "Druhou ruku nech podél těla nebo na kabelce.", "girl_hair"],
+    ["Ohlédnutí přes rameno v chůzi", "Holka", "Street", "Jdeš od kamery a v kroku se ohlédneš s úsměvem.", "Vykroč směrem od fotografa.", "Otoč hlavu přes rameno a usměj se.", "Vlasy nech přirozeně v pohybu.", "girl_lookback"],
+    ["Ruka v bok & pokrčené jedno koleno", "Holka", "Postava", "Váha na zadní noze, přední noha pokrčená dopředu, ruka v bok.", "Postav se pod úhlem 45° ke kameře.", "Přední nohu vysuň dopředu na špičku (prodlouží nohy).", "Jednu ruku polož jemně na bok.", "girl_hip"],
+    ["Podepřená tvář v kavárně", "Holka", "Kavárna", "Loket na stole, prsty jemně opřené o tvář, pohled do strany.", "Opři loket o stůl u okna.", "Dlaní nebo prsty si lehce podepři tvář.", "Před sebe polož kávu nebo skleničku.", "girl_cafe"],
+    ["0.5x širokoúhlé selfie shora (Gen-Z úhel)", "Holka", "Selfie", "Zapni 0.5x kameru, zvedni ruku vysoko nad sebe, mírný nadhled.", "Přepni na 0.5x objektiv a natáhni ruku nahoru.", "Nakloň telefon lehce na stranu.", "Podívej se nahoru přímo do čočky.", "girl_selfie05"],
+    ["Zrcadlovka s telefonem v úrovni brady", "Holka", "Zrcadlo", "Jedna noha vepředu, bok mírně vytočený, telefon u hrudníku.", "Postav se před velké zrcadlo, jednu nohu dej dopředu.", "Telefon drž v jedné ruce mírně šikmo.", "Druhou ruku polož na bok nebo do vlasů.", "girl_mirror"],
+    ["Sed na schodech s jednou nohou nataženou", "Holka", "Město", "Jednu nohu natáhni dolů po schodech, druhou pokrč.", "Sedni si na schody, natoč boky mírně ke kameře.", "Spodní nohu natáhni ke spodnímu okraji fotky.", "Ruce opři za sebe nebo o koleno.", "girl_stairs"],
+    ["Držení kabelky přes rameno v kroku", "Holka", "Street", "Jednou rukou držíš popruh kabelky, druhou máváš v chůzi.", "Vykroč přirozeně po chodníku.", "Uchop popruh kabelky na rameni.", "Podívej se mimo objektiv jako na momentce.", "girl_walk"],
+    ["Golden Hour paprsky na obličeji", "Holka", "Západ", "Zavři oči nebo se usměj přímo do teplého podvečerního slunce.", "Natoč obličej přímo k zapadajícímu slunci.", "Zvedni jednu ruku, aby stínila část obličeje.", "Foťte zblízka na portrét.", "girl_hair"],
+    ["Sed na trávě / dece s pokrčenými koleny", "Holka", "Příroda", "Sedíš na trávě z profilu, objímáš si kolena a usmíváš se.", "Sedni si bokem na trávu nebo deku.", "Přitáhni kolena k sobě a obejmi je rukama.", "Otoč hlavu směrem ke kameře.", "girl_sit"],
+    ["Opření zády o zábradlí s pohledem dolů", "Holka", "Výhledy", "Opři se zády o zábradlí, sklop pohled a usměj se.", "Opři se bedry o zábradlí vyhlídky.", "Ruce polož na zábradlí vedle sebe.", "Sklop bradu lehce dolů k rameni.", "girl_rail"],
+    ["Večerní selfie s barevným světlem displeje", "Holka", "Selfie", "Zapni růžové nebo teplé světlo displeje v appce a foť v autě/pokoji.", "Dole v kameře klepni na růžovou nebo oranžovou tečku.", "Přepni na přední kameru a drž mobil trochu výš.", "Jednu ruku polož ke klíční kosti.", "girl_selfie05"],
+    ["Chůze přes přechod s úsměvem", "Holka", "Město", "Vykroč po přechodu, sukně nebo kabát v pohybu.", "Jdi svižným krokem přes přechod.", "Podívej se přes rameno směrem k fotografovi.", "Foťte sériově (Burst), ať chytíš nejlepší krok.", "girl_walk"],
+    ["Káva s sebou v ruce při chůzi", "Holka", "Kavárna", "V jedné ruce kelímek s kávou, druhá ruka ve vlasech.", "Drž kelímek s ledovou kávou v úrovni pasu.", "Vykroč pomalu po ulici.", "Usměj se přímo do objektivu.", "girl_walk"],
+    ["Sed na vysoké barové židli / zídce", "Holka", "Kavárna", "Sedíš na okraji zídky, špičky nohou směřují dolů.", "Sedni si na kraj zídky, ne úplně dozadu.", "Nohy dej těsně k sobě a propni špičky.", "Ruce opři o okraj zídky vedle stehen.", "girl_stairs"],
+    ["Silueta proti západu slunce u vody", "Holka", "Západ", "Stojíš z profilu u vody nebo na kopci proti slunci.", "Postav se bokem ke kameře proti západu.", "Zvedni ruce do vlasů, aby vynikla silueta.", "Stáhni jas v kameře dolů.", "girl_hair"],
+    ["Pohled z profilu s drdolem / culíkem", "Holka", "Portrét", "Čistý profil obličeje, brada lehce zvednutá nahoru.", "Otoč tělo i hlavu o 90° od kamery.", "Zvedni bradu a uvolni ramena.", "Skvělé proti obloze nebo zdi.", "girl_hip"],
+    ["Otevřený kabát / sako v pohybu", "Holka", "Street", "Rozevři lehce kabát rukama při otočce.", "Uchop oba okraje rozepnutého kabátu.", "Zatoč se mírně v bocích.", "Usměj se do kamery.", "girl_hip"],
+    ["Selfie v autě na místě spolujezdce", "Holka", "Auto", "Opři hlavu o opěrku sedadla, foť mírně z boku.", "Sedni si pohodlně na sedadlo spolujezdce.", "Telefon drž mírně nad úrovní očí.", "Jednu ruku polož na bezpečnostní pás nebo ke krku.", "girl_selfie05"],
+    ["Detail rukou se šperky a kávou", "Holka", "Detail", "Foť jen ruce držící šálek kávy nebo kytici květin.", "Uchop šálek oběma rukama.", "Foť shora nad stolem.", "Nech vyniknout prstýnky a manikúru.", "girl_cafe"],
+    ["Zrcadlovka ve fitku (legíny / sportovní set)", "Holka", "Fitko", "Stojíš mírně bokem, zadní noha vykročená dozadu.", "Natoč boky o 45° k zrcadlu.", "Přední nohu pokrč, zadní propni.", "Telefon drž v jedné ruce vedle obličeje.", "girl_mirror"],
+    ["Opření o kmen stromu v přírodě", "Holka", "Příroda", "Opři se ramenem o strom, podívej se skrz větve.", "Postav se ke stromu, opři se jedním ramenem.", "Jednu ruku polož na kůru stromu.", "Foťte skrz listí v popředí pro hloubku.", "girl_hip"],
+    ["Sed na schodech s rukou pod bradou", "Holka", "Město", "Lokty opřené o kolena, obě dlaně pod bradou.", "Sedni si na schody, kolena u sebe.", "Opři lokty o stehna a dlaněmi podepři obličej.", "Usměj se přímo do objektivu.", "girl_stairs"],
+    ["Kytice květin držená u hrudníku", "Holka", "Romantika", "Držíš kytici v náručí, skloníš k ní hlavu.", "Uchop kytici oběma rukama.", "Přivoň ke květinám nebo se usměj.", "Foťte zblízka na portrét.", "girl_cafe"],
+    ["Výskok / radostný krok na pláži nebo louce", "Holka", "Dovolená", "Běžíš nebo poskočíš naboso, roztažené ruce.", "Rozběhni se pomalu po trávě nebo písku.", "Roztáhni ruce do stran a usměj se.", "Použij 3x Burst režim v kameře.", "girl_walk"],
+
+    // === 76–100: MÍSTA, AUTO, ZRCADLO & FITKO ===
+    ["0.5x široká fotka party / dvojice shora", "Selfie & Zrcadlo", "0.5x Trend", "Telefon vysoko nad hlavou na 0.5x, všichni koukají nahoru.", "Zapni v kameře 0.5x a zvedni ruku co nejvýš.", "Stůjte těsně pod telefonem.", "Všichni se podívají nahoru do objektivu.", "couple_selfie05"],
+    ["Zrcadlovka v posilovně po tréninku", "Auto & Fitko", "Fitko", "Zrcadlo ve fitku, telefon u hrudníku, zpevněný postoj.", "Postav se pod světla u zrcadla.", "Přepni na 1x, aby zrcadlo nezkreslovalo.", "Zpevni postoj a vyfoť.", "boy_gym"],
+    ["Přední kapota auta – nízký úhel (0.5x)", "Auto & Fitko", "Auto", "Opření o přední masku auta, foťte z podhledu na 0.5x.", "Opři se bokem o přední nárazník nebo blatník.", "Fotograf podřepne ke kolu auta a zapne 0.5x.", "Vynikne celé auto i postava.", "boy_car"],
+    ["Pohled z otevřeného kufru auta", "Auto & Fitko", "Auto", "Sedíš v otevřeném kufru SUV/hatchbacku s nohama ven.", "Otevři kufr auta na vyhlídce.", "Sedni si na hranu kufru, nohy ven.", "Drž kávu nebo se opři o bok kufru.", "couple_car"],
+    ["Noční fotka u rozsvícených světel auta", "Auto & Fitko", "Večer", "Stojíš před rozsvícenými světlomety auta ve tmě.", "Rozsviť potkávací nebo denní LED světla auta.", "Postav se kousek před auto mírně bokem.", "Vznikne dramatické podsvícení.", "boy_car"],
+    ["Selfie v odrazu zpětného zrcátka auta", "Auto & Fitko", "Auto", "Zaostři na svůj obličej v bočním nebo vnitřním zrcátku.", "Natoč boční zrcátko tak, aby v něm byl tvůj obličej.", "Foť na 2x zoom přímo na sklo zrcátka.", "V zrcátku bude i západ slunce za autem.", "boy_driver"],
+    ["Zrcadlo ve výtahu – outfit check", "Selfie & Zrcadlo", "Zrcadlo", "Celá postava od hlavy po tenisky v zrcadle výtahu.", "Stoupni si do rohu výtahu pro největší odstup.", "Sklop telefon mírně dolů, ať jsou vidět boty.", "Jednu nohu dej o krok dopředu.", "boy_mirror"],
+    ["Kavárna u okna – odraz ve skle", "Město & Výhledy", "Kavárna", "Fotograf fotí zvenku přes sklo kavárny dovnitř.", "Sedni si ke stolu hned u výlohy kavárny.", "Fotograf fotí z ulice přes sklo.", "Odrazy ulice vytvoří umělecký efekt.", "girl_cafe"],
+    ["Schody v metru / podchodu – symetrie", "Město & Výhledy", "Město", "Stojíš přesně uprostřed širokého schodiště.", "Postav se doprostřed schodů, zábradlí po obou stranách.", "Zapni v kameře mřížku 3×3 pro přesný střed.", "Vykroč nebo se opři o zábradlí.", "boy_stairs"],
+    ["Vyhlídka nad městem v Blue Hour", "Město & Výhledy", "Večer", "Těsně po západu slunce, kdy se rozsvítí světla města.", "Jdi na vyhlídku 15 minut po západu slunce.", "Opři se o zábradlí bokem ke kameře.", "Obloha je tmavě modrá a město svítí.", "girl_rail"],
+    ["Opření o most s řekou v pozadí", "Město & Výhledy", "Město", "Stojíš u kamenného zábradlí mostu, řeka za tebou.", "Postav se k zábradlí mostu.", "Opři se jedním loktem a podívej se podél mostu.", "Foť na 1x nebo 2x pro rozmazané pozadí.", "couple_rail"],
+    ["U výlohy obchodu večer (Neon světlo)", "Město & Výhledy", "Večer", "Barevné světlo z výlohy svítí přímo na tvůj obličej.", "Stoupni si večer před barevně nasvícenou výlohu.", "Natoč obličej do světla výlohy.", "Vypni blesk, nech pracovat barvy z výlohy.", "girl_hair"],
+    ["Na kole / motorce – ruce na řídítkách", "Auto & Fitko", "Sport", "Sedíš na motorce nebo kole, helma v ruce nebo na hlavě.", "Sedni si na motorku/kolo, jednu nohu na zemi.", "Opři se o řídítka nebo si polož helmu na nádrž.", "Pohled směřuj dopředu.", "boy_car"],
+    ["Večerní selfie s bleskem (0.5x Flash)", "Selfie & Zrcadlo", "Večer", "Zapni bílé světlo displeje naplno a foť zblízka na 0.5x.", "Dole v kameře klepni na teplou bílou tečku.", "Přepni na 0.5x a přibliž telefon.", "Vznikne retro party efekt jako z jednorázového foťáku.", "girl_selfie05"],
+    ["Pláž / břeh vody – odraz na hladině", "Město & Výhledy", "Dovolená", "Telefon těsně nad hladinou vody, postava se zrcadlí.", "Postav se na mokrý písek nebo molo.", "Fotograf dá telefon co nejníž k zemi/vodě.", "Vznikne dokonalý odraz postavy.", "girl_walk"],
+    ["Lesní cesta – chůze doprostřed záběru", "Město & Výhledy", "Příroda", "Jdeš středem cesty mezi vysokými stromy.", "Postav se doprostřed lesní cesty.", "Jdi pomalu od kamery nebo ke kameře.", "Zapni mřížku, ať stromy tvoří tunel.", "boy_walk"],
+    ["U bazénu / na lehátku – pohled shora", "Město & Výhledy", "Dovolená", "Ležíš na lehátku se slunečními brýlemi, foťte shora.", "Lehni si na lehátko nebo osušku.", "Zvedni ruku ke slunečním brýlím.", "Fotograf fotí ze stoje směrem dolů.", "girl_sit"],
+    ["V restauraci při svíčkách (Teplé světlo)", "Město & Výhledy", "Večer", "Svíčka na stole osvětluje obličej zdola.", "Sedni si ke stolu se svíčkou nebo lampičkou.", "Nakloň se mírně dopředu ke světlu.", "Stáhni v kameře jas, ať pozadí ztmavne.", "couple_cafe"],
+    ["Zrcadlovka v obchodě v kabince", "Selfie & Zrcadlo", "Zrcadlo", "Zkoušíš nový outfit v kabince, telefon u hrudníku.", "Postav se rovně před zrcadlo kabinky.", "Jednu ruku dej do kapsy.", "Foť bez blesku pod horním světlem kabinky.", "boy_mirror"],
+    ["Detail tenisek a kalhot na schodech", "Město & Výhledy", "Street", "Fotka od kolen dolů – tenisky na schodech.", "Sedni si na schody, jednu nohu dej níž.", "Zaostři na tenisky.", "Super doplněk do koláže na IG.", "boy_stairs"],
+    ["Na lavičce v parku pod stromy", "Město & Výhledy", "Příroda", "Sedíš na konci lavičky, tělo natočené k druhému konci.", "Sedni si na kraj lavičky, opři ruku o opěradlo.", "Pokrč jednu nohu na lavičku.", "Uvolněný pohled mimo kameru.", "boy_bench"],
+    ["U graffitů / barevné zdi ve městě", "Město & Výhledy", "Street", "Kontrast jednobarevného oblečení před barevnou zdí.", "Postav se půl metru před barevnou zeď.", "Opři se jednou rukou nebo ramenem.", "Foť na 1x nebo 2x.", "boy_wall_lean"],
+    ["Selfie v posteli / ráno u okna", "Selfie & Zrcadlo", "Selfie", "Měkké denní světlo z okna z boku, přirozený výraz.", "Lehni si na bok hlavou k oknu.", "Denní světlo z okna osvětlí půlku obličeje.", "Drž mobil kousek nad sebou.", "girl_selfie05"],
+    ["Vlak / tramvaj – pohled z okna", "Město & Výhledy", "Cestování", "Sedíš u okna vlaku, opřená hlava o ruku, krajina venku.", "Sedni si k oknu ve vlaku nebo tramvaji.", "Opři loket o parapet okna a podepři si hlavu.", "Foť z boku přes sedadlo.", "girl_cafe"],
+    ["Výhled z kopce / rozhledny – zády s rukama nahoře", "Město & Výhledy", "Výhledy", "Stojíš na vrcholu zády ke kameře, ruce nad hlavou.", "Vylez na vyhlídku nebo kopec.", "Otoč se zády ke kameře čelem k výhledu.", "Zvedni ruce nebo jen roztáhni paže.", "girl_rail"]
   ];
+
+  const POSES = RAW_POSES.map((item, idx) => ({
+    id: 'pose-' + (idx + 1),
+    num: idx + 1,
+    title: item[0],
+    cat: item[1],
+    subTag: item[2],
+    tip: item[3],
+    steps: [item[4], item[5], item[6]],
+    scene: item[7]
+  }));
 
   function generate8DigitId() {
     const a = Math.floor(1000 + Math.random() * 9000);
@@ -1276,10 +915,14 @@
 
   let state = {
     userName: localStorage.getItem('prima_userName') || '',
+    userBio: localStorage.getItem('prima_userBio') || '',
+    userAvatar: localStorage.getItem('prima_userAvatar') || '',
     myId: localStorage.getItem('prima_myId') || generate8DigitId(),
     obDone: localStorage.getItem('prima_obDone') === '1',
     publicProfile: localStorage.getItem('prima_publicProfile') !== '0',
-    selectedPoseId: 'hug-back',
+    selectedPoseId: 'pose-1',
+    activeFilter: 'all',
+    searchQuery: '',
     customPoseImg: null,
     poseMirrored: false,
     guideMode: 'ghost',
@@ -1293,41 +936,52 @@
     lightColor: 'none',
     stream: null,
     photos: JSON.parse(localStorage.getItem('prima_photos') || '[]'),
-    favs: JSON.parse(localStorage.getItem('prima_favs') || '["hug-back","forehead-kiss"]'),
+    favs: JSON.parse(localStorage.getItem('prima_favs') || '["pose-1","pose-2","pose-26","pose-51"]'),
     friends: JSON.parse(localStorage.getItem('prima_friends') || '[]'),
     pendingRequests: JSON.parse(localStorage.getItem('prima_pending') || '[]'),
     chats: JSON.parse(localStorage.getItem('prima_chats') || '{}'),
     notifications: JSON.parse(localStorage.getItem('prima_notifs') || '[]'),
     activePhotoIdx: -1,
-    activeFilter: 'none',
+    activePhotoFilter: 'none',
     activeChatFriendId: null,
     activeProfileFriendId: null
   };
   localStorage.setItem('prima_myId', state.myId);
 
-  // --- SCULPTED MANNEQUIN SVG ---
-  function getMannequinSVG(variant, mode = 'sculpture') {
+  // --- SVG MANNEQUINS & SCENE PROPS ---
+  function getMannequinSVG(scene, mode = 'sculpture') {
     const isOutline = mode === 'outline';
     const isGhost = mode === 'ghost';
 
     const bodyLight = isOutline ? 'none' : (isGhost ? 'rgba(245, 232, 218, 0.48)' : '#EFE2D2');
     const bodyMid   = isOutline ? 'none' : (isGhost ? 'rgba(222, 198, 176, 0.46)' : '#DFCBB7');
     const bodyDark  = isOutline ? 'none' : (isGhost ? 'rgba(196, 168, 146, 0.46)' : '#C8B09A');
-    const stroke    = isOutline ? '#E8835C' : (isGhost ? 'rgba(255, 245, 235, 0.8)' : 'rgba(255, 250, 244, 0.45)');
-    const sw        = isOutline ? '2.4' : '1.1';
+    const propFill  = isOutline ? 'none' : 'rgba(255, 255, 255, 0.14)';
+    const stroke    = isOutline ? '#E8835C' : (isGhost ? 'rgba(255, 245, 235, 0.82)' : 'rgba(255, 250, 244, 0.48)');
+    const propStroke= isOutline ? 'rgba(232, 131, 92, 0.65)' : 'rgba(255, 245, 235, 0.45)';
+    const sw        = isOutline ? '2.3' : '1.1';
 
-    const womanFigure = (tx, ty, scale = 1, tilt = 0, armPose = 'hip') => `
-      <g transform="translate(${tx},${ty}) scale(${scale}) rotate(${tilt})">
+    const girl = (tx, ty, sc = 1, tilt = 0, pose = 'hip') => `
+      <g transform="translate(${tx},${ty}) scale(${sc}) rotate(${tilt})">
         <path d="M-17,-72 C-23,-54 -24,-26 -19,-8 C-11,-4 11,-4 19,-8 C24,-26 23,-54 17,-72 Z" fill="${bodyDark}" stroke="${stroke}" stroke-width="${sw}"/>
-        <path d="M-15,18 C-17,48 -16,78 -13,108 L-4,108 C-2,78 -1,48 0,24 C2,48 4,78 7,108 L16,108 C18,78 17,48 15,18 Z" fill="${bodyLight}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round"/>
+        ${pose === 'sit'
+          ? `<path d="M-15,16 L-28,54 L-12,98 L-3,98 L-16,54 L-4,22 L8,56 L18,98 L26,98 L16,52 L14,16 Z" fill="${bodyLight}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round"/>`
+          : pose === 'hip'
+          ? `<path d="M-15,18 C-17,48 -16,78 -13,108 L-4,108 C-2,78 -1,48 0,24 C6,48 14,76 22,106 L30,104 C22,74 18,46 15,18 Z" fill="${bodyLight}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round"/>`
+          : `<path d="M-15,18 C-17,48 -16,78 -13,108 L-4,108 C-2,78 -1,48 0,24 C2,48 4,78 7,108 L16,108 C18,78 17,48 15,18 Z" fill="${bodyLight}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round"/>`
+        }
         <path d="M-17,-46 C-19,-32 -13,-18 -12,-6 C-12,4 -17,12 -16,20 L16,20 C17,12 12,4 12,-6 C13,-18 19,-32 17,-46 C10,-50 -10,-50 -17,-46 Z" fill="${bodyLight}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round"/>
-        ${armPose === 'hug'
-          ? `<path d="M-17,-45 C-28,-32 -26,-12 -10,-6 L-8,-13 C-18,-18 -19,-30 -12,-40 Z" fill="${bodyMid}" stroke="${stroke}" stroke-width="${sw}"/>
-             <path d="M17,-45 C26,-34 24,-16 12,-8 L9,-15 C17,-21 18,-31 12,-40 Z" fill="${bodyMid}" stroke="${stroke}" stroke-width="${sw}"/>`
-          : armPose === 'reach'
+        ${pose === 'hair'
+          ? `<path d="M-17,-45 C-28,-62 -22,-78 -10,-76 L-8,-69 C-16,-70 -19,-58 -12,-42 Z" fill="${bodyMid}" stroke="${stroke}" stroke-width="${sw}"/>
+             <path d="M17,-45 C26,-32 24,-14 14,-5 L11,-11 C18,-18 19,-29 12,-40 Z" fill="${bodyMid}" stroke="${stroke}" stroke-width="${sw}"/>`
+          : pose === 'mirror'
+          ? `<path d="M-17,-45 C-28,-32 -22,-54 -8,-58 L-6,-51 C-16,-48 -18,-36 -12,-40 Z" fill="${bodyMid}" stroke="${stroke}" stroke-width="${sw}"/>
+             <rect x="-13" y="-66" width="9" height="15" rx="2" fill="${propFill}" stroke="${stroke}" stroke-width="1.3"/>
+             <path d="M17,-45 C28,-30 26,-12 14,-4 L11,-10 C19,-16 19,-29 12,-40 Z" fill="${bodyMid}" stroke="${stroke}" stroke-width="${sw}"/>`
+          : pose === 'reach'
           ? `<path d="M-17,-45 C-32,-52 -42,-40 -48,-24 L-41,-21 C-36,-33 -28,-41 -14,-38 Z" fill="${bodyMid}" stroke="${stroke}" stroke-width="${sw}"/>
              <path d="M17,-45 C26,-62 18,-74 4,-74 L3,-67 C13,-67 18,-58 12,-42 Z" fill="${bodyMid}" stroke="${stroke}" stroke-width="${sw}"/>`
-          : `<path d="M-17,-45 C-28,-30 -28,-14 -15,-4 L-12,-10 C-21,-17 -20,-29 -12,-40 Z" fill="${bodyMid}" stroke="${stroke}" stroke-width="${sw}"/>
+          : `<path d="M-17,-45 C-30,-30 -28,-12 -14,-4 L-11,-10 C-21,-17 -20,-29 -12,-40 Z" fill="${bodyMid}" stroke="${stroke}" stroke-width="${sw}"/>
              <path d="M17,-45 C26,-32 24,-14 14,-5 L11,-11 C18,-18 19,-29 12,-40 Z" fill="${bodyMid}" stroke="${stroke}" stroke-width="${sw}"/>`
         }
         <rect x="-5" y="-56" width="10" height="11" rx="4" fill="${bodyMid}" stroke="${stroke}" stroke-width="${sw}"/>
@@ -1336,15 +990,30 @@
       </g>
     `;
 
-    const manFigure = (tx, ty, scale = 1, tilt = 0, armPose = 'wrap') => `
-      <g transform="translate(${tx},${ty}) scale(${scale}) rotate(${tilt})">
-        <path d="M-18,16 C-20,50 -19,84 -16,118 L-5,118 C-3,84 -2,50 0,24 C2,50 3,84 5,118 L16,118 C19,84 20,50 18,16 Z" fill="${bodyMid}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round"/>
+    const boy = (tx, ty, sc = 1, tilt = 0, pose = 'stand') => `
+      <g transform="translate(${tx},${ty}) scale(${sc}) rotate(${tilt})">
+        ${pose === 'sit'
+          ? `<path d="M-18,16 L-30,56 L-16,104 L-5,104 L-17,56 L-4,24 L10,58 L20,104 L30,104 L20,54 L17,16 Z" fill="${bodyMid}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round"/>`
+          : pose === 'walk'
+          ? `<path d="M-18,16 L-28,66 L-34,116 L-23,116 L-15,66 L0,24 L12,66 L24,116 L35,116 L24,64 L18,16 Z" fill="${bodyMid}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round"/>`
+          : `<path d="M-18,16 C-20,50 -19,84 -16,118 L-5,118 C-3,84 -2,50 0,24 C2,50 3,84 5,118 L16,118 C19,84 20,50 18,16 Z" fill="${bodyMid}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round"/>`
+        }
         <path d="M-23,-52 C-24,-32 -19,-12 -17,18 L17,18 C19,-12 24,-32 23,-52 C12,-57 -12,-57 -23,-52 Z" fill="${bodyMid}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round"/>
-        ${armPose === 'wrap'
+        ${pose === 'cap'
+          ? `<path d="M-23,-50 C-34,-68 -24,-88 -8,-88 L-6,-80 C-18,-80 -23,-65 -16,-45 Z" fill="${bodyLight}" stroke="${stroke}" stroke-width="${sw}"/>
+             <path d="M23,-50 C32,-32 28,-10 18,8 L11,5 C19,-11 22,-30 16,-45 Z" fill="${bodyLight}" stroke="${stroke}" stroke-width="${sw}"/>`
+          : pose === 'arms'
+          ? `<path d="M-23,-50 C-30,-32 -24,-22 14,-24 L14,-16 C-28,-14 -36,-28 -16,-45 Z" fill="${bodyLight}" stroke="${stroke}" stroke-width="${sw}"/>
+             <path d="M23,-50 C30,-32 24,-22 -14,-24 L-14,-16 C28,-14 36,-28 16,-45 Z" fill="${bodyLight}" stroke="${stroke}" stroke-width="${sw}"/>`
+          : pose === 'mirror'
+          ? `<path d="M-23,-50 C-32,-34 -22,-54 -8,-58 L-6,-50 C-16,-46 -18,-36 -16,-45 Z" fill="${bodyLight}" stroke="${stroke}" stroke-width="${sw}"/>
+             <rect x="-14" y="-68" width="10" height="16" rx="2" fill="${propFill}" stroke="${stroke}" stroke-width="1.4"/>
+             <path d="M23,-50 C32,-32 28,-10 18,8 L11,5 C19,-11 22,-30 16,-45 Z" fill="${bodyLight}" stroke="${stroke}" stroke-width="${sw}"/>`
+          : pose === 'wrap'
           ? `<path d="M-23,-50 C-33,-30 -28,-8 -6,-2 L-4,-10 C-20,-15 -23,-30 -16,-45 Z" fill="${bodyLight}" stroke="${stroke}" stroke-width="${sw}"/>
              <path d="M23,-50 C31,-32 28,-12 14,-4 L11,-11 C21,-18 22,-31 16,-45 Z" fill="${bodyLight}" stroke="${stroke}" stroke-width="${sw}"/>`
-          : `<path d="M-23,-50 C-32,-32 -30,-10 -22,6 L-15,3 C-21,-11 -22,-30 -16,-45 Z" fill="${bodyLight}" stroke="${stroke}" stroke-width="${sw}"/>
-             <path d="M23,-50 C32,-32 30,-10 22,6 L15,3 C21,-11 22,-30 16,-45 Z" fill="${bodyLight}" stroke="${stroke}" stroke-width="${sw}"/>`
+          : `<path d="M-23,-50 C-32,-32 -28,-10 -18,8 L-11,5 C-19,-11 -22,-30 -16,-45 Z" fill="${bodyLight}" stroke="${stroke}" stroke-width="${sw}"/>
+             <path d="M23,-50 C32,-32 28,-10 18,8 L11,5 C19,-11 22,-30 16,-45 Z" fill="${bodyLight}" stroke="${stroke}" stroke-width="${sw}"/>`
         }
         <rect x="-6" y="-63" width="12" height="12" rx="4" fill="${bodyDark}" stroke="${stroke}" stroke-width="${sw}"/>
         <ellipse cx="0" cy="-76" rx="14" ry="17" fill="${bodyLight}" stroke="${stroke}" stroke-width="${sw}"/>
@@ -1352,17 +1021,143 @@
       </g>
     `;
 
-    let inner = '';
-    if (variant === 'coupleHug') inner = manFigure(114, 128, 0.96, -3, 'wrap') + womanFigure(92, 136, 0.92, 5, 'hug');
-    else if (variant === 'coupleForehead') inner = manFigure(122, 128, 0.96, -7, 'wrap') + womanFigure(84, 135, 0.92, 8, 'hug');
-    else if (variant === 'coupleStreet') inner = manFigure(124, 128, 0.96, -2, 'stand') + womanFigure(82, 135, 0.92, 6, 'reach');
-    else if (variant === 'coupleWalk') inner = manFigure(126, 130, 0.94, -4, 'wrap') + womanFigure(80, 135, 0.92, -6, 'reach');
-    else if (variant === 'coupleDate') inner = manFigure(108, 127, 0.96, 0, 'wrap') + womanFigure(96, 136, 0.92, -2, 'hug');
-    else if (variant === 'coupleDip') inner = manFigure(124, 128, 0.96, -8, 'wrap') + womanFigure(84, 140, 0.92, -22, 'reach');
-    else if (variant === 'soloCafe' || variant === 'soloSelfie') inner = womanFigure(100, 148, 1.15, 3, 'reach');
-    else inner = womanFigure(100, 134, 0.98, 2, 'hip');
+    const props = {
+      car: `<g stroke="${propStroke}" stroke-width="1.5" fill="${propFill}">
+              <path d="M18,195 L32,155 C38,142 52,136 74,136 L132,136 C152,136 164,144 172,158 L184,195 Z"/>
+              <circle cx="52" cy="198" r="18" fill="rgba(18,17,22,0.7)"/>
+              <circle cx="150" cy="198" r="18" fill="rgba(18,17,22,0.7)"/>
+            </g>`,
+      mirror: `<rect x="34" y="24" width="132" height="212" rx="16" fill="none" stroke="${propStroke}" stroke-width="2" stroke-dasharray="6 4"/>`,
+      stairs: `<g stroke="${propStroke}" stroke-width="1.5" fill="none">
+                 <path d="M20,235 L65,235 L65,205 L110,205 L110,175 L155,175 L155,145 L185,145"/>
+               </g>`,
+      rail: `<g stroke="${propStroke}" stroke-width="1.8" fill="none">
+               <line x1="15" y1="155" x2="185" y2="155"/>
+               <line x1="40" y1="155" x2="40" y2="240"/>
+               <line x1="100" y1="155" x2="100" y2="240"/>
+               <line x1="160" y1="155" x2="160" y2="240"/>
+             </g>`,
+      cafe: `<g stroke="${propStroke}" stroke-width="1.6" fill="${propFill}">
+               <line x1="35" y1="175" x2="165" y2="175"/>
+               <line x1="100" y1="175" x2="100" y2="240"/>
+               <rect x="86" y="160" width="14" height="15" rx="3"/>
+             </g>`,
+      sun: `<circle cx="100" cy="72" r="34" fill="rgba(232,131,92,0.22)" stroke="${propStroke}" stroke-width="1.2"/>`
+    };
 
-    return `<svg viewBox="0 0 200 260" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`;
+    let content = '';
+    switch (scene) {
+      case 'couple_hug_back': content = props.sun + boy(114, 128, 0.96, -3, 'wrap') + girl(92, 136, 0.92, 5, 'hip'); break;
+      case 'couple_forehead': content = props.sun + boy(122, 128, 0.96, -7, 'wrap') + girl(84, 135, 0.92, 8, 'hair'); break;
+      case 'couple_walk': content = boy(128, 130, 0.94, -4, 'walk') + girl(78, 135, 0.92, -6, 'reach'); break;
+      case 'couple_street': content = boy(124, 128, 0.96, -2, 'stand') + girl(82, 135, 0.92, 6, 'hip'); break;
+      case 'couple_neck': content = boy(120, 132, 1.04, -5, 'wrap') + girl(84, 138, 1.0, 7, 'hair'); break;
+      case 'couple_dip': content = props.sun + boy(124, 128, 0.96, -8, 'wrap') + girl(84, 140, 0.92, -22, 'reach'); break;
+      case 'couple_cheek': content = boy(120, 130, 1.0, -10, 'wrap') + girl(85, 136, 0.96, 3, 'hip'); break;
+      case 'couple_sit': content = props.stairs + boy(118, 138, 0.94, -3, 'sit') + girl(82, 144, 0.9, 8, 'sit'); break;
+      case 'couple_cafe': content = props.cafe + boy(128, 138, 0.95, -5, 'sit') + girl(74, 142, 0.92, 6, 'sit'); break;
+      case 'couple_lift': content = boy(112, 128, 0.96, -2, 'wrap') + girl(88, 114, 0.92, 6, 'reach'); break;
+      case 'couple_mirror': content = props.mirror + boy(116, 130, 0.94, -2, 'mirror') + girl(84, 136, 0.9, 5, 'hip'); break;
+      case 'couple_selfie05': content = boy(122, 152, 1.15, -8, 'stand') + girl(78, 156, 1.12, 9, 'hair'); break;
+      case 'couple_car': content = props.car + boy(118, 126, 0.92, -3, 'wrap') + girl(86, 132, 0.88, 5, 'sit'); break;
+      case 'couple_rail': content = props.rail + boy(120, 128, 0.95, -4, 'stand') + girl(82, 134, 0.92, 5, 'hip'); break;
+      case 'couple_wall': content = props.stairs + boy(122, 132, 0.96, -4, 'wrap') + girl(84, 124, 0.92, 6, 'sit'); break;
+
+      case 'boy_walk': content = boy(100, 128, 0.98, 2, 'walk'); break;
+      case 'boy_stairs': content = props.stairs + boy(100, 134, 0.96, 3, 'sit'); break;
+      case 'boy_wall_lean': content = boy(102, 128, 0.98, -5, 'arms'); break;
+      case 'boy_watch': content = boy(100, 128, 1.0, 2, 'arms'); break;
+      case 'boy_cap': content = boy(100, 128, 1.0, -3, 'cap'); break;
+      case 'boy_lookback': content = boy(100, 128, 0.98, 4, 'walk'); break;
+      case 'boy_arms': content = boy(100, 128, 1.0, 0, 'arms'); break;
+      case 'boy_rail': content = props.rail + boy(100, 128, 0.98, -4, 'stand'); break;
+      case 'boy_cafe': content = props.cafe + boy(100, 138, 0.98, 2, 'sit'); break;
+      case 'boy_mirror': content = props.mirror + boy(100, 130, 0.96, -2, 'mirror'); break;
+      case 'boy_jacket': content = boy(100, 128, 1.0, -2, 'cap'); break;
+      case 'boy_car': content = props.car + boy(92, 128, 0.95, -4, 'arms'); break;
+      case 'boy_driver': content = props.car + boy(102, 144, 1.05, 3, 'sit'); break;
+      case 'boy_gym': content = props.mirror + boy(100, 128, 1.02, 0, 'arms'); break;
+      case 'boy_bench': content = props.rail + boy(100, 138, 0.96, -2, 'sit'); break;
+
+      case 'girl_hair': content = girl(100, 134, 1.0, 4, 'hair'); break;
+      case 'girl_lookback': content = girl(100, 134, 0.98, -5, 'hip'); break;
+      case 'girl_hip': content = girl(100, 134, 0.98, 3, 'hip'); break;
+      case 'girl_cafe': content = props.cafe + girl(100, 144, 1.0, 3, 'sit'); break;
+      case 'girl_selfie05': content = girl(100, 156, 1.22, 6, 'hair'); break;
+      case 'girl_mirror': content = props.mirror + girl(100, 134, 0.96, 3, 'mirror'); break;
+      case 'girl_stairs': content = props.stairs + girl(100, 140, 0.96, 4, 'sit'); break;
+      case 'girl_walk': content = girl(100, 134, 0.98, -3, 'reach'); break;
+      case 'girl_sit': content = girl(100, 144, 0.98, 5, 'sit'); break;
+      case 'girl_rail': content = props.rail + girl(100, 134, 0.98, -3, 'hair'); break;
+
+      default: content = boy(100, 128, 0.98, 0, 'stand');
+    }
+
+    return `<svg viewBox="0 0 200 260" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">${content}</svg>`;
+  }
+
+  // --- PROFILE AVATAR, NAME & BIO EDITOR ---
+  function handleAvatarUpload(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        const size = 240;
+        const canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
+        const minSide = Math.min(img.width, img.height);
+        const sx = (img.width - minSide) / 2;
+        const sy = (img.height - minSide) / 2;
+        ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+        state.userAvatar = canvas.toDataURL('image/jpeg', 0.85);
+        localStorage.setItem('prima_userAvatar', state.userAvatar);
+        applyUserNameUI();
+        Object.values(activeConns).forEach(c => sendProfileSync(c));
+        showToast('Profilová fotka změněna!');
+      };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function removeUserAvatar() {
+    state.userAvatar = '';
+    localStorage.removeItem('prima_userAvatar');
+    applyUserNameUI();
+    Object.values(activeConns).forEach(c => sendProfileSync(c));
+    showToast('Profilová fotka odstraněna');
+  }
+
+  function openEditProfileModal() {
+    document.getElementById('editProfileNameInput').value = state.userName;
+    document.getElementById('editProfileBioInput').value = state.userBio;
+    renderAvatarElement(document.getElementById('editModalAvatar'), state.userAvatar, state.userName);
+    document.getElementById('editProfileModal').classList.remove('hidden');
+  }
+
+  function saveProfileChanges() {
+    state.userName = document.getElementById('editProfileNameInput').value.trim();
+    state.userBio = document.getElementById('editProfileBioInput').value.trim();
+    localStorage.setItem('prima_userName', state.userName);
+    localStorage.setItem('prima_userBio', state.userBio);
+    applyUserNameUI();
+    Object.values(activeConns).forEach(c => sendProfileSync(c));
+    closeModal('editProfileModal');
+    showToast('Profil uložen!');
+  }
+
+  function renderAvatarElement(el, avatarUrl, nameStr, includeBadge = false) {
+    if (!el) return;
+    const initial = (nameStr || 'P').charAt(0).toUpperCase();
+    if (avatarUrl) {
+      el.innerHTML = `<img src="${avatarUrl}" alt="Profilovka" />${includeBadge ? '<span class="avatar-edit-badge">UPRAVIT</span>' : ''}`;
+    } else {
+      el.innerHTML = `<span>${escapeHtml(initial)}</span>${includeBadge ? '<span class="avatar-edit-badge">UPRAVIT</span>' : ''}`;
+    }
   }
 
   // --- END-TO-END AES-GCM ENCRYPTION FOR MESSAGES ---
@@ -1378,10 +1173,7 @@
     const iv = crypto.getRandomValues(new Uint8Array(12));
     const encoded = new TextEncoder().encode(text);
     const cipher = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, encoded);
-    return {
-      iv: btoa(String.fromCharCode(...iv)),
-      data: btoa(String.fromCharCode(...new Uint8Array(cipher)))
-    };
+    return { iv: btoa(String.fromCharCode(...iv)), data: btoa(String.fromCharCode(...new Uint8Array(cipher))) };
   }
 
   async function decryptPayload(payload, idA, idB) {
@@ -1396,7 +1188,7 @@
     }
   }
 
-  // --- REAL-TIME P2P NETWORK (PEERJS WITH 8-DIGIT ID) ---
+  // --- REAL-TIME P2P NETWORK ---
   let peer = null;
   const activeConns = {};
 
@@ -1406,9 +1198,7 @@
       peer = new Peer(peerId, { debug: 0 });
       peer.on('open', () => {
         document.getElementById('connectionStatusText').textContent = '● Online · Připraveno přijímat žádosti a zprávy';
-        // Reconnect to saved friends automatically
         state.friends.forEach(f => connectToPeer(f.id));
-        // Check URL ?add=XXXX-XXXX invite parameter
         const params = new URLSearchParams(window.location.search);
         const addId = params.get('add');
         if (addId && addId !== state.myId) {
@@ -1418,11 +1208,7 @@
           window.history.replaceState({}, document.title, window.location.pathname);
         }
       });
-
-      peer.on('connection', (conn) => {
-        setupPeerConnection(conn);
-      });
-
+      peer.on('connection', (conn) => setupPeerConnection(conn));
       peer.on('error', () => {
         document.getElementById('connectionStatusText').textContent = '● Lokální režim (ID: ' + state.myId + ')';
       });
@@ -1442,27 +1228,38 @@
     conn.on('open', () => {
       const remoteId = conn.peer.replace('pozovac-', '').replace(/(\d{4})(\d{4})/, '$1-$2');
       activeConns[remoteId] = conn;
-      // Sync public profile photos immediately when connected
       sendProfileSync(conn);
     });
 
     conn.on('data', async (pkt) => {
       if (!pkt || !pkt.type) return;
-
       if (pkt.type === 'FRIEND_REQUEST') {
         const exists = state.friends.some(f => f.id === pkt.fromId) || state.pendingRequests.some(r => r.id === pkt.fromId);
         if (!exists) {
-          state.pendingRequests.push({ id: pkt.fromId, name: pkt.fromName || 'Uživatel' });
+          state.pendingRequests.push({ id: pkt.fromId, name: pkt.fromName || 'Uživatel', avatar: pkt.fromAvatar || '' });
           localStorage.setItem('prima_pending', JSON.stringify(state.pendingRequests));
           pushNotification(`Nová žádost o přátelství od ${pkt.fromName || pkt.fromId}`);
           renderFriendsView();
         }
       } else if (pkt.type === 'FRIEND_ACCEPT') {
-        addOrUpdateFriend({ id: pkt.fromId, name: pkt.fromName || 'Kamarád', publicPhotos: pkt.publicPhotos || [] });
+        addOrUpdateFriend({
+          id: pkt.fromId,
+          name: pkt.fromName || 'Kamarád',
+          bio: pkt.fromBio || '',
+          avatar: pkt.fromAvatar || '',
+          publicPhotos: pkt.publicPhotos || []
+        });
         pushNotification(`${pkt.fromName || pkt.fromId} přijal(a) tvoji žádost!`);
         renderFriendsView();
       } else if (pkt.type === 'PROFILE_SYNC') {
-        addOrUpdateFriend({ id: pkt.fromId, name: pkt.fromName, publicPhotos: pkt.publicPhotos || [] });
+        addOrUpdateFriend({
+          id: pkt.fromId,
+          name: pkt.fromName,
+          bio: pkt.fromBio || '',
+          avatar: pkt.fromAvatar || '',
+          publicPhotos: pkt.publicPhotos || []
+        });
+        renderFriendsView();
         if (state.activeProfileFriendId === pkt.fromId) openFriendProfile(pkt.fromId);
       } else if (pkt.type === 'PHOTO_LIKE') {
         const photo = state.photos.find(p => p.id === pkt.photoId);
@@ -1488,6 +1285,8 @@
       type: 'PROFILE_SYNC',
       fromId: state.myId,
       fromName: state.userName || 'Uživatel ' + state.myId.slice(0, 4),
+      fromBio: state.userBio || '',
+      fromAvatar: state.userAvatar || '',
       publicPhotos
     });
   }
@@ -1511,12 +1310,12 @@
       conn.send({
         type: 'FRIEND_REQUEST',
         fromId: state.myId,
-        fromName: state.userName || 'Uživatel ' + state.myId.slice(0, 4)
+        fromName: state.userName || 'Uživatel ' + state.myId.slice(0, 4),
+        fromAvatar: state.userAvatar || ''
       });
       showToast(`Žádost odeslána na ID ${raw}!`);
       document.getElementById('friendSearchInput').value = '';
     };
-
     if (conn) {
       if (conn.open) sendReq();
       else conn.on('open', sendReq);
@@ -1528,8 +1327,7 @@
     if (!req) return;
     state.pendingRequests.splice(idx, 1);
     localStorage.setItem('prima_pending', JSON.stringify(state.pendingRequests));
-
-    addOrUpdateFriend({ id: req.id, name: req.name, publicPhotos: [] });
+    addOrUpdateFriend({ id: req.id, name: req.name, avatar: req.avatar || '', publicPhotos: [] });
 
     const pubPhotos = state.publicProfile
       ? state.photos.filter(p => p.isPublic).slice(0, 12).map(p => ({ id: p.id, dataUrl: p.dataUrl, title: p.title, filter: p.filter }))
@@ -1541,6 +1339,8 @@
         type: 'FRIEND_ACCEPT',
         fromId: state.myId,
         fromName: state.userName || 'Uživatel ' + state.myId.slice(0, 4),
+        fromBio: state.userBio || '',
+        fromAvatar: state.userAvatar || '',
         publicPhotos: pubPhotos
       });
     };
@@ -1548,18 +1348,14 @@
       if (conn.open) sendAcc();
       else conn.on('open', sendAcc);
     }
-
     renderFriendsView();
     showToast(`${req.name} přidán(a) do přátel!`);
   }
 
   function addOrUpdateFriend(friendObj) {
     const idx = state.friends.findIndex(f => f.id === friendObj.id);
-    if (idx >= 0) {
-      state.friends[idx] = { ...state.friends[idx], ...friendObj };
-    } else {
-      state.friends.push(friendObj);
-    }
+    if (idx >= 0) state.friends[idx] = { ...state.friends[idx], ...friendObj };
+    else state.friends.push(friendObj);
     localStorage.setItem('prima_friends', JSON.stringify(state.friends));
   }
 
@@ -1577,13 +1373,13 @@
     }
   }
 
-  // --- FRIEND PROFILE & LIKING PHOTOS ---
   function openFriendProfile(friendId) {
     const f = state.friends.find(x => x.id === friendId);
     if (!f) return;
     state.activeProfileFriendId = friendId;
-    document.getElementById('fpAvatar').textContent = (f.name || 'K').charAt(0).toUpperCase();
+    renderAvatarElement(document.getElementById('fpAvatar'), f.avatar, f.name);
     document.getElementById('fpName').textContent = f.name || 'Kamarád';
+    document.getElementById('fpBio').textContent = f.bio || '';
     document.getElementById('fpIdLabel').textContent = 'ID: ' + f.id;
 
     const grid = document.getElementById('fpFeedGrid');
@@ -1595,27 +1391,19 @@
       empty.style.display = 'block';
     } else {
       empty.style.display = 'none';
-      grid.innerHTML = photos.map((p, i) => `
+      grid.innerHTML = photos.map(p => `
         <div class="feed-item" onclick="likeFriendPhoto('${f.id}', ${p.id}, this)">
           <img src="${p.dataUrl}" style="filter:${p.filter || 'none'};" />
           <span class="pub-tag">❤️ Lajk</span>
         </div>
       `).join('');
     }
-
     document.getElementById('friendProfileModal').classList.remove('hidden');
   }
 
   function likeFriendPhoto(friendId, photoId, el) {
     const conn = connectToPeer(friendId);
-    const sendLike = () => {
-      conn.send({
-        type: 'PHOTO_LIKE',
-        fromId: state.myId,
-        fromName: state.userName || 'Kamarád',
-        photoId
-      });
-    };
+    const sendLike = () => conn.send({ type: 'PHOTO_LIKE', fromId: state.myId, fromName: state.userName || 'Kamarád', photoId });
     if (conn) {
       if (conn.open) sendLike();
       else conn.on('open', sendLike);
@@ -1624,7 +1412,6 @@
     showToast('Lajk odeslán!');
   }
 
-  // --- ENCRYPTED REAL-TIME CHAT ---
   function openChatWithActiveFriend() {
     closeModal('friendProfileModal');
     if (state.activeProfileFriendId) openChatModal(state.activeProfileFriendId);
@@ -1671,15 +1458,7 @@
 
     const encrypted = await encryptPayload(text || '📷 Fotka', state.myId, friendId);
     const conn = connectToPeer(friendId);
-    const deliver = () => {
-      conn.send({
-        type: 'CHAT_MSG',
-        fromId: state.myId,
-        fromName: state.userName || 'Kamarád',
-        encrypted,
-        image: imageDataUrl
-      });
-    };
+    const deliver = () => conn.send({ type: 'CHAT_MSG', fromId: state.myId, fromName: state.userName || 'Kamarád', encrypted, image: imageDataUrl });
     if (conn) {
       if (conn.open) deliver();
       else conn.on('open', deliver);
@@ -1707,7 +1486,6 @@
     }
   }
 
-  // --- NOTIFICATIONS ---
   function pushNotification(text) {
     state.notifications.unshift({ text, ts: Date.now(), unread: true });
     localStorage.setItem('prima_notifs', JSON.stringify(state.notifications));
@@ -1784,7 +1562,9 @@
     fList.innerHTML = state.friends.map(f => `
       <div class="friend-card">
         <div style="display:flex; align-items:center; gap:11px; cursor:pointer; flex:1;" onclick="openFriendProfile('${f.id}')">
-          <div class="friend-avatar">${(f.name || 'K').charAt(0).toUpperCase()}</div>
+          <div class="friend-avatar">
+            ${f.avatar ? `<img src="${f.avatar}" />` : escapeHtml((f.name || 'K').charAt(0).toUpperCase())}
+          </div>
           <div>
             <div style="font-weight:700; font-size:14.5px;"><span class="online-dot"></span>${escapeHtml(f.name || 'Kamarád')}</div>
             <div style="font-size:11.5px; color:var(--text-muted);">ID: ${f.id} · Klepni pro profil</div>
@@ -1797,14 +1577,14 @@
 
   // --- INIT & ONBOARDING ---
   function init() {
-    document.getElementById('obHeroMannequin').innerHTML = getMannequinSVG('coupleHug', 'sculpture');
+    document.getElementById('obHeroMannequin').innerHTML = getMannequinSVG('couple_hug_back', 'sculpture');
     applyUserNameUI();
 
     if (state.obDone) {
       document.getElementById('onboarding').classList.add('hidden');
     }
 
-    renderPoseGrid('all');
+    filterPoses();
     renderFeed();
     renderFriendsView();
     setupFilterChips();
@@ -1859,27 +1639,18 @@
     const name = state.userName;
     document.getElementById('profileIdSmall').textContent = state.myId;
     document.getElementById('privacyToggleBtn').textContent = `🌐 Veřejný profil: ${state.publicProfile ? 'ZAP' : 'VYP'}`;
+    document.getElementById('profileBioDisplay').textContent = state.userBio || 'Klikni na „Upravit profil“ pro přidání bio.';
+
+    renderAvatarElement(document.getElementById('profileAvatarBox'), state.userAvatar, name, true);
+    renderAvatarElement(document.getElementById('editModalAvatar'), state.userAvatar, name, false);
 
     if (name) {
-      document.getElementById('obMomentTitle').innerHTML = `${escapeHtml(name)}, co budeš fotit<br><em>nejčastěji?</em>`;
-      document.getElementById('greetingHeader').innerHTML = `${escapeHtml(name)}, pózy pro <em>tebe.</em>`;
+      document.getElementById('obMomentTitle').innerHTML = `${escapeHtml(name)}, koho budeš fotit<br><em>nejčastěji?</em>`;
+      document.getElementById('greetingHeader').innerHTML = `${escapeHtml(name)}, 100 póz pro <em>tebe.</em>`;
       document.getElementById('profileNameDisplay').textContent = name;
-      document.getElementById('profileInitial').textContent = name.charAt(0).toUpperCase();
     } else {
-      document.getElementById('greetingHeader').innerHTML = `Pózy, které ti <em>sednou.</em>`;
+      document.getElementById('greetingHeader').innerHTML = `100 póz, které ti <em>sednou.</em>`;
       document.getElementById('profileNameDisplay').textContent = 'Tvůj profil';
-      document.getElementById('profileInitial').textContent = 'P';
-    }
-  }
-
-  function editNamePrompt() {
-    const next = prompt('Zadej své jméno:', state.userName);
-    if (next !== null) {
-      state.userName = next.trim();
-      localStorage.setItem('prima_userName', state.userName);
-      applyUserNameUI();
-      Object.values(activeConns).forEach(c => sendProfileSync(c));
-      showToast('Jméno aktualizováno');
     }
   }
 
@@ -1913,33 +1684,55 @@
     if (tab === 'friends') renderFriendsView();
   }
 
-  // --- POSES CATALOG & CUSTOM POSE UPLOAD ---
+  // --- 100 POSES CATALOG, SEARCH & CUSTOM UPLOAD ---
   function setupFilterChips() {
     document.querySelectorAll('#categoryChips .chip').forEach(chip => {
       if (!chip.dataset.filter) return;
       chip.addEventListener('click', () => {
         document.querySelectorAll('#categoryChips .chip').forEach(c => c.classList.remove('active'));
         chip.classList.add('active');
-        renderPoseGrid(chip.dataset.filter);
+        state.activeFilter = chip.dataset.filter;
+        filterPoses();
       });
     });
   }
 
-  function renderPoseGrid(filter) {
+  function filterPoses() {
+    const q = document.getElementById('poseSearchInput').value.trim().toLowerCase();
+    state.searchQuery = q;
+
+    const filtered = POSES.filter(p => {
+      const catMatch = state.activeFilter === 'all' || p.cat === state.activeFilter;
+      const textMatch = !q ||
+        p.title.toLowerCase().includes(q) ||
+        p.cat.toLowerCase().includes(q) ||
+        p.subTag.toLowerCase().includes(q) ||
+        p.tip.toLowerCase().includes(q);
+      return catMatch && textMatch;
+    });
+
+    document.getElementById('poseCountSubtitle').textContent = `Zobrazeno ${filtered.length} z 100 reálných póz`;
+    renderPoseGrid(filtered);
+  }
+
+  function renderPoseGrid(list) {
     const grid = document.getElementById('poseGrid');
-    const list = filter === 'all' ? POSES : POSES.filter(p => p.cat === filter);
+    if (!list.length) {
+      grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; color:var(--text-muted); padding:28px 0; font-size:13px;">Žádná póza neodpovídá hledání. Zkus jiné slovo (např. auto, zrcadlo, západ).</div>`;
+      return;
+    }
     grid.innerHTML = list.map(p => {
       const isFav = state.favs.includes(p.id);
       return `
         <div class="pose-card" onclick="openPoseDetail('${p.id}')">
           <div class="pose-preview">
-            <span class="pose-badge">${p.type === 'couple' ? '♥ Pár' : 'Solo'}</span>
+            <span class="pose-badge">#${p.num} · ${p.cat}</span>
             <button class="pose-fav" onclick="event.stopPropagation(); toggleFav('${p.id}')">${isFav ? '❤️' : '🤍'}</button>
-            ${getMannequinSVG(p.mannequin, 'sculpture')}
+            ${getMannequinSVG(p.scene, 'sculpture')}
           </div>
           <div class="pose-info">
             <h3 class="pose-title">${p.title}</h3>
-            <div class="pose-meta">${p.cat}</div>
+            <div class="pose-meta">${p.subTag}</div>
           </div>
         </div>
       `;
@@ -1951,15 +1744,14 @@
     if (idx >= 0) state.favs.splice(idx, 1);
     else state.favs.push(id);
     localStorage.setItem('prima_favs', JSON.stringify(state.favs));
-    const activeChip = document.querySelector('#categoryChips .chip.active');
-    renderPoseGrid(activeChip && activeChip.dataset.filter ? activeChip.dataset.filter : 'all');
+    filterPoses();
   }
 
   function randomPoseRoulette() {
     const pick = POSES[Math.floor(Math.random() * POSES.length)];
     state.customPoseImg = null;
     state.selectedPoseId = pick.id;
-    showToast(`🎲 Vylosováno: ${pick.title}`);
+    showToast(`🎲 #${pick.num}: ${pick.title}`);
     switchTab('camera');
   }
 
@@ -1981,9 +1773,14 @@
     const p = POSES.find(x => x.id === id);
     if (!p) return;
     modalPoseId = id;
-    document.getElementById('modalPreviewBox').innerHTML = getMannequinSVG(p.mannequin, 'sculpture');
-    document.getElementById('modalPoseTitle').textContent = p.title;
+    document.getElementById('modalPreviewBox').innerHTML = getMannequinSVG(p.scene, 'sculpture');
+    document.getElementById('modalPoseTitle').textContent = `#${p.num} · ${p.title}`;
     document.getElementById('modalFavBtn').textContent = state.favs.includes(id) ? '❤️' : '♡';
+
+    document.getElementById('modalMetaTags').innerHTML = `
+      <span class="chip" style="padding:4px 10px; font-size:11px;">${p.cat}</span>
+      <span class="chip" style="padding:4px 10px; font-size:11px;">${p.subTag}</span>
+    `;
 
     document.getElementById('modalSteps').innerHTML = p.steps.map((s, i) => `
       <div style="display:flex; gap:10px; align-items:flex-start; background:var(--bg-card); padding:10px 12px; border-radius:14px; border:1px solid var(--border);">
@@ -2014,7 +1811,7 @@
     document.getElementById(id).classList.add('hidden');
   }
 
-  // --- CAMERA (MAX NATIVE 4K RESOLUTION, 0.5x/1x/2x ZOOM, GRID, LEVEL, VOICE) ---
+  // --- CAMERA ---
   async function findUltraWideDeviceId() {
     try {
       const devices = await navigator.mediaDevices.enumerateDevices();
@@ -2035,7 +1832,6 @@
     try {
       if (state.stream) state.stream.getTracks().forEach(t => t.stop());
 
-      // Request highest native sensor resolution (up to 4K 3840x2160) without downscaling
       let videoConstraints = {
         facingMode: { ideal: state.facingMode },
         width: { ideal: 3840 },
@@ -2234,8 +2030,8 @@
       return;
     }
     const p = POSES.find(x => x.id === state.selectedPoseId) || POSES[0];
-    document.getElementById('activePosePill').textContent = `Pose: ${p.title.slice(0, 12)}… ▾`;
-    document.getElementById('hudTitle').textContent = p.title;
+    document.getElementById('activePosePill').textContent = `#${p.num} ${p.title.slice(0, 11)}… ▾`;
+    document.getElementById('hudTitle').textContent = `#${p.num} · ${p.title}`;
     document.getElementById('hudTip').textContent = p.tip;
   }
 
@@ -2257,7 +2053,7 @@
       return;
     }
     const p = POSES.find(x => x.id === state.selectedPoseId) || POSES[0];
-    layer.innerHTML = getMannequinSVG(p.mannequin, state.guideMode);
+    layer.innerHTML = getMannequinSVG(p.scene, state.guideMode);
   }
 
   function setScreenLight(hex, glow, dotEl) {
@@ -2318,7 +2114,6 @@
   }
 
   function captureSingleFrame(openPreviewAfter = true) {
-    // Screen flash boost for selfie camera when light is active
     if (state.facingMode === 'user' && state.lightColor !== 'none') {
       const flash = document.getElementById('screenFlashOverlay');
       flash.style.backgroundColor = state.lightColor;
@@ -2328,7 +2123,6 @@
 
     const video = document.getElementById('camVideo');
     const canvas = document.createElement('canvas');
-    // Use full native video sensor resolution without downscaling
     const w = video.videoWidth || 1920;
     const h = video.videoHeight || 2560;
     canvas.width = w;
@@ -2368,7 +2162,6 @@
       ctx.restore();
     }
 
-    // Export at 0.98 JPEG quality to preserve full camera detail
     const dataUrl = canvas.toDataURL('image/jpeg', 0.98);
     const p = POSES.find(x => x.id === state.selectedPoseId) || POSES[0];
 
@@ -2403,16 +2196,16 @@
     const item = state.photos[idx];
     if (!item) return;
     state.activePhotoIdx = idx;
-    state.activeFilter = item.filter || 'none';
+    state.activePhotoFilter = item.filter || 'none';
 
     const img = document.getElementById('previewShotImg');
     img.src = item.dataUrl;
-    img.style.filter = state.activeFilter;
+    img.style.filter = state.activePhotoFilter;
 
     document.getElementById('togglePublicShotBtn').textContent = item.isPublic ? '🌐 Veřejná na profilu' : '🔒 Jen soukromá';
 
     document.querySelectorAll('#lookStrip .look-chip').forEach(c => {
-      c.classList.toggle('active', c.dataset.filter === state.activeFilter);
+      c.classList.toggle('active', c.dataset.filter === state.activePhotoFilter);
     });
 
     document.getElementById('photoModal').classList.remove('hidden');
@@ -2443,7 +2236,7 @@
   }
 
   function applyLook(filterStr, btn) {
-    state.activeFilter = filterStr;
+    state.activePhotoFilter = filterStr;
     document.querySelectorAll('#lookStrip .look-chip').forEach(c => c.classList.remove('active'));
     btn.classList.add('active');
     document.getElementById('previewShotImg').style.filter = filterStr;
@@ -2466,7 +2259,7 @@
     canvas.width = img.width;
     canvas.height = img.height;
     const ctx = canvas.getContext('2d');
-    ctx.filter = state.activeFilter || 'none';
+    ctx.filter = state.activePhotoFilter || 'none';
     ctx.drawImage(img, 0, 0);
 
     canvas.toBlob(async (blob) => {
