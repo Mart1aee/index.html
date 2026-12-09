@@ -65,7 +65,7 @@
 
     .hero-illustration {
       height: 220px; border-radius: 26px;
-      background: linear-gradient(165deg, #3A312C 0%, #241F24 60%, #4A3532 100%);
+      background: linear-gradient(165deg, #4A3B31 0%, #2B2324 55%, #5A4136 100%);
       position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center;
       margin-bottom: 18px; box-shadow: 0 18px 40px rgba(0,0,0,0.45); border: 1px solid var(--border);
     }
@@ -149,7 +149,7 @@
     }
     .pose-card:active { transform: scale(0.97); }
     .pose-preview {
-      height: 178px; position: relative; display: flex; align-items: center; justify-content: center;
+      height: 184px; position: relative; display: flex; align-items: center; justify-content: center;
       overflow: hidden;
     }
     .pose-badge {
@@ -230,7 +230,7 @@
     }
     #poseGuideInner svg {
       max-width: 100%; max-height: 100%; width: auto; height: 100%;
-      filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.55));
+      filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.65));
     }
     #poseGuideInner img.custom-ref {
       max-width: 86%; max-height: 86%; object-fit: contain;
@@ -500,7 +500,7 @@
         <div class="hero-illustration" id="obHeroMannequin"></div>
         <h1 class="serif" style="font-size:38px; margin:0 0 10px;">100 póz<br><em>přímo do kamery.</em></h1>
         <p style="font-size:14.5px; line-height:1.5; color:var(--text-muted); margin:0;">
-          3D stínované pískové figuríny přesně podle popisu každé pózy: sed na přední kapotě, motorka s řídítky, deka, zrcadlo, schody i plnohodnotné končetiny.
+          Pískové 3D figuríny s objemem, stíny a přesnými scénami: přední kapota, selfie v autě se sluncem, motorka s řídítky, deka i zrcadlo.
         </p>
       </div>
       <button type="button" class="btn-primary" id="btnObNext1">Začít →</button>
@@ -668,7 +668,7 @@
               <button type="button" class="scale-mini-btn" onclick="resetPoseTransform()" title="Vycentrovat a resetovat velikost">↺</button>
             </span>
             <span class="opacity-inline">
-              <input type="range" id="guideOpacitySlider" min="15" max="100" value="80" oninput="setGuideOpacity(this.value)" title="Průhlednost postavy" />
+              <input type="range" id="guideOpacitySlider" min="15" max="100" value="85" oninput="setGuideOpacity(this.value)" title="Průhlednost postavy" />
             </span>
           </div>
         </div>
@@ -988,7 +988,8 @@
     ["Úprava slunečních brýlí jednou rukou", "Kluk", "Dovolená", "Jednou rukou si lehce stáhni nebo nasaď sluneční brýle.", "Uchop stranici brýlí dvěma prsty.", "Mírně nakloň hlavu a usměj se.", "Druhá ruka v kapse šortek.", "p45_boy_sunglasses"],
     ["Zády u výhledu s rukama v kapsách", "Kluk", "Výhledy", "Stojíš zády ke kameře před výhledem, ruce v kapsách.", "Postav se na kraj vyhlídky zády k foťáku.", "Nohy na šířku ramen, ruce v kapsách.", "Dívej se na horizont.", "p46_boy_back_view"],
     ["Večerní portrét pod pouliční lampou", "Kluk", "Večer", "Postav se přímo pod teplé světlo lampy, obličej mírně nahoru.", "Najdi teplou pouliční lampu.", "Zvedni mírně bradu, aby světlo dopadlo na obličej.", "Foťte na portrétní režim / 2x.", "p47_boy_night_lamp"],
-    ["Selfie v autě se sluncem přes obličej", "Kluk", "Selfie", "Natoč auto tak, aby ti pruh slunce svítil přes oči.", "Drž mobil u volantu nebo z boku.", "Nech sluneční paprsek dopadnout na část obličeje.", "Uvolněný výraz, brada lehce dolů.", "p48_boy_car_sun"],
+    // Selfie uvnitř v autě (interiér auta + slunce přes obličej)
+    ["Selfie v autě se sluncem přes obličej", "Kluk", "Selfie", "Sedíš uvnitř v autě, sluneční paprsky ti svítí přes tvář a fotíš selfie.", "Sedni si uvnitř do auta a natoč se ke slunci.", "Drž telefon na selfie v úrovni očí.", "Nech pruh slunce dopadnout přes obličej.", "p48_boy_car_sun"],
     ["Opření o sloup / lampu na ulici", "Kluk", "Street", "Opři se jedním ramenem o sloup, ruce v kapsách.", "Opři se pravým ramenem o sloup.", "Levou nohu překřiž přes pravou.", "Podívej se do kamery s lehkým úsměvem.", "p49_boy_pole"],
     ["Sed na širokém kameni / zídce", "Kluk", "Výhledy", "Sedíš na okraji zídky, nohy spuštěné dolů, pohled z profilu.", "Sedni si bezpečně na širokou zídku.", "Opři se dlaněmi vedle boků.", "Foťte z boku proti západu slunce.", "p50_boy_wall_sit"],
 
@@ -1118,7 +1119,7 @@
     posePosX: 0,
     posePosY: 0,
     guideMode: 'ghost',
-    guideOpacity: 80,
+    guideOpacity: 85,
     aspectRatio: '9:16',
     facingMode: 'environment',
     zoomLevel: 1,
@@ -1416,100 +1417,105 @@
   }
 
   function getSceneBackdropStyle(scene) {
-    if (scene.includes('sunset') || scene.includes('Západ') || scene.includes('hour')) {
-      return 'linear-gradient(170deg, #422B35 0%, #7C4346 58%, #C46A49 100%)';
+    if (scene.includes('sunset') || scene.includes('Západ') || scene.includes('hour') || scene.includes('car_sun')) {
+      return 'linear-gradient(170deg, #54362C 0%, #8A4F38 55%, #C97A4B 100%)';
     }
     if (scene.includes('night') || scene.includes('Večer') || scene.includes('neon') || scene.includes('candle')) {
-      return 'linear-gradient(170deg, #221D33 0%, #3A2A4A 60%, #6A3F52 100%)';
+      return 'linear-gradient(170deg, #272038 0%, #443054 58%, #754656 100%)';
     }
     if (scene.includes('picnic') || scene.includes('tree') || scene.includes('path')) {
-      return 'linear-gradient(170deg, #202B26 0%, #2F4539 62%, #4E6E59 100%)';
+      return 'linear-gradient(170deg, #24332C 0%, #375243 60%, #5B7E66 100%)';
     }
-    return 'linear-gradient(170deg, #2C2733 0%, #383142 62%, #4A4057 100%)';
+    return 'linear-gradient(170deg, #3B302B 0%, #4E3E35 58%, #6B5546 100%)';
   }
 
-  // 3D stínované pískové figuríny s přesným napojením na text každé pózy
+  // Plně stínované pískové 3D figuríny ve stylu referenční fotky
   function getMannequinSVG(scene, mode = 'ghost', includeBackdrop = true) {
     const isOutline = mode === 'outline';
-    const sw = isOutline ? '2.1' : '1.25';
-    const stroke = isOutline ? '#E8835C' : '#261F2C';
-    const propStroke = isOutline ? 'rgba(232,131,92,0.75)' : 'rgba(245,236,224,0.62)';
+    const sw = isOutline ? '2.1' : '1.4';
+    const stroke = isOutline ? '#E8835C' : '#3E2F26';
+    const propStroke = isOutline ? 'rgba(232,131,92,0.82)' : 'rgba(248,238,223,0.75)';
 
     const defs = `
       <defs>
-        <radialGradient id="glowSpot" cx="50%" cy="28%" r="58%">
-          <stop offset="0%" stop-color="#F7EFE4" stop-opacity="${isOutline ? '0.06' : '0.22'}"/>
+        <radialGradient id="warmRoomGlow" cx="50%" cy="24%" r="65%">
+          <stop offset="0%" stop-color="#FFF2DF" stop-opacity="${isOutline ? '0.08' : '0.32'}"/>
+          <stop offset="65%" stop-color="#D8BA96" stop-opacity="${isOutline ? '0.02' : '0.10'}"/>
           <stop offset="100%" stop-color="#1C1A22" stop-opacity="0"/>
         </radialGradient>
-        <linearGradient id="sand3D" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="${isOutline ? 'rgba(232,131,92,0.14)' : '#F3E5D3'}"/>
-          <stop offset="55%" stop-color="${isOutline ? 'rgba(232,131,92,0.08)' : '#DFC7AB'}"/>
-          <stop offset="100%" stop-color="${isOutline ? 'rgba(232,131,92,0.04)' : '#B89A78'}"/>
+        <linearGradient id="sandSculpt" x1="15%" y1="0%" x2="85%" y2="100%">
+          <stop offset="0%" stop-color="${isOutline ? 'rgba(232,131,92,0.18)' : '#FBF2E4'}"/>
+          <stop offset="48%" stop-color="${isOutline ? 'rgba(232,131,92,0.10)' : '#E5CCA9'}"/>
+          <stop offset="100%" stop-color="${isOutline ? 'rgba(232,131,92,0.05)' : '#BA9772'}"/>
         </linearGradient>
-        <linearGradient id="dark3D" x1="0%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stop-color="${isOutline ? 'rgba(232,131,92,0.22)' : '#443A4F'}"/>
-          <stop offset="100%" stop-color="${isOutline ? 'rgba(232,131,92,0.09)' : '#251F2D'}"/>
+        <linearGradient id="sandShadow" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="${isOutline ? 'rgba(232,131,92,0.14)' : '#DFC39E'}"/>
+          <stop offset="100%" stop-color="${isOutline ? 'rgba(232,131,92,0.06)' : '#A4825E'}"/>
         </linearGradient>
-        <linearGradient id="light3D" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="${isOutline ? 'rgba(245,236,224,0.14)' : '#FAF2E6'}"/>
-          <stop offset="100%" stop-color="${isOutline ? 'rgba(245,236,224,0.05)' : '#E2D0B8'}"/>
+        <linearGradient id="outfitDark" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="${isOutline ? 'rgba(232,131,92,0.22)' : '#63534A'}"/>
+          <stop offset="100%" stop-color="${isOutline ? 'rgba(232,131,92,0.10)' : '#382E29'}"/>
         </linearGradient>
-        <linearGradient id="hood3D" x1="0%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stop-color="${isOutline ? 'rgba(232,131,92,0.16)' : '#EAD8C2'}"/>
-          <stop offset="100%" stop-color="${isOutline ? 'rgba(232,131,92,0.06)' : '#B59573'}"/>
+        <linearGradient id="outfitLight" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="${isOutline ? 'rgba(245,236,224,0.16)' : '#FFF8EE'}"/>
+          <stop offset="100%" stop-color="${isOutline ? 'rgba(245,236,224,0.06)' : '#DEC6A6'}"/>
+        </linearGradient>
+        <linearGradient id="propSand" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="${isOutline ? 'rgba(232,131,92,0.18)' : '#EFE0C9'}"/>
+          <stop offset="100%" stop-color="${isOutline ? 'rgba(232,131,92,0.07)' : '#B2916E'}"/>
         </linearGradient>
       </defs>
     `;
 
     const backdrop = includeBackdrop ? `
-      <rect x="0" y="0" width="200" height="260" fill="url(#glowSpot)"/>
-      <ellipse cx="100" cy="244" rx="80" ry="8" fill="rgba(0,0,0,0.42)"/>
+      <rect x="0" y="0" width="200" height="260" fill="url(#warmRoomGlow)"/>
+      <ellipse cx="100" cy="245" rx="84" ry="8" fill="rgba(18,12,10,0.48)"/>
     ` : '';
 
-    // Rekvizity přesně podle textu:
-    // - hood: nízká přední kapota auta (přední maska, světla, skloněná kapota až k přednímu kolu)
-    // - car: celé auto
-    // - bike: kolo / motorka s řídítky a koly (bez auta!)
     const props = {
       blanket: `
-        <path d="M18,220 L182,220 L195,244 L5,244 Z" fill="url(#hood3D)" stroke="${propStroke}" stroke-width="1.6"/>
-        <ellipse cx="100" cy="232" rx="74" ry="4" fill="none" stroke="${propStroke}" stroke-width="1.1" stroke-dasharray="5 4"/>
+        <path d="M16,220 L184,220 L196,245 L4,245 Z" fill="url(#propSand)" stroke="${propStroke}" stroke-width="1.6"/>
+        <ellipse cx="100" cy="233" rx="76" ry="4.5" fill="none" stroke="${propStroke}" stroke-width="1.1" stroke-dasharray="5 4"/>
       `,
       hood: `
-        <!-- Nízká přední kapota auta: skloněná kapota, přední maska, světla a přední kolo -->
-        <path d="M14,196 L66,150 C72,145 80,143 90,143 L178,143 C186,143 190,148 190,156 L190,214 L14,214 Z" fill="url(#hood3D)" stroke="${propStroke}" stroke-width="1.8"/>
-        <path d="M68,152 L176,152" stroke="${propStroke}" stroke-width="1.3" opacity="0.7"/>
-        <ellipse cx="32" cy="196" rx="11" ry="6" transform="rotate(-24 32 196)" fill="rgba(255,245,220,0.35)" stroke="${propStroke}" stroke-width="1.3"/>
-        <circle cx="156" cy="215" r="15" fill="#18151E" stroke="${propStroke}" stroke-width="2.1"/>
-        <circle cx="156" cy="215" r="6.5" fill="${propStroke}"/>
+        <path d="M12,198 L65,148 C72,142 80,140 92,140 L180,140 C188,140 192,146 192,155 L192,216 L12,216 Z" fill="url(#propSand)" stroke="${propStroke}" stroke-width="1.8"/>
+        <path d="M68,150 L178,150" stroke="${propStroke}" stroke-width="1.3" opacity="0.75"/>
+        <ellipse cx="32" cy="196" rx="11" ry="6" transform="rotate(-24 32 196)" fill="rgba(255,246,224,0.38)" stroke="${propStroke}" stroke-width="1.3"/>
+        <circle cx="156" cy="216" r="15" fill="#211B19" stroke="${propStroke}" stroke-width="2.1"/>
+        <circle cx="156" cy="216" r="6.5" fill="${propStroke}"/>
       `,
       car: `
-        <path d="M18,214 L18,184 C18,176 24,171 34,170 L56,168 L74,142 C80,135 88,132 100,132 L126,132 C136,132 144,136 150,145 L166,168 L182,172 C188,174 190,180 190,188 L190,214 Z" fill="url(#hood3D)" stroke="${propStroke}" stroke-width="1.8"/>
-        <path d="M78,138 L96,138 L96,167 L62,167 Z" fill="rgba(18,17,22,0.42)" stroke="${propStroke}" stroke-width="1.2"/>
-        <path d="M102,138 L124,138 C131,138 137,141 141,148 L154,167 L102,167 Z" fill="rgba(18,17,22,0.42)" stroke="${propStroke}" stroke-width="1.2"/>
-        <circle cx="52" cy="215" r="14" fill="#18151E" stroke="${propStroke}" stroke-width="2"/>
+        <path d="M18,214 L18,184 C18,176 24,171 34,170 L56,168 L74,142 C80,135 88,132 100,132 L126,132 C136,132 144,136 150,145 L166,168 L182,172 C188,174 190,180 190,188 L190,214 Z" fill="url(#propSand)" stroke="${propStroke}" stroke-width="1.8"/>
+        <path d="M78,138 L96,138 L96,167 L62,167 Z" fill="rgba(24,19,18,0.45)" stroke="${propStroke}" stroke-width="1.2"/>
+        <path d="M102,138 L124,138 C131,138 137,141 141,148 L154,167 L102,167 Z" fill="rgba(24,19,18,0.45)" stroke="${propStroke}" stroke-width="1.2"/>
+        <circle cx="52" cy="215" r="14" fill="#211B19" stroke="${propStroke}" stroke-width="2"/>
         <circle cx="52" cy="215" r="6" fill="${propStroke}"/>
-        <circle cx="156" cy="215" r="14" fill="#18151E" stroke="${propStroke}" stroke-width="2"/>
+        <circle cx="156" cy="215" r="14" fill="#211B19" stroke="${propStroke}" stroke-width="2"/>
         <circle cx="156" cy="215" r="6" fill="${propStroke}"/>
       `,
+      carInterior: `
+        <!-- Interiér auta: opěrka hlavy, boční okno a sluneční paprsky přes obličej -->
+        <path d="M14,246 L14,158 C14,132 34,118 60,118 L76,118 L76,246 Z" fill="url(#propSand)" stroke="${propStroke}" stroke-width="1.6"/>
+        <path d="M124,18 L194,18 L194,180 L124,180 Z" fill="rgba(255,235,195,0.12)" stroke="${propStroke}" stroke-width="1.5"/>
+        <line x1="194" y1="22" x2="64" y2="114" stroke="rgba(255,244,210,0.52)" stroke-width="8" stroke-linecap="round"/>
+        <line x1="194" y1="54" x2="72" y2="132" stroke="rgba(255,236,195,0.34)" stroke-width="6" stroke-linecap="round"/>
+      `,
       bike: `
-        <!-- Motorka / kolo s oběma koly, rámem, sedlem a řídítky -->
         <circle cx="52" cy="214" r="22" fill="none" stroke="${propStroke}" stroke-width="2.4"/>
         <circle cx="52" cy="214" r="5" fill="${propStroke}"/>
         <circle cx="152" cy="214" r="22" fill="none" stroke="${propStroke}" stroke-width="2.4"/>
         <circle cx="152" cy="214" r="5" fill="${propStroke}"/>
         <path d="M52,214 L88,184 L132,184 L152,214 M88,184 L124,154 L132,184" fill="none" stroke="${propStroke}" stroke-width="2.2" stroke-linejoin="round"/>
-        <path d="M76,174 L104,174" stroke="url(#dark3D)" stroke-width="5" stroke-linecap="round"/>
-        <!-- Řídítka -->
+        <path d="M76,174 L104,174" stroke="url(#outfitDark)" stroke-width="5" stroke-linecap="round"/>
         <path d="M124,154 L116,134 L104,132" fill="none" stroke="${propStroke}" stroke-width="2.5" stroke-linecap="round"/>
       `,
       mirror: `
-        <rect x="30" y="16" width="140" height="224" rx="18" fill="rgba(255,255,255,0.03)" stroke="${propStroke}" stroke-width="2"/>
-        <line x1="46" y1="36" x2="72" y2="68" stroke="rgba(255,255,255,0.18)" stroke-width="2" stroke-linecap="round"/>
-        <line x1="46" y1="54" x2="62" y2="74" stroke="rgba(255,255,255,0.12)" stroke-width="1.5" stroke-linecap="round"/>
+        <rect x="28" y="14" width="144" height="228" rx="18" fill="rgba(255,248,236,0.05)" stroke="${propStroke}" stroke-width="2.1"/>
+        <line x1="44" y1="34" x2="72" y2="68" stroke="rgba(255,248,236,0.22)" stroke-width="2" stroke-linecap="round"/>
+        <line x1="44" y1="52" x2="62" y2="74" stroke="rgba(255,248,236,0.14)" stroke-width="1.5" stroke-linecap="round"/>
       `,
       stairs: `
-        <path d="M12,240 L54,240 L54,212 L96,212 L96,184 L138,184 L138,156 L188,156 L188,242 L12,242 Z" fill="url(#hood3D)" stroke="${propStroke}" stroke-width="1.7"/>
+        <path d="M12,240 L54,240 L54,212 L96,212 L96,184 L138,184 L138,156 L188,156 L188,242 L12,242 Z" fill="url(#propSand)" stroke="${propStroke}" stroke-width="1.7"/>
       `,
       rail: `
         <line x1="12" y1="166" x2="188" y2="166" stroke="${propStroke}" stroke-width="3.2" stroke-linecap="round"/>
@@ -1519,12 +1525,12 @@
         <line x1="172" y1="166" x2="172" y2="238" stroke="${propStroke}" stroke-width="2.2"/>
       `,
       cafe: `
-        <ellipse cx="100" cy="186" rx="64" ry="7" fill="url(#hood3D)" stroke="${propStroke}" stroke-width="1.7"/>
-        <rect x="95" y="193" width="10" height="47" rx="3" fill="url(#hood3D)" stroke="${propStroke}" stroke-width="1.4"/>
-        <ellipse cx="100" cy="240" rx="26" ry="5" fill="url(#hood3D)" stroke="${propStroke}" stroke-width="1.4"/>
+        <ellipse cx="100" cy="186" rx="64" ry="7" fill="url(#propSand)" stroke="${propStroke}" stroke-width="1.7"/>
+        <rect x="95" y="193" width="10" height="47" rx="3" fill="url(#propSand)" stroke="${propStroke}" stroke-width="1.4"/>
+        <ellipse cx="100" cy="240" rx="26" ry="5" fill="url(#propSand)" stroke="${propStroke}" stroke-width="1.4"/>
       `,
       sun: `
-        <circle cx="154" cy="46" r="24" fill="rgba(245,236,224,0.16)" stroke="${propStroke}" stroke-width="1.2"/>
+        <circle cx="154" cy="46" r="24" fill="rgba(255,244,220,0.22)" stroke="${propStroke}" stroke-width="1.2"/>
       `
     };
 
@@ -1533,39 +1539,44 @@
       const arms = opts.arms || 'hip';
       return `
       <g transform="translate(${tx},${ty}) scale(${sc}) rotate(${tilt})" stroke="${stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M-13,-66 C-23,-54 -25,-30 -20,-6 C-18,4 -14,8 -10,8 L10,8 C14,8 18,4 20,-6 C25,-30 23,-54 13,-66 Z" fill="url(#dark3D)"/>
+        <!-- Jemné stíny a objem -->
+        <path d="M-13,-66 C-23,-54 -25,-30 -20,-6 C-18,4 -14,8 -10,8 L10,8 C14,8 18,4 20,-6 C25,-30 23,-54 13,-66 Z" fill="url(#outfitDark)"/>
         ${legs === 'sit'
-          ? `<path d="M-11,4 L-26,44 L-16,86 L-8,86 L-17,46 L-2,12 L7,46 L16,86 L24,86 L16,42 L11,4 Z" fill="url(#dark3D)"/>`
+          ? `<path d="M-11,4 L-26,44 L-16,86 L-8,86 L-17,46 L-2,12 L7,46 L16,86 L24,86 L16,42 L11,4 Z" fill="url(#outfitDark)"/>`
           : legs === 'knees'
-          ? `<path d="M-11,4 L-26,40 L-10,50 L-4,20 L6,50 L21,40 L11,4 Z" fill="url(#dark3D)"/>`
+          ? `<path d="M-11,4 L-26,40 L-10,50 L-4,20 L6,50 L21,40 L11,4 Z" fill="url(#outfitDark)"/>`
           : legs === 'step'
-          ? `<path d="M-11,4 L-19,56 L-24,104 L-15,104 L-9,56 L0,16 L9,56 L18,104 L27,104 L18,54 L11,4 Z" fill="url(#dark3D)"/>`
-          : `<path d="M-11,4 L-13,104 L-4,104 L-2,18 L2,18 L4,104 L13,104 L11,4 Z" fill="url(#dark3D)"/>`
+          ? `<path d="M-11,4 L-19,56 L-24,104 L-15,104 L-9,56 L0,16 L9,56 L18,104 L27,104 L18,54 L11,4 Z" fill="url(#outfitDark)"/>`
+          : `<path d="M-11,4 L-13,104 L-4,104 L-2,18 L2,18 L4,104 L13,104 L11,4 Z" fill="url(#outfitDark)"/>`
         }
-        <rect x="-10" y="-12" width="20" height="17" rx="3" fill="url(#sand3D)"/>
-        <path d="M-21,-36 C-23,-44 -13,-48 -9,-48 L9,-48 C13,-48 23,-44 21,-36 L13,-11 L-13,-11 Z" fill="url(#light3D)"/>
-        <ellipse cx="0" cy="-65" rx="10.5" ry="13" fill="url(#sand3D)"/>
+        <rect x="-10" y="-12" width="20" height="17" rx="3" fill="url(#sandSculpt)"/>
+        <path d="M-21,-36 C-23,-44 -13,-48 -9,-48 L9,-48 C13,-48 23,-44 21,-36 L13,-11 L-13,-11 Z" fill="url(#outfitLight)"/>
+        <ellipse cx="0" cy="-65" rx="10.8" ry="13.2" fill="url(#sandSculpt)"/>
+        <!-- Výraz obličeje a účes jako na předloze -->
+        <path d="M-5,-65 Q-2,-67 1,-65 M4,-65 Q7,-67 9,-65" fill="none" stroke="${stroke}" stroke-width="1.15"/>
+        <path d="M-2,-58 Q2,-56 5,-58" fill="none" stroke="${stroke}" stroke-width="1.1"/>
+        <path d="M-11,-70 C-8,-78 6,-78 10,-70 C14,-62 15,-34 13,-12" fill="none" stroke="url(#sandShadow)" stroke-width="4.5"/>
         <path d="M-12,-60 C-18,-46 -17,-26 -14,-12" fill="none" stroke="${stroke}" stroke-width="${sw}"/>
         <path d="M12,-60 C18,-46 17,-26 14,-12" fill="none" stroke="${stroke}" stroke-width="${sw}"/>
         ${arms === 'phone'
-          ? `<path d="M15,-40 L21,-22 L12,-58" fill="none" stroke="url(#sand3D)" stroke-width="6.5"/>
+          ? `<path d="M15,-40 L21,-22 L12,-58" fill="none" stroke="url(#sandSculpt)" stroke-width="7"/>
              <path d="M15,-40 L21,-22 L12,-58" fill="none" stroke="${stroke}" stroke-width="${sw}"/>
-             <rect x="8" y="-73" width="12" height="21" rx="2.5" fill="url(#light3D)" stroke="${stroke}" stroke-width="1.3"/>
-             <path d="M-15,-40 L-25,-20 L-12,-10" fill="none" stroke="url(#sand3D)" stroke-width="6.5"/>
+             <rect x="8" y="-73" width="12" height="21" rx="2.5" fill="url(#outfitLight)" stroke="${stroke}" stroke-width="1.35"/>
+             <path d="M-15,-40 L-25,-20 L-12,-10" fill="none" stroke="url(#sandSculpt)" stroke-width="7"/>
              <path d="M-15,-40 L-25,-20 L-12,-10" fill="none" stroke="${stroke}" stroke-width="${sw}"/>`
           : arms === 'hair'
-          ? `<path d="M15,-40 L22,-56 L11,-70" fill="none" stroke="url(#sand3D)" stroke-width="6.5"/>
+          ? `<path d="M15,-40 L22,-56 L11,-70" fill="none" stroke="url(#sandSculpt)" stroke-width="7"/>
              <path d="M15,-40 L22,-56 L11,-70" fill="none" stroke="${stroke}" stroke-width="${sw}"/>
-             <path d="M-15,-40 L-24,-20 L-12,-10" fill="none" stroke="url(#sand3D)" stroke-width="6.5"/>
+             <path d="M-15,-40 L-24,-20 L-12,-10" fill="none" stroke="url(#sandSculpt)" stroke-width="7"/>
              <path d="M-15,-40 L-24,-20 L-12,-10" fill="none" stroke="${stroke}" stroke-width="${sw}"/>`
           : arms === 'up'
-          ? `<path d="M-15,-40 L-26,-66 L-18,-92" fill="none" stroke="url(#sand3D)" stroke-width="6.5"/>
+          ? `<path d="M-15,-40 L-26,-66 L-18,-92" fill="none" stroke="url(#sandSculpt)" stroke-width="7"/>
              <path d="M-15,-40 L-26,-66 L-18,-92" fill="none" stroke="${stroke}" stroke-width="${sw}"/>
-             <path d="M15,-40 L26,-66 L18,-92" fill="none" stroke="url(#sand3D)" stroke-width="6.5"/>
+             <path d="M15,-40 L26,-66 L18,-92" fill="none" stroke="url(#sandSculpt)" stroke-width="7"/>
              <path d="M15,-40 L26,-66 L18,-92" fill="none" stroke="${stroke}" stroke-width="${sw}"/>`
-          : `<path d="M-15,-40 L-25,-20 L-12,-10" fill="none" stroke="url(#sand3D)" stroke-width="6.5"/>
+          : `<path d="M-15,-40 L-25,-20 L-12,-10" fill="none" stroke="url(#sandSculpt)" stroke-width="7"/>
              <path d="M-15,-40 L-25,-20 L-12,-10" fill="none" stroke="${stroke}" stroke-width="${sw}"/>
-             <path d="M15,-40 L22,-16 L16,8" fill="none" stroke="url(#sand3D)" stroke-width="6.5"/>
+             <path d="M15,-40 L22,-16 L16,8" fill="none" stroke="url(#sandSculpt)" stroke-width="7"/>
              <path d="M15,-40 L22,-16 L16,8" fill="none" stroke="${stroke}" stroke-width="${sw}"/>`
         }
       </g>`;
@@ -1577,34 +1588,38 @@
       return `
       <g transform="translate(${tx},${ty}) scale(${sc}) rotate(${tilt})" stroke="${stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round">
         ${legs === 'sit'
-          ? `<path d="M-13,10 L-27,46 L-15,86 L-7,86 L-16,46 L-2,16 L8,48 L17,86 L25,86 L17,44 L13,10 Z" fill="url(#dark3D)"/>`
+          ? `<path d="M-13,10 L-27,46 L-15,86 L-7,86 L-16,46 L-2,16 L8,48 L17,86 L25,86 L17,44 L13,10 Z" fill="url(#outfitDark)"/>`
           : legs === 'knees'
-          ? `<path d="M-13,10 L-27,42 L-11,52 L-4,24 L6,52 L21,42 L13,10 Z" fill="url(#dark3D)"/>`
+          ? `<path d="M-13,10 L-27,42 L-11,52 L-4,24 L6,52 L21,42 L13,10 Z" fill="url(#outfitDark)"/>`
           : legs === 'walk'
-          ? `<path d="M-13,10 L-23,58 L-28,110 L-18,110 L-11,58 L0,18 L10,58 L21,110 L30,110 L19,56 L13,10 Z" fill="url(#dark3D)"/>`
-          : `<path d="M-13,10 L-15,112 L-5,112 L-2,20 L2,20 L5,112 L15,112 L13,10 Z" fill="url(#dark3D)"/>`
+          ? `<path d="M-13,10 L-23,58 L-28,110 L-18,110 L-11,58 L0,18 L10,58 L21,110 L30,110 L19,56 L13,10 Z" fill="url(#outfitDark)"/>`
+          : `<path d="M-13,10 L-15,112 L-5,112 L-2,20 L2,20 L5,112 L15,112 L13,10 Z" fill="url(#outfitDark)"/>`
         }
-        <path d="M-19,-46 C-21,-30 -17,-10 -14,12 L14,12 C17,-10 21,-30 19,-46 Z" fill="url(#sand3D)"/>
-        <ellipse cx="0" cy="-66" rx="11" ry="13.5" fill="url(#sand3D)"/>
-        <path d="M-11,-70 C-12,-83 -4,-86 0,-84 C5,-86 12,-82 11,-69 Z" fill="url(#dark3D)"/>
+        <path d="M-19,-46 C-21,-30 -17,-10 -14,12 L14,12 C17,-10 21,-30 19,-46 Z" fill="url(#sandSculpt)"/>
+        <!-- Stín pod krkem a bradou -->
+        <path d="M-10,-46 L0,-34 L10,-46 Z" fill="url(#sandShadow)" stroke="none"/>
+        <ellipse cx="0" cy="-66" rx="11.2" ry="13.8" fill="url(#sandSculpt)"/>
+        <path d="M-5,-66 Q-2,-68 1,-66 M4,-66 Q7,-68 9,-66" fill="none" stroke="${stroke}" stroke-width="1.15"/>
+        <!-- Kudrnaté / texturované vlasy jako na figuríně -->
+        <path d="M-11,-69 C-13,-78 -8,-85 -2,-83 C3,-86 9,-83 11,-76 C14,-72 13,-67 11,-66 C7,-70 3,-68 0,-70 C-4,-68 -8,-70 -11,-69 Z" fill="url(#sandShadow)"/>
         ${arms === 'crossed'
-          ? `<path d="M-18,-42 L-24,-22 L10,-22" fill="none" stroke="url(#sand3D)" stroke-width="7"/>
+          ? `<path d="M-18,-42 L-24,-22 L10,-22" fill="none" stroke="url(#sandSculpt)" stroke-width="7.5"/>
              <path d="M-18,-42 L-24,-22 L10,-22" fill="none" stroke="${stroke}" stroke-width="${sw}"/>
-             <path d="M18,-42 L24,-20 L-8,-18" fill="none" stroke="url(#sand3D)" stroke-width="7"/>
+             <path d="M18,-42 L24,-20 L-8,-18" fill="none" stroke="url(#sandSculpt)" stroke-width="7.5"/>
              <path d="M18,-42 L24,-20 L-8,-18" fill="none" stroke="${stroke}" stroke-width="${sw}"/>`
           : arms === 'hug'
-          ? `<path d="M-18,-42 L-26,-20 L-6,-6" fill="none" stroke="url(#sand3D)" stroke-width="7"/>
+          ? `<path d="M-18,-42 L-26,-20 L-6,-6" fill="none" stroke="url(#sandSculpt)" stroke-width="7.5"/>
              <path d="M-18,-42 L-26,-20 L-6,-6" fill="none" stroke="${stroke}" stroke-width="${sw}"/>
-             <path d="M18,-42 L25,-18 L11,-4" fill="none" stroke="url(#sand3D)" stroke-width="7"/>
+             <path d="M18,-42 L25,-18 L11,-4" fill="none" stroke="url(#sandSculpt)" stroke-width="7.5"/>
              <path d="M18,-42 L25,-18 L11,-4" fill="none" stroke="${stroke}" stroke-width="${sw}"/>`
           : arms === 'handlebars'
-          ? `<path d="M-18,-42 L-24,-22 L-14,-10" fill="none" stroke="url(#sand3D)" stroke-width="7"/>
+          ? `<path d="M-18,-42 L-24,-22 L-14,-10" fill="none" stroke="url(#sandSculpt)" stroke-width="7.5"/>
              <path d="M-18,-42 L-24,-22 L-14,-10" fill="none" stroke="${stroke}" stroke-width="${sw}"/>
-             <path d="M18,-42 L22,-22 L8,-10" fill="none" stroke="url(#sand3D)" stroke-width="7"/>
+             <path d="M18,-42 L22,-22 L8,-10" fill="none" stroke="url(#sandSculpt)" stroke-width="7.5"/>
              <path d="M18,-42 L22,-22 L8,-10" fill="none" stroke="${stroke}" stroke-width="${sw}"/>`
-          : `<path d="M-18,-42 L-24,-16 L-16,10" fill="none" stroke="url(#sand3D)" stroke-width="7"/>
+          : `<path d="M-18,-42 L-24,-16 L-16,10" fill="none" stroke="url(#sandSculpt)" stroke-width="7.5"/>
              <path d="M-18,-42 L-24,-16 L-16,10" fill="none" stroke="${stroke}" stroke-width="${sw}"/>
-             <path d="M18,-42 L24,-16 L16,10" fill="none" stroke="url(#sand3D)" stroke-width="7"/>
+             <path d="M18,-42 L24,-16 L16,10" fill="none" stroke="url(#sandSculpt)" stroke-width="7.5"/>
              <path d="M18,-42 L24,-16 L16,10" fill="none" stroke="${stroke}" stroke-width="${sw}"/>`
         }
       </g>`;
@@ -1630,7 +1645,6 @@
       p17_picnic_blanket: props.blanket + drawBoy(122, 142, 0.92, -2, { legs: 'knees', arms: 'sides' }) + drawGirl(82, 146, 0.9, 3, { legs: 'sit', arms: 'hip' }),
       p18_back_to_back: drawBoy(122, 128, 0.95, -2, { arms: 'crossed' }) + drawGirl(82, 134, 0.92, 3, { arms: 'hip' }),
       p19_street_dance: drawBoy(120, 128, 0.95, -4, { legs: 'walk', arms: 'sides' }) + drawGirl(84, 134, 0.92, 8, { legs: 'step', arms: 'up' }),
-      // Sedí přímo na přední kapotě auta
       p20_car_hood_couple: props.hood + drawBoy(124, 116, 0.86, -2, { legs: 'sit', arms: 'hug' }) + drawGirl(94, 122, 0.84, 3, { legs: 'sit', arms: 'hip' }),
       p21_joined_hands: drawBoy(118, 132, 0.98, 0, { legs: 'walk', arms: 'hug' }) + drawGirl(85, 136, 0.95, 0, { legs: 'step', arms: 'hip' }),
       p22_bridge_rail: props.rail + drawBoy(118, 126, 0.95, -2, { arms: 'sides' }) + drawGirl(84, 132, 0.92, 3, { arms: 'hip' }),
@@ -1660,7 +1674,8 @@
       p45_boy_sunglasses: drawBoy(100, 128, 1.0, 1, { arms: 'sides' }),
       p46_boy_back_view: props.sun + drawBoy(100, 128, 0.98, 0, { arms: 'sides' }),
       p47_boy_night_lamp: props.sun + drawBoy(100, 128, 1.0, -2, { arms: 'sides' }),
-      p48_boy_car_sun: props.car + drawBoy(104, 122, 0.9, 3, { legs: 'sit', arms: 'sides' }),
+      // Uvnitř v autě se sluncem přes obličej
+      p48_boy_car_sun: props.carInterior + drawBoy(108, 152, 1.12, 3, { legs: 'sit', arms: 'sides' }),
       p49_boy_pole: drawBoy(102, 128, 0.98, -3, { arms: 'sides' }),
       p50_boy_wall_sit: drawBoy(100, 138, 0.96, -2, { legs: 'sit', arms: 'sides' }),
 
@@ -1682,7 +1697,7 @@
       p66_girl_silhouette: props.sun + drawGirl(100, 134, 1.0, 2, { arms: 'hair' }),
       p67_girl_profile: drawGirl(100, 134, 1.0, 4, { arms: 'hip' }),
       p68_girl_coat: drawGirl(100, 134, 0.98, -2, { legs: 'step', arms: 'hip' }),
-      p69_girl_car_passenger: props.car + drawGirl(104, 122, 0.9, 2, { legs: 'sit', arms: 'phone' }),
+      p69_girl_car_passenger: props.carInterior + drawGirl(106, 152, 1.1, 2, { legs: 'sit', arms: 'phone' }),
       p70_girl_hands_cup: props.cafe + drawGirl(100, 136, 1.02, 2, { legs: 'sit', arms: 'hip' }),
       p71_girl_gym_mirror: props.mirror + drawGirl(100, 134, 0.98, 2, { arms: 'phone' }),
       p72_girl_tree: drawGirl(102, 134, 0.98, -2, { arms: 'hair' }),
@@ -1692,7 +1707,6 @@
 
       p76_wide05_group: drawBoy(120, 148, 1.12, -5, { arms: 'sides' }) + drawGirl(80, 152, 1.1, 6, { arms: 'phone' }),
       p77_gym_mirror_boy: props.mirror + drawBoy(100, 128, 1.02, 0, { arms: 'crossed' }),
-      // Sedí přímo na nízké přední kapotě auta
       p78_car_front_low: props.hood + drawBoy(112, 114, 0.88, -2, { legs: 'sit', arms: 'crossed' }),
       p79_car_trunk: props.car + drawBoy(104, 118, 0.9, -2, { legs: 'sit', arms: 'sides' }),
       p80_car_lights: props.car + drawBoy(96, 120, 0.92, 0, { arms: 'sides' }),
@@ -1703,7 +1717,6 @@
       p85_blue_hour: props.rail + drawGirl(100, 134, 0.98, -2, { arms: 'hair' }),
       p86_water_rail: props.rail + drawBoy(100, 128, 0.98, -2, { arms: 'sides' }),
       p87_neon_window: drawGirl(100, 134, 1.0, 2, { arms: 'hair' }),
-      // Kolo / motorka s rukama na řídítkách (bez auta)
       p88_bike_handlebar: props.bike + drawBoy(104, 122, 0.88, 2, { legs: 'sit', arms: 'handlebars' }),
       p89_flash_selfie05: drawGirl(100, 150, 1.16, 3, { arms: 'phone' }),
       p90_pier_walk: drawGirl(100, 134, 0.98, -2, { legs: 'step', arms: 'hip' }),
