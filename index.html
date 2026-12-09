@@ -2,7 +2,7 @@
 <html lang="cs" data-theme="mono-dark" data-accent="mono">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>PoseDrop — 350 póz, kamera &amp; profil</title>
   <style>
     :root {
@@ -87,12 +87,17 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
       font-size: calc(15px * var(--font-scale));
       line-height: 1.45;
-      min-height: 100%;
+      min-height: 100dvh;
       overflow-x: hidden;
     }
 
     body {
-      padding-bottom: calc(var(--nav-h) + 22px);
+      padding-bottom: calc(var(--nav-h) + 18px);
+    }
+
+    body.camera-fullscreen-mode {
+      padding-bottom: var(--nav-h);
+      overflow: hidden;
     }
 
     button, input, select, textarea {
@@ -157,7 +162,7 @@
       background: color-mix(in srgb, var(--bg) 92%, transparent);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
-      padding: 10px 16px;
+      padding: 8px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -184,8 +189,8 @@
     }
 
     .pill-btn {
-      padding: 7px 12px;
-      font-size: 0.78rem;
+      padding: 7px 11px;
+      font-size: 0.76rem;
       border-radius: var(--radius-sm);
       display: inline-flex;
       align-items: center;
@@ -200,6 +205,11 @@
       max-width: 980px;
       margin: 0 auto;
       padding: 14px 16px 24px;
+    }
+
+    body.camera-fullscreen-mode .container {
+      max-width: 100%;
+      padding: 0;
     }
 
     .tab-view {
@@ -432,52 +442,33 @@
       letter-spacing: 0.03em;
     }
 
+    /* CELOOBRAZOVKOVÝ FOTOAPARÁT NAD SPODNÍ LIŠTOU */
     .cam-wrap {
-      display: grid;
-      gap: 10px;
-      max-width: 440px;
+      position: relative;
+      width: 100%;
+      height: calc(100dvh - var(--nav-h) - 52px);
+      min-height: 440px;
+      max-width: 100%;
       margin: 0 auto;
-    }
-
-    .cam-top-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 8px 10px;
-      font-size: 0.78rem;
+      background: #000000;
+      overflow: hidden;
     }
 
     .cam-stage {
       position: relative;
       width: 100%;
-      aspect-ratio: 1 / 1;
-      background: #141414;
-      border-radius: var(--radius);
+      height: 100%;
+      background: #000000;
       overflow: hidden;
-      border: 1px solid var(--border);
     }
-
-    .cam-stage.ratio-9-16 {
-      aspect-ratio: 9 / 16;
-      max-height: 410px;
-      width: auto;
-      max-width: 100%;
-      margin: 0 auto;
-    }
-    .cam-stage.ratio-3-4 { aspect-ratio: 3 / 4; }
-    .cam-stage.ratio-4-5 { aspect-ratio: 4 / 5; }
-    .cam-stage.ratio-1-1 { aspect-ratio: 1 / 1; }
 
     video.cam-video {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
-      transition: transform 0.15s ease;
+      transform-origin: center center;
+      transition: transform 0.14s ease;
     }
 
     .cam-overlay-layer {
@@ -489,6 +480,8 @@
       justify-content: center;
       overflow: hidden;
       z-index: 3;
+      transform-origin: center center;
+      transition: transform 0.14s ease, opacity 0.15s ease;
     }
 
     .cam-grid {
@@ -531,36 +524,91 @@
       text-shadow: 0 4px 24px rgba(0, 0, 0, 0.8);
       background: rgba(0, 0, 0, 0.35);
       pointer-events: none;
-      z-index: 5;
+      z-index: 8;
     }
 
     .cam-countdown.active {
       display: flex;
     }
 
-    .cam-controls {
+    /* Horní pruh přímo v objektivu */
+    .cam-hud-top {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      right: 10px;
+      z-index: 6;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      pointer-events: none;
+    }
+
+    .cam-hud-top > * {
+      pointer-events: auto;
+    }
+
+    .cam-hud-pill {
+      background: rgba(0, 0, 0, 0.48);
+      backdrop-filter: blur(8px);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 10px;
+      padding: 5px 9px;
+      font-size: 0.74rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      max-width: 52%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .cam-hud-select {
+      background: rgba(0, 0, 0, 0.52);
+      backdrop-filter: blur(8px);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 9px;
+      padding: 5px 7px;
+      font-size: 0.72rem;
+    }
+
+    /* Ovládací prvky vložené přímo v dolní části objektivu */
+    .cam-hud-bottom {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 6;
+      padding: 26px 12px 12px;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.76) 0%, rgba(0, 0, 0, 0.38) 68%, transparent 100%);
+      color: #ffffff;
       display: grid;
-      gap: 10px;
+      gap: 7px;
     }
 
     .slider-row {
       display: flex;
       align-items: center;
-      gap: 10px;
-      font-size: 0.78rem;
-      color: var(--muted);
+      gap: 8px;
+      font-size: 0.74rem;
+      color: rgba(255, 255, 255, 0.9);
     }
 
     .slider-row input[type="range"] {
       flex: 1;
-      accent-color: var(--accent);
+      height: 4px;
+      accent-color: #ffffff;
     }
 
     .zoom-and-lights-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
     }
 
@@ -572,40 +620,43 @@
 
     .zoom-btn {
       min-width: 36px;
-      height: 30px;
-      padding: 0 8px;
+      height: 28px;
+      padding: 0 7px;
       border-radius: 8px;
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       font-weight: 600;
+      background: rgba(0, 0, 0, 0.48);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
     }
 
     .zoom-btn.active {
-      background: var(--accent);
-      color: var(--accent-ink);
-      border-color: var(--accent);
-      font-weight: 700;
+      background: #ffffff;
+      color: #0c0c0c;
+      border-color: #ffffff;
+      font-weight: 800;
     }
 
     .lights-group {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      font-size: 0.7rem;
+      gap: 5px;
+      font-size: 0.68rem;
       letter-spacing: 0.04em;
-      color: var(--muted);
+      color: rgba(255, 255, 255, 0.88);
     }
 
     .color-dot {
-      width: 18px;
-      height: 18px;
+      width: 17px;
+      height: 17px;
       border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.45);
       padding: 0;
     }
 
     .color-dot.active {
-      border-color: var(--accent);
-      outline: 2px solid var(--accent);
+      border-color: #ffffff;
+      outline: 2px solid #ffffff;
       outline-offset: 1px;
     }
 
@@ -613,14 +664,13 @@
       display: grid;
       grid-template-columns: 1fr auto 1fr;
       align-items: center;
-      gap: 10px;
-      padding: 4px 0 2px;
+      gap: 8px;
     }
 
     .dock-side {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       flex-wrap: wrap;
     }
 
@@ -628,15 +678,29 @@
       justify-content: flex-end;
     }
 
+    .cam-glass-btn {
+      background: rgba(0, 0, 0, 0.48);
+      backdrop-filter: blur(8px);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 6px 9px;
+      font-size: 0.72rem;
+      border-radius: 9px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-weight: 600;
+    }
+
     .shutter-btn {
-      width: 68px;
-      height: 68px;
-      border-radius: 18px;
-      background: var(--accent);
-      color: var(--accent-ink);
-      border: 2px solid var(--accent);
+      width: 62px;
+      height: 62px;
+      border-radius: 999px;
+      background: #ffffff;
+      color: #0c0c0c;
+      border: 3px solid rgba(255, 255, 255, 0.85);
       font-weight: 800;
-      font-size: 0.8rem;
+      font-size: 0.76rem;
       letter-spacing: 0.06em;
     }
 
@@ -644,21 +708,23 @@
       display: flex;
       justify-content: center;
       gap: 6px;
-      flex-wrap: wrap;
     }
 
     .mode-btn {
-      padding: 5px 12px;
-      border-radius: var(--radius-sm);
-      font-size: 0.74rem;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.7rem;
       text-transform: uppercase;
       letter-spacing: 0.04em;
+      background: rgba(0, 0, 0, 0.48);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.24);
     }
 
     .mode-btn.active {
-      background: var(--accent);
-      color: var(--accent-ink);
-      border-color: var(--accent);
+      background: #ffffff;
+      color: #0c0c0c;
+      border-color: #ffffff;
       font-weight: 700;
     }
 
@@ -1123,8 +1189,8 @@
           <input class="ctrl-input" id="regEmail" type="email" placeholder="E-mail (volitelné)" />
 
           <select class="ctrl-select" id="regChannel">
-            <option value="phone">Ověřovací kód na obrazovku (pro telefon / SMS)</option>
-            <option value="email">Ověřovací kód na obrazovku (pro e-mail)</option>
+            <option value="phone">Doručit kód do schránky v aplikaci (telefon / SMS)</option>
+            <option value="email">Doručit kód do schránky v aplikaci (e-mail)</option>
           </select>
 
           <div class="row-gap">
@@ -1137,16 +1203,20 @@
             <input class="ctrl-input" id="regAge" type="number" min="10" max="120" placeholder="Věk (volitelné)" style="width:130px;" />
           </div>
 
-          <button type="button" class="btn-primary mt-8" style="padding:10px;" id="btnGoToCodeStep">Vygenerovat kód a pokračovat ›</button>
+          <button type="button" class="btn-primary mt-8" style="padding:10px;" id="btnGoToCodeStep">Odeslat kód a pokračovat ›</button>
         </div>
 
         <div id="regStep2" class="stack-8" style="display:none;">
           <div class="muted" style="font-size:0.8rem;" id="regCodeTargetDesc">
-            Zadej nebo vlož vygenerovaný 6místný kód.
+            Kód byl doručen do schránky v aplikaci. Klikni na Obnovit doručené kódy nebo Vyplnit a potvrď ho.
+          </div>
+
+          <div class="row-gap">
+            <button type="button" class="pill-btn" id="btnRefreshAuthInbox">🔄 Obnovit doručené kódy</button>
           </div>
 
           <div class="code-box" id="regCodeHint">
-            <span id="regCodeText">Kód pro ověření: ------</span>
+            <span id="regCodeText">Doručený kód: ------</span>
             <button type="button" class="pill-btn" style="padding:4px 8px;font-size:0.7rem;" id="btnFillRegCode">Vyplnit</button>
           </div>
 
@@ -1154,7 +1224,7 @@
 
           <div class="row-gap mt-8">
             <button type="button" class="pill-btn btn-ghost" id="btnBackToStep1">‹ Zpět</button>
-            <button type="button" class="pill-btn" id="btnResendCode">Nový kód</button>
+            <button type="button" class="pill-btn" id="btnResendCode">Odeslat znovu</button>
             <button type="button" class="btn-primary" style="flex:1;padding:9px;" id="btnVerifyCodeAndNext">Potvrdit kód</button>
           </div>
         </div>
@@ -1313,37 +1383,10 @@
 
     <!-- TAB 2: KAMERA -->
     <section class="tab-view" id="tab-camera">
-      <div class="cam-wrap">
-        <div class="cam-top-bar">
-          <div class="row-gap" style="gap:4px;flex-shrink:0;">
-            <button type="button" class="pill-btn" style="padding:4px 8px;" id="btnPrevPoseCam" title="Předchozí póza">‹</button>
-            <button type="button" class="pill-btn" style="padding:4px 8px;" id="btnNextPoseCam" title="Další póza">›</button>
-          </div>
-          <span id="camActivePoseLabel" style="font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">#1 • Póza</span>
-          <div class="row-gap" style="gap:5px;flex-shrink:0;">
-            <select class="ctrl-select" id="camBurstSelect" style="padding:4px 7px;font-size:0.74rem;width:auto;">
-              <option value="1" selected>1x snímek</option>
-              <option value="3">Série 3x</option>
-              <option value="5">Série 5x</option>
-            </select>
-            <select class="ctrl-select" id="camRatioSelect" style="padding:4px 7px;font-size:0.74rem;width:auto;">
-              <option value="1/1" selected>1:1</option>
-              <option value="9/16">9:16</option>
-              <option value="3/4">3:4</option>
-              <option value="4/5">4:5</option>
-            </select>
-            <select class="ctrl-select" id="camTimerSelect" style="padding:4px 7px;font-size:0.74rem;width:auto;">
-              <option value="0">0s</option>
-              <option value="3" selected>3s</option>
-              <option value="5">5s</option>
-              <option value="10">10s</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="cam-stage ratio-1-1" id="camStage">
+      <div class="cam-wrap" id="camWrap">
+        <div class="cam-stage" id="camStage">
           <video class="cam-video" id="camVideo" autoplay playsinline muted></video>
-          <img id="camBgPhoto" alt="" style="display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;" />
+          <img id="camBgPhoto" alt="" style="display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;transform-origin:center center;transition:transform 0.14s ease;" />
           <div class="cam-light-tint" id="camLightTint"></div>
           <div class="cam-overlay-layer" id="camOverlayLayer"></div>
           <div class="cam-grid" id="camGrid">
@@ -1352,65 +1395,95 @@
             <span></span><span></span><span></span>
           </div>
           <div class="cam-countdown" id="camCountdown">3</div>
-        </div>
 
-        <div class="cam-controls">
-          <div class="slider-row">
-            <span>Šablona</span>
-            <input type="range" id="overlayOpacity" min="0" max="100" value="75" />
-            <span id="overlayOpacityVal">75%</span>
-          </div>
-
-          <div class="slider-row">
-            <span>Jemný zoom</span>
-            <input type="range" id="zoomSlider" min="0.5" max="2.5" step="0.1" value="1" />
-            <span id="zoomSliderVal">1.0x</span>
-          </div>
-
-          <div class="zoom-and-lights-row">
-            <div class="zoom-group" id="zoomGroup">
-              <button type="button" class="zoom-btn" data-zoom="0.5">0.5x</button>
-              <button type="button" class="zoom-btn active" data-zoom="1">1x</button>
-              <button type="button" class="zoom-btn" data-zoom="2">2x</button>
+          <!-- Horní pruh přímo v objektivu -->
+          <div class="cam-hud-top">
+            <div style="display:inline-flex;align-items:center;gap:4px;">
+              <button type="button" class="cam-glass-btn" id="btnPrevPoseCam" title="Předchozí póza">‹</button>
+              <span class="cam-hud-pill" id="camActivePoseLabel">#1 • Póza</span>
+              <button type="button" class="cam-glass-btn" id="btnNextPoseCam" title="Další póza">›</button>
             </div>
-
-            <div class="lights-group">
-              <span>SVĚTLO</span>
-              <button type="button" class="color-dot active" data-color="none" title="Vypnuto" style="background:#3a3a3a;"></button>
-              <button type="button" class="color-dot" data-color="#ffffff" title="Bílé" style="background:#ffffff;"></button>
-              <button type="button" class="color-dot" data-color="#d4d4d4" title="Světle šedé" style="background:#d4d4d4;"></button>
-              <button type="button" class="color-dot" data-color="#8a8a8a" title="Středně šedé" style="background:#8a8a8a;"></button>
-              <button type="button" class="color-dot" data-color="#fff4d6" title="Teplé" style="background:#fff4d6;"></button>
-              <label class="pill-btn" style="padding:3px 8px;font-size:0.7rem;cursor:pointer;">
-                Více
-                <input type="color" id="customLightColor" value="#ffffff" style="width:0;height:0;opacity:0;position:absolute;" />
-              </label>
+            <div style="display:inline-flex;align-items:center;gap:4px;">
+              <select class="cam-hud-select" id="camBurstSelect">
+                <option value="1" selected>1x</option>
+                <option value="3">3x</option>
+                <option value="5">5x</option>
+              </select>
+              <select class="cam-hud-select" id="camRatioSelect">
+                <option value="full" selected>Celý</option>
+                <option value="9/16">9:16</option>
+                <option value="3/4">3:4</option>
+                <option value="4/5">4:5</option>
+                <option value="1/1">1:1</option>
+              </select>
+              <select class="cam-hud-select" id="camTimerSelect">
+                <option value="0">0s</option>
+                <option value="3" selected>3s</option>
+                <option value="5">5s</option>
+                <option value="10">10s</option>
+              </select>
             </div>
           </div>
 
-          <div class="shutter-dock">
-            <div class="dock-side">
-              <button type="button" class="pill-btn" id="btnStartCam">📷 Zapnout</button>
-              <label class="pill-btn" style="cursor:pointer;">
-                📁 Fotka
-                <input type="file" accept="image/*" id="camUploadBg" hidden />
-              </label>
+          <!-- Ovládací prvky vložené přímo v dolní části objektivu -->
+          <div class="cam-hud-bottom">
+            <div class="slider-row">
+              <span>Šablona</span>
+              <input type="range" id="overlayOpacity" min="0" max="100" value="75" />
+              <span id="overlayOpacityVal">75%</span>
             </div>
 
-            <button class="shutter-btn" id="btnShutter" type="button">CVAK</button>
-
-            <div class="dock-side right">
-              <button type="button" class="pill-btn" id="btnSwitchCam" title="Otočit kameru">🔄</button>
-              <button type="button" class="pill-btn" id="btnMirrorOverlay" title="Zrcadlit">↔</button>
-              <button type="button" class="pill-btn" id="btnRotateOverlay" title="Otočit šablonu 90°">↻</button>
-              <button type="button" class="pill-btn" id="btnToggleGrid" title="Mřížka">#</button>
+            <div class="slider-row">
+              <span>Zoom</span>
+              <input type="range" id="zoomSlider" min="0.5" max="2.5" step="0.1" value="1" />
+              <span id="zoomSliderVal">1.0x</span>
             </div>
-          </div>
 
-          <div class="mode-strip" id="overlayModeStrip">
-            <button type="button" class="mode-btn active" data-mode="transparent">Průhledná</button>
-            <button type="button" class="mode-btn" data-mode="outline">Obrys</button>
-            <button type="button" class="mode-btn" data-mode="off">Bez</button>
+            <div class="zoom-and-lights-row">
+              <div class="zoom-group" id="zoomGroup">
+                <button type="button" class="zoom-btn" data-zoom="0.5">0.5x</button>
+                <button type="button" class="zoom-btn active" data-zoom="1">1x</button>
+                <button type="button" class="zoom-btn" data-zoom="2">2x</button>
+              </div>
+
+              <div class="lights-group">
+                <span>SVĚTLO</span>
+                <button type="button" class="color-dot active" data-color="none" title="Vypnuto" style="background:#3a3a3a;"></button>
+                <button type="button" class="color-dot" data-color="#ffffff" title="Bílé" style="background:#ffffff;"></button>
+                <button type="button" class="color-dot" data-color="#d4d4d4" title="Světle šedé" style="background:#d4d4d4;"></button>
+                <button type="button" class="color-dot" data-color="#8a8a8a" title="Středně šedé" style="background:#8a8a8a;"></button>
+                <button type="button" class="color-dot" data-color="#fff4d6" title="Teplé" style="background:#fff4d6;"></button>
+                <label class="cam-glass-btn" style="padding:3px 7px;font-size:0.68rem;cursor:pointer;">
+                  Více
+                  <input type="color" id="customLightColor" value="#ffffff" style="width:0;height:0;opacity:0;position:absolute;" />
+                </label>
+              </div>
+            </div>
+
+            <div class="shutter-dock">
+              <div class="dock-side">
+                <button type="button" class="cam-glass-btn" id="btnStartCam">📷 Zapnout</button>
+                <label class="cam-glass-btn" style="cursor:pointer;">
+                  📁 Fotka
+                  <input type="file" accept="image/*" id="camUploadBg" hidden />
+                </label>
+              </div>
+
+              <button class="shutter-btn" id="btnShutter" type="button">CVAK</button>
+
+              <div class="dock-side right">
+                <button type="button" class="cam-glass-btn" id="btnSwitchCam" title="Otočit kameru">🔄</button>
+                <button type="button" class="cam-glass-btn" id="btnMirrorOverlay" title="Zrcadlit">↔</button>
+                <button type="button" class="cam-glass-btn" id="btnRotateOverlay" title="Otočit šablonu 90°">↻</button>
+                <button type="button" class="cam-glass-btn" id="btnToggleGrid" title="Mřížka">#</button>
+              </div>
+            </div>
+
+            <div class="mode-strip" id="overlayModeStrip">
+              <button type="button" class="mode-btn active" data-mode="transparent">Průhledná</button>
+              <button type="button" class="mode-btn" data-mode="outline">Obrys</button>
+              <button type="button" class="mode-btn" data-mode="off">Bez</button>
+            </div>
           </div>
         </div>
       </div>
@@ -1424,20 +1497,26 @@
             <div class="muted" style="font-size:0.74rem;text-transform:uppercase;letter-spacing:0.04em;">Tvoje ID přítele</div>
             <strong id="myFriendId" style="font-size:1.1rem;letter-spacing:0.08em;">--------</strong>
           </div>
-          <button class="pill-btn" id="btnCopyMyId" type="button">📋 Kopírovat ID</button>
+          <div class="row-gap">
+            <button class="pill-btn" id="btnRefreshRequests" type="button">🔄 Obnovit žádosti</button>
+            <button class="pill-btn" id="btnCopyMyId" type="button">📋 Kopírovat ID</button>
+          </div>
         </div>
       </div>
 
       <div class="card mt-12">
-        <strong>Přidat přítele</strong>
+        <strong>Odeslat žádost o přátelství / kód</strong>
         <p class="muted mt-8" style="font-size:0.8rem;">
-          Přidej přítele ručně podle jména nebo 8místného ID a posílej mu tipy na pózy.
+          Zadej jméno nebo 8místné ID. Žádost se doručí do schránky níže – kliknutím na <strong>Obnovit žádosti</strong> ji zkontroluješ a <strong>Potvrdit</strong> přijmeš (bez vyhození z aplikace).
         </p>
         <div class="search-row mt-8" style="margin-bottom:0;">
           <input class="search-input" id="friendNameInput" type="text" placeholder="Jméno nebo 8místné ID..." />
-          <button class="btn-primary" id="btnAddFriend" type="button">+ Přidat</button>
+          <button class="btn-primary" id="btnAddFriend" type="button">Odeslat žádost</button>
         </div>
       </div>
+
+      <h3 class="mt-12" style="margin-bottom:4px;">Doručené žádosti a kódy k potvrzení (<span id="pendingRequestsCount">0</span>)</h3>
+      <div id="pendingRequestsList" class="mt-8" style="display:grid;gap:10px;"></div>
 
       <h3 class="mt-12" style="margin-bottom:4px;">Moji přátelé (<span id="friendsCount">0</span>)</h3>
       <div id="friendsList" class="mt-8" style="display:grid;gap:10px;"></div>
@@ -1740,10 +1819,11 @@
           <div class="setting-item">
             <div><div class="setting-title">Výchozí poměr stran</div><div class="setting-desc">Formát záběru v kameře</div></div>
             <select class="ctrl-select" id="setDefaultRatio">
-              <option value="1/1">1:1 (Čtverec)</option>
+              <option value="full">Celý záběr</option>
               <option value="9/16">9:16</option>
               <option value="3/4">3:4</option>
               <option value="4/5">4:5</option>
+              <option value="1/1">1:1</option>
             </select>
           </div>
           <div class="setting-item">
@@ -2337,9 +2417,9 @@
         desc: "Zapni kameru nebo nahraj fotku na pozadí, nastav sérii 1x / 3x / 5x, jemný zoom posuvníkem, otočení nebo zrcadlení šablony, světlo a zmáčkni CVAK."
       },
       {
-        title: "Přátelé a sdílení ID",
+        title: "Přátelé, žádosti a doručené kódy",
         where: "Spodní lišta → Přátelé (👥)",
-        desc: "Uvidíš zde své 8místné ID přítele, přidáš nové kontakty a můžeš jim posílat tipy na pózy."
+        desc: "Uvidíš zde své 8místné ID přítele, odešleš žádost o přátelství nebo kód, obnovíš doručené žádosti bez vyhození z aplikace a potvrdíš je."
       },
       {
         title: "Profil, náhled a stahování fotek",
@@ -2353,7 +2433,7 @@
       }
     ];
 
-    const STORAGE_KEY = "posedrop_app_state_v11";
+    const STORAGE_KEY = "posedrop_app_state_v13";
 
     function generate8DigitId() {
       return String(Math.floor(10000000 + Math.random() * 90000000));
@@ -2375,7 +2455,7 @@
       showPoseNumbers: true,
       compactGrid: false,
       openEditorAfterShot: true,
-      defaultRatio: "1/1",
+      defaultRatio: "full",
       defaultTimer: 3,
       defaultOpacity: 75,
       defaultGrid: false,
@@ -2419,6 +2499,7 @@
       collections: ["Rande", "Auto", "Večer"],
       poseCollections: {},
       friends: [],
+      pendingRequests: [],
       photos: [],
       poseNotes: {},
       quickNotes: []
@@ -2426,7 +2507,11 @@
 
     function loadState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("posedrop_app_state_v10");
+        const raw =
+          localStorage.getItem(STORAGE_KEY) ||
+          localStorage.getItem("posedrop_app_state_v12") ||
+          localStorage.getItem("posedrop_app_state_v11") ||
+          localStorage.getItem("posedrop_app_state_v10");
         if (!raw) return structuredClone(defaultState);
         const parsed = JSON.parse(raw);
         const merged = {
@@ -2438,12 +2523,14 @@
           collections: Array.isArray(parsed.collections) && parsed.collections.length ? parsed.collections : structuredClone(defaultState.collections),
           poseCollections: parsed.poseCollections && typeof parsed.poseCollections === "object" ? parsed.poseCollections : {},
           friends: Array.isArray(parsed.friends) ? parsed.friends : [],
+          pendingRequests: Array.isArray(parsed.pendingRequests) ? parsed.pendingRequests : [],
           photos: Array.isArray(parsed.photos) ? parsed.photos : [],
           usersDb: Array.isArray(parsed.usersDb) ? parsed.usersDb : [],
           poseNotes: parsed.poseNotes && typeof parsed.poseNotes === "object" ? parsed.poseNotes : {},
           quickNotes: Array.isArray(parsed.quickNotes) ? parsed.quickNotes : []
         };
         if (!merged.profile.id) merged.profile.id = generate8DigitId();
+        if (merged.currentUser) merged.authCompleted = true;
         return merged;
       } catch {
         return structuredClone(defaultState);
@@ -2465,6 +2552,7 @@
     let camStream = null;
     let camFacingMode = state.settings.preferredFacing || "environment";
     let camZoom = 1;
+    let isUltraWide05 = false;
     let overlayMode = "transparent";
     let overlayMirrored = state.settings.defaultMirror;
     let overlayRotateDeg = 0;
@@ -2548,7 +2636,7 @@
 
       const labels = {
         1: "Krok 1 z 3 • Údaje a volba kódu",
-        2: "Krok 2 z 3 • Potvrzení kódu",
+        2: "Krok 2 z 3 • Doručený kód a potvrzení",
         3: "Krok 3 z 3 • Nastavení hesla a uložení"
       };
       document.getElementById("authStepIndicator").textContent = labels[stepNum] || labels[1];
@@ -2584,11 +2672,11 @@
       }
       generatedRegCode = String(Math.floor(100000 + Math.random() * 900000));
       document.getElementById("regCodeHint").style.display = "flex";
-      document.getElementById("regCodeText").textContent = `Vygenerovaný kód: ${generatedRegCode}`;
+      document.getElementById("regCodeText").textContent = `Doručený kód: ${generatedRegCode}`;
       document.getElementById("regCodeTargetDesc").textContent =
         ch === "email"
-          ? `Kód pro registraci (${email}) – opiš ho nebo klikni na Vyplnit:`
-          : `Kód pro registraci (${fullPhone}) – opiš ho nebo klikni na Vyplnit:`;
+          ? `Kód doručen pro ${email} – klikni na Vyplnit nebo opiš kód a potvrď:`
+          : `Kód doručen pro ${fullPhone} – klikni na Vyplnit nebo opiš kód a potvrď:`;
       return true;
     }
 
@@ -2660,7 +2748,7 @@
       img.alt = pose.title;
       img.style.width = "100%";
       img.style.height = "100%";
-      img.style.objectFit = "cover";
+      img.style.objectFit = "contain";
       img.style.display = "block";
 
       const cleanPlaceholder = document.createElement("div");
@@ -2925,8 +3013,44 @@
       });
     }
 
+    function fitCameraLayoutToViewport() {
+      const wrap = document.getElementById("camWrap");
+      if (!wrap) return;
+      const topBarH = document.querySelector(".topbar")?.getBoundingClientRect().height || 48;
+      const navH = document.querySelector(".bottom-nav")?.getBoundingClientRect().height || 64;
+      const availH = Math.max(360, window.innerHeight - topBarH - navH);
+      wrap.style.height = `${availH}px`;
+      wrap.style.width = "100%";
+    }
+
+    async function trySwitchUltraWideCamera(enableUltraWide) {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.enumerateDevices) return;
+      try {
+        const devices = await navigator.mediaDevices.enumerateDevices();
+        const cams = devices.filter((d) => d.kind === "videoinput" && d.deviceId);
+        if (cams.length <= 1 || camFacingMode !== "environment") return;
+        const ultra = cams.find((c) => /ultra|wide|0\.5|05|macro/i.test(c.label));
+        const mainCam = cams.find((c) => !/ultra|wide|0\.5|05|macro|tele|2x/i.test(c.label)) || cams[0];
+        const target = enableUltraWide ? ultra : mainCam;
+        if (!target) return;
+
+        if (camStream) camStream.getTracks().forEach((t) => t.stop());
+        camStream = await navigator.mediaDevices.getUserMedia({
+          video: { deviceId: { exact: target.deviceId } },
+          audio: false
+        });
+        document.getElementById("camVideo").srcObject = camStream;
+      } catch {}
+    }
+
     function setZoomValue(val) {
       camZoom = Math.max(0.5, Math.min(2.5, Number(val) || 1));
+      const nextUltra = Math.abs(camZoom - 0.5) < 0.05;
+      if (nextUltra !== isUltraWide05) {
+        isUltraWide05 = nextUltra;
+        trySwitchUltraWideCamera(isUltraWide05);
+      }
+
       const slider = document.getElementById("zoomSlider");
       const label = document.getElementById("zoomSliderVal");
       if (slider) slider.value = String(camZoom);
@@ -2939,8 +3063,9 @@
       const video = document.getElementById("camVideo");
       const bgImg = document.getElementById("camBgPhoto");
       const mirrorFactor = camFacingMode === "user" ? -1 : 1;
-      video.style.transform = `scale(${camZoom}) scaleX(${mirrorFactor})`;
-      bgImg.style.transform = `scale(${camZoom})`;
+      const visualScale = Math.abs(camZoom - 0.5) < 0.05 ? 0.68 : camZoom;
+      video.style.transform = `scale(${visualScale}) scaleX(${mirrorFactor})`;
+      bgImg.style.transform = `scale(${visualScale})`;
     }
 
     function applyCameraZoom() {
@@ -3110,8 +3235,8 @@
       const video = document.getElementById("camVideo");
       const bgImg = document.getElementById("camBgPhoto");
       const canvas = document.createElement("canvas");
-      canvas.width = 800;
-      canvas.height = 800;
+      canvas.width = 900;
+      canvas.height = 1200;
       const ctx = canvas.getContext("2d");
 
       if (video.srcObject && video.readyState >= 2) {
@@ -3122,8 +3247,8 @@
         ctx.fillStyle = "#161616";
         ctx.fillRect(0, 0, canvas.width, canvas.height);
         ctx.fillStyle = "#f5f5f5";
-        ctx.font = "bold 24px sans-serif";
-        ctx.fillText(`Póza #${selectedPoseId}`, 32, 60);
+        ctx.font = "bold 28px sans-serif";
+        ctx.fillText(`Póza #${selectedPoseId}`, 36, 72);
       }
 
       if (lightColor && lightColor !== "none") {
@@ -3197,11 +3322,56 @@
 
     function renderFriends() {
       document.getElementById("myFriendId").textContent = state.profile.id;
+      document.getElementById("pendingRequestsCount").textContent = String(state.pendingRequests.length);
       document.getElementById("friendsCount").textContent = String(state.friends.length);
+
+      const reqList = document.getElementById("pendingRequestsList");
+      reqList.innerHTML = "";
+      if (!state.pendingRequests.length) {
+        reqList.innerHTML = `<div class="card muted">Žádné čekající žádosti ani kódy.</div>`;
+      } else {
+        state.pendingRequests.forEach((reqItem, rIdx) => {
+          const card = document.createElement("div");
+          card.className = "card";
+          card.innerHTML = `
+            <div class="row-gap" style="justify-content:space-between;">
+              <div>
+                <strong>${reqItem.name}</strong> <span class="muted" style="font-size:0.78rem;">ID: ${reqItem.id} • Kód: ${reqItem.code}</span>
+                <div class="muted" style="font-size:0.8rem;">${reqItem.note || "Žádost o potvrzení"} • ${reqItem.createdAt}</div>
+              </div>
+              <div class="row-gap">
+                <button class="pill-btn btn-primary" type="button">✓ Potvrdit</button>
+                <button class="pill-btn btn-danger" type="button">✕ Odmítnout</button>
+              </div>
+            </div>
+          `;
+          const btns = card.querySelectorAll("button");
+          btns[0].onclick = () => {
+            state.friends.unshift({
+              id: reqItem.id,
+              name: reqItem.name,
+              note: reqItem.note || state.settings.defaultFriendNote || "Potvrzeno"
+            });
+            state.pendingRequests.splice(rIdx, 1);
+            saveState();
+            renderFriends();
+            updateProfileStats();
+            showToast(`Potvrzeno a přidáno: ${reqItem.name}`);
+          };
+          btns[1].onclick = () => {
+            state.pendingRequests.splice(rIdx, 1);
+            saveState();
+            renderFriends();
+            showToast("Žádost odmítnuta");
+          };
+          reqList.appendChild(card);
+        });
+      }
+
       const list = document.getElementById("friendsList");
       list.innerHTML = "";
       if (!state.friends.length) {
-        list.innerHTML = `<div class="card muted">Zatím tu nikdo není. Přidej přítele ručně podle jména nebo ID.</div>`;
+        list.innerHTML = `<div class="card muted">Zatím tu nikdo není. Odešli žádost podle jména nebo ID a potvrď ji.</div>`;
         return;
       }
       state.friends.forEach((f, idx) => {
@@ -3457,11 +3627,24 @@
 
     function applyStageRatio(val) {
       const st = document.getElementById("camStage");
-      st.className = "cam-stage";
-      if (val === "1/1") st.classList.add("ratio-1-1");
-      if (val === "9/16") st.classList.add("ratio-9-16");
-      if (val === "3/4") st.classList.add("ratio-3-4");
-      if (val === "4/5") st.classList.add("ratio-4-5");
+      st.style.width = "100%";
+      st.style.height = "100%";
+      st.style.margin = "0";
+      if (val === "9/16") {
+        st.style.aspectRatio = "9 / 16";
+        st.style.height = "100%";
+        st.style.width = "auto";
+        st.style.maxWidth = "100%";
+        st.style.margin = "0 auto";
+      } else if (val === "3/4") {
+        st.style.aspectRatio = "3 / 4";
+      } else if (val === "4/5") {
+        st.style.aspectRatio = "4 / 5";
+      } else if (val === "1/1") {
+        st.style.aspectRatio = "1 / 1";
+      } else {
+        st.style.aspectRatio = "auto";
+      }
     }
 
     function switchTab(tabName, recordHistory = true) {
@@ -3469,6 +3652,7 @@
         tabHistory.push(tabName);
       }
       activeTab = tabName;
+      document.body.classList.toggle("camera-fullscreen-mode", tabName === "camera");
       document.querySelectorAll(".tab-view").forEach((el) => {
         el.classList.toggle("active", el.id === `tab-${tabName}`);
       });
@@ -3476,6 +3660,7 @@
         btn.classList.toggle("active", btn.dataset.tab === tabName);
       });
       if (tabName === "camera") {
+        fitCameraLayoutToViewport();
         updateCameraOverlay();
         applyCameraZoom();
         applyLightTint();
@@ -3489,6 +3674,9 @@
     }
 
     function bindEvents() {
+      window.addEventListener("resize", fitCameraLayoutToViewport);
+      window.addEventListener("orientationchange", () => setTimeout(fitCameraLayoutToViewport, 120));
+
       document.getElementById("btnTutorialPrev").onclick = () => {
         if (tutorialStepIndex > 0) {
           tutorialStepIndex -= 1;
@@ -3550,12 +3738,20 @@
         }
         if (!issueVerificationCode()) return;
         setRegStep(2);
-        showToast("Kód vygenerován");
+        showToast("Kód doručen do schránky v aplikaci");
+      };
+
+      document.getElementById("btnRefreshAuthInbox").onclick = () => {
+        if (!generatedRegCode) issueVerificationCode();
+        else {
+          document.getElementById("regCodeText").textContent = `Doručený kód: ${generatedRegCode}`;
+          showToast("Doručené kódy obnoveny");
+        }
       };
 
       document.getElementById("btnBackToStep1").onclick = () => setRegStep(1);
       document.getElementById("btnResendCode").onclick = () => {
-        if (issueVerificationCode()) showToast("Vygenerován nový kód");
+        if (issueVerificationCode()) showToast("Nový kód doručen");
       };
       document.getElementById("btnFillRegCode").onclick = () => {
         if (generatedRegCode) {
@@ -3566,7 +3762,7 @@
       document.getElementById("btnVerifyCodeAndNext").onclick = () => {
         const entered = document.getElementById("regCodeInput").value.replace(/\s+/g, "");
         if (!generatedRegCode || entered !== generatedRegCode) {
-          showToast("Kód nesedí – opiš ho z boxu nebo klikni na Vyplnit");
+          showToast("Kód nesedí – klikni na Vyplnit nebo opiš doručený kód");
           return;
         }
         setRegStep(3);
@@ -3958,6 +4154,7 @@
       document.getElementById("btnStartCam").onclick = startCamera;
       document.getElementById("btnSwitchCam").onclick = () => {
         camFacingMode = camFacingMode === "environment" ? "user" : "environment";
+        isUltraWide05 = false;
         startCamera();
       };
       document.getElementById("camUploadBg").onchange = (e) => setCameraBgFile(e.target.files?.[0]);
@@ -4015,22 +4212,30 @@
         showToast(`Zkopírováno ID: ${state.profile.id}`);
       };
 
+      document.getElementById("btnRefreshRequests").onclick = () => {
+        state = loadState();
+        renderFriends();
+        updateProfileStats();
+        showToast("Žádosti a doručené položky obnoveny (zůstáváš přihlášen)");
+      };
+
       document.getElementById("btnAddFriend").onclick = () => {
         const inp = document.getElementById("friendNameInput");
         const raw = inp.value.trim();
         if (!raw) return;
         const isDigits = /^\d{6,10}$/.test(raw);
-        const newFriend = {
+        const reqItem = {
           id: isDigits ? raw : generate8DigitId(),
           name: isDigits ? `Uživatel ${raw}` : raw,
-          note: state.settings.defaultFriendNote || "Přidáno ručně"
+          code: String(Math.floor(100000 + Math.random() * 900000)),
+          note: state.settings.defaultFriendNote || "Přidáno ručně",
+          createdAt: new Date().toLocaleTimeString()
         };
-        state.friends.unshift(newFriend);
+        state.pendingRequests.unshift(reqItem);
         inp.value = "";
         saveState();
         renderFriends();
-        updateProfileStats();
-        showToast(`Přidán: ${newFriend.name}`);
+        showToast(`Žádost a kód ${reqItem.code} doručeny k potvrzení`);
       };
 
       document.getElementById("inputAvatarUpload").onchange = (e) => {
@@ -4348,6 +4553,7 @@
               settings: { ...defaultSettings, ...(imported.settings || {}) }
             };
             if (!state.profile.id) state.profile.id = generate8DigitId();
+            if (state.currentUser) state.authCompleted = true;
             saveState();
             applySettingsToUI();
             renderFriends();
@@ -4382,6 +4588,7 @@
     }
 
     bindEvents();
+    fitCameraLayoutToViewport();
     document.getElementById("camRatioSelect").value = state.settings.defaultRatio;
     applyStageRatio(state.settings.defaultRatio);
     document.getElementById("camTimerSelect").value = String(state.settings.defaultTimer);
@@ -4393,7 +4600,9 @@
     renderPhotos();
     applySettingsToUI();
     updateCameraOverlay();
-    openAuthOverlay(state.usersDb.length > 0 ? "login" : "register");
+    if (!state.currentUser && !state.authCompleted) {
+      openAuthOverlay(state.usersDb.length > 0 ? "login" : "register");
+    }
     setInterval(updateDailyPoseBanner, 30000);
   </script>
 </body>
