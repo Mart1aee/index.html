@@ -503,7 +503,14 @@
       object-fit: cover;
       display: block;
       transform-origin: center center;
-      transition: transform 0.14s ease;
+      transition: transform 0.14s ease, width 0.14s ease, height 0.14s ease, left 0.14s ease, top 0.14s ease;
+    }
+
+    video.cam-video.wide-05 {
+      width: 200%;
+      height: 200%;
+      left: -50%;
+      top: -50%;
     }
 
     .cam-overlay-layer {
@@ -3161,13 +3168,20 @@
       const video = document.getElementById("camVideo");
       const bgImg = document.getElementById("camBgPhoto");
       const mirrorFactor = camFacingMode === "user" ? -1 : 1;
+      const isWide05 = Math.abs(camZoom - 0.5) < 0.05;
 
       applyHardwareZoomConstraint(camZoom);
 
-      // Skutečné oddálení při 0.5x i přiblížení nad 1x bez přepnutí kamery
-      const effectiveScale = camZoom;
-      video.style.transform = `scale(${effectiveScale}) scaleX(${mirrorFactor})`;
-      bgImg.style.transform = `scale(${effectiveScale})`;
+      if (isWide05) {
+        video.classList.add("wide-05");
+        video.style.transform = `scale(0.5) scaleX(${mirrorFactor})`;
+        bgImg.style.transform = `scale(0.75)`;
+      } else {
+        video.classList.remove("wide-05");
+        video.style.transform = `scale(${camZoom}) scaleX(${mirrorFactor})`;
+        bgImg.style.transform = `scale(${camZoom})`;
+      }
+
       updateCameraOverlay();
     }
 
@@ -3224,61 +3238,42 @@
       layer.appendChild(vis);
     }
 
-    async function pickCameraDeviceForFacing(facing) {
-      if (!navigator.mediaDevices || !navigator.mediaDevices.enumerateDevices) {
-        return null;
-      }
-      try {
-        const devices = await navigator.mediaDevices.enumerateDevices();
-        const videoInputs = devices.filter((d) => d.kind === "videoinput");
-        if (!videoInputs.length) return null;
-
-        if (facing === "user") {
-          const frontWide = videoInputs.find((d) =>
-            /front|user|přední|ultra|wide|0\.5/i.test(d.label || "") && /front|user|přední/i.test(d.label || "")
-          );
-          const anyFront = videoInputs.find((d) => /front|user|přední/i.test(d.label || ""));
-          return (frontWide || anyFront || {}).deviceId || null;
-        } else {
-          const backUltraWide = videoInputs.find((d) =>
-            /ultra|0\.5|wide/i.test(d.label || "") && !/front|user|přední/i.test(d.label || "")
-          );
-          const anyBack = videoInputs.find((d) => /back|rear|environment|zadní/i.test(d.label || ""));
-          return (backUltraWide || anyBack || {}).deviceId || null;
-        }
-      } catch {
-        return null;
-      }
-    }
-
     async function startCamera() {
       try {
         if (camStream) {
           camStream.getTracks().forEach((t) => t.stop());
+          camStream = null;
         }
-        const preferredDeviceId = await pickCameraDeviceForFacing(camFacingMode);
-        const videoConstraint = preferredDeviceId
-          ? {
-              deviceId: { ideal: preferredDeviceId },
-              facingMode: { ideal: camFacingMode },
-              width: { ideal: 1920 },
-              height: { ideal: 1080 }
-            }
-          : {
-              facingMode: { ideal: camFacingMode },
-              width: { ideal: 1920 },
-              height: { ideal: 1080 }
-            };
 
-        camStream = await navigator.mediaDevices.getUserMedia({
-          video: videoConstraint,
-          audio: false
-        });
+        const lockedFacing = camFacingMode;
+        let stream = null;
+
+        try {
+          stream = await navigator.mediaDevices.getUserMedia({
+            video: {
+              facingMode: { exact: lockedFacing },
+              width: { ideal: 1920 },
+              height: { ideal: 1080 }
+            },
+            audio: false
+          });
+        } catch {
+          stream = await navigator.mediaDevices.getUserMedia({
+            video: {
+              facingMode: lockedFacing,
+              width: { ideal: 1920 },
+              height: { ideal: 1080 }
+            },
+            audio: false
+          });
+        }
+
+        camStream = stream;
         const video = document.getElementById("camVideo");
         video.srcObject = camStream;
         document.getElementById("camBgPhoto").style.display = "none";
         applyCameraZoom();
-        showToast(camFacingMode === "user" ? "Přední kamera zapnuta" : "Zadní kamera zapnuta");
+        showToast(lockedFacing === "user" ? "Přední kamera zapnuta" : "Zadní kamera zapnuta");
       } catch {
         showToast("Kamera není dostupná – můžeš použít Fotku na pozadí.");
       }
@@ -3394,7 +3389,8 @@
         ctx.save();
         ctx.translate(canvas.width / 2, canvas.height / 2);
         const mirrorX = camFacingMode === "user" ? -1 : 1;
-        ctx.scale(camZoom * mirrorX, camZoom);
+        const drawScale = Math.abs(camZoom - 0.5) < 0.05 ? 0.5 : camZoom;
+        ctx.scale(drawScale * mirrorX, drawScale);
         ctx.drawImage(video, -canvas.width / 2, -canvas.height / 2, canvas.width, canvas.height);
         ctx.restore();
       } else if (bgImg.style.display !== "none" && bgImg.src) {
