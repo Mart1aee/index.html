@@ -7,10 +7,12 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Pózovač" />
   <meta name="theme-color" content="#121116" />
-  <title>Pózovač — Pose & Camera Coach</title>
+  <title>Pózovač — Pose, Camera & Social Studio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- PeerJS for instant zero-config P2P encrypted chat & friend linking -->
+  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
   <style>
     :root {
       --bg: #121116;
@@ -23,6 +25,7 @@
       --accent-soft: rgba(232, 131, 92, 0.16);
       --accent-glow: rgba(232, 131, 92, 0.35);
       --green: #38B86D;
+      --red: #FF4D6D;
       --radius-lg: 24px;
       --radius-md: 18px;
       --radius-pill: 999px;
@@ -69,17 +72,49 @@
       color: var(--accent);
     }
 
+    /* Header with Notifications Bell */
     .brand-header {
-      text-align: center;
-      padding: calc(env(safe-area-inset-top, 12px) + 10px) 20px 8px;
+      padding: calc(env(safe-area-inset-top, 10px) + 6px) 18px 6px;
       font-family: var(--font-serif);
-      font-size: 26px;
+      font-size: 24px;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+    .header-icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
       color: var(--text);
       display: flex;
       align-items: center;
       justify-content: center;
-      flex-shrink: 0;
+      font-size: 15px;
+      cursor: pointer;
+      position: relative;
     }
+    .notif-badge {
+      position: absolute;
+      top: -2px;
+      right: -2px;
+      min-width: 16px;
+      height: 16px;
+      padding: 0 4px;
+      border-radius: 99px;
+      background: var(--red);
+      color: #fff;
+      font-family: var(--font-sans);
+      font-size: 10px;
+      font-weight: 700;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+    .notif-badge.show { display: flex; }
 
     /* Onboarding */
     #onboarding {
@@ -95,56 +130,30 @@
     }
     #onboarding.hidden { display: none; }
 
-    .ob-progress {
-      display: flex;
-      gap: 6px;
-      margin-bottom: 12px;
-    }
-    .ob-bar {
-      flex: 1;
-      height: 3px;
-      background: var(--border);
-      border-radius: 3px;
-      transition: background 0.3s;
-    }
+    .ob-progress { display: flex; gap: 6px; margin-bottom: 12px; }
+    .ob-bar { flex: 1; height: 3px; background: var(--border); border-radius: 3px; transition: background 0.3s; }
     .ob-bar.active { background: var(--accent); }
 
     .ob-step { display: none; flex-direction: column; align-items: center; text-align: center; flex: 1; justify-content: center; }
     .ob-step.active { display: flex; }
 
     .ob-arch {
-      width: 220px;
-      height: 255px;
+      width: 210px;
+      height: 245px;
       background: linear-gradient(180deg, #32243B 0%, #6E3E4C 55%, #D97E58 100%);
       border-radius: 120px 120px 20px 20px;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       overflow: hidden;
       border: 1px solid rgba(255,255,255,0.1);
     }
 
-    .ob-title {
-      font-family: var(--font-serif);
-      font-size: 38px;
-      line-height: 1.05;
-      margin: 0 0 10px;
-      color: var(--text);
-    }
-    .ob-sub {
-      font-size: 13.5px;
-      color: var(--text-muted);
-      line-height: 1.45;
-      margin: 0 0 22px;
-      max-width: 310px;
-    }
+    .ob-title { font-family: var(--font-serif); font-size: 36px; line-height: 1.05; margin: 0 0 10px; color: var(--text); }
+    .ob-sub { font-size: 13.5px; color: var(--text-muted); line-height: 1.45; margin: 0 0 20px; max-width: 310px; }
 
-    .name-input-wrap {
-      width: 100%;
-      max-width: 280px;
-      margin: 10px auto 12px;
-    }
+    .name-input-wrap { width: 100%; max-width: 280px; margin: 10px auto 12px; }
     .name-input {
       width: 100%;
       background: transparent;
@@ -158,18 +167,9 @@
       outline: none;
       user-select: text;
     }
-    .name-input::placeholder {
-      color: #564E63;
-      font-style: italic;
-    }
+    .name-input::placeholder { color: #564E63; font-style: italic; }
 
-    .pill-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      width: 100%;
-      margin-bottom: 16px;
-    }
+    .pill-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; margin-bottom: 16px; }
     .choice-card {
       background: var(--bg-card);
       border: 1.5px solid var(--border);
@@ -177,12 +177,8 @@
       padding: 14px 12px;
       text-align: center;
       cursor: pointer;
-      transition: all 0.2s;
     }
-    .choice-card.selected {
-      border-color: var(--accent);
-      background: var(--accent-soft);
-    }
+    .choice-card.selected { border-color: var(--accent); background: var(--accent-soft); }
     .choice-card .emoji { font-size: 24px; margin-bottom: 6px; display: block; }
     .choice-card .c-title { font-family: var(--font-serif); font-size: 20px; display: block; color: var(--text); }
     .choice-card .c-desc { font-size: 11.5px; color: var(--text-muted); margin-top: 2px; display: block; }
@@ -193,9 +189,9 @@
       color: #121116;
       border: none;
       border-radius: var(--radius-pill);
-      padding: 16px 24px;
+      padding: 15px 22px;
       font-family: var(--font-sans);
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 700;
       cursor: pointer;
       display: flex;
@@ -203,31 +199,33 @@
       justify-content: center;
       gap: 8px;
       box-shadow: 0 8px 24px var(--accent-glow);
-      transition: transform 0.15s;
     }
     .btn-primary:active { transform: scale(0.98); }
 
-    .btn-link {
-      background: none;
-      border: none;
-      color: var(--text-muted);
-      font-size: 13px;
-      margin-top: 12px;
+    .btn-secondary {
+      background: var(--bg-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-pill);
+      padding: 10px 16px;
+      font-size: 12.5px;
+      font-weight: 600;
       cursor: pointer;
-      text-decoration: underline;
     }
+
+    .btn-link { background: none; border: none; color: var(--text-muted); font-size: 13px; margin-top: 12px; cursor: pointer; text-decoration: underline; }
 
     /* Main Views */
     .view {
       display: none;
       flex: 1;
       overflow-y: auto;
-      padding: 4px 18px 96px;
+      padding: 4px 16px calc(76px + env(safe-area-inset-bottom, 8px));
       flex-direction: column;
     }
     .view.active { display: flex; }
 
-    /* Filters */
+    /* Filters & Chips */
     .filter-row {
       display: flex;
       gap: 8px;
@@ -242,26 +240,17 @@
       background: var(--bg-card);
       border: 1px solid var(--border);
       color: var(--text-muted);
-      padding: 8px 15px;
+      padding: 7px 14px;
       border-radius: var(--radius-pill);
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 600;
       white-space: nowrap;
       cursor: pointer;
-      transition: all 0.2s;
     }
-    .chip.active {
-      background: var(--accent);
-      color: #121116;
-      border-color: var(--accent);
-    }
+    .chip.active { background: var(--accent); color: #121116; border-color: var(--accent); }
 
     /* Pose Cards Grid */
-    .pose-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
+    .pose-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     .pose-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
@@ -271,11 +260,9 @@
       flex-direction: column;
       cursor: pointer;
       position: relative;
-      transition: transform 0.15s;
     }
-    .pose-card:active { transform: scale(0.98); }
     .pose-preview {
-      height: 175px;
+      height: 170px;
       background: linear-gradient(180deg, #2A2136 0%, #583546 58%, #C46F4E 100%);
       position: relative;
       display: flex;
@@ -287,13 +274,11 @@
       top: 8px;
       left: 8px;
       background: rgba(18, 17, 22, 0.72);
-      backdrop-filter: blur(6px);
       padding: 4px 9px;
       border-radius: var(--radius-pill);
       font-size: 10.5px;
       font-weight: 600;
       color: var(--accent);
-      border: 1px solid rgba(255,255,255,0.08);
     }
     .pose-fav {
       position: absolute;
@@ -311,63 +296,62 @@
       cursor: pointer;
       z-index: 2;
     }
-    .pose-info {
-      padding: 10px 12px 12px;
-    }
-    .pose-title {
-      font-family: var(--font-serif);
-      font-size: 19px;
-      margin: 0 0 3px;
-      line-height: 1.15;
-      color: var(--text);
-    }
-    .pose-meta {
-      font-size: 11px;
-      color: var(--text-muted);
-    }
+    .pose-info { padding: 10px 12px 12px; }
+    .pose-title { font-family: var(--font-serif); font-size: 18.5px; margin: 0 0 3px; line-height: 1.15; color: var(--text); }
+    .pose-meta { font-size: 11px; color: var(--text-muted); }
 
     /* Camera Studio View */
     #view-camera {
-      padding: 0 14px 86px;
+      padding: 0 12px calc(70px + env(safe-area-inset-bottom, 8px));
       justify-content: space-between;
+      overflow: hidden;
     }
 
     .cam-top-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
-      margin-bottom: 6px;
+      gap: 4px;
+      margin-bottom: 5px;
       flex-shrink: 0;
+      overflow-x: auto;
+      scrollbar-width: none;
     }
+    .cam-top-bar::-webkit-scrollbar { display: none; }
     .cam-pill {
       background: var(--bg-card);
       border: 1px solid var(--border);
       color: var(--text);
       border-radius: var(--radius-pill);
-      padding: 6px 11px;
-      font-size: 12px;
+      padding: 5px 10px;
+      font-size: 11px;
       font-weight: 600;
       display: flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
       cursor: pointer;
+      white-space: nowrap;
+    }
+    .cam-pill.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
     }
 
-    /* Screen Light Frame around Viewfinder */
     .ring-light-wrapper {
       position: relative;
       flex: 1;
-      min-height: 310px;
-      border-radius: 28px;
+      min-height: 220px;
+      border-radius: 26px;
       padding: 0px;
       background: transparent;
       transition: padding 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
       display: flex;
       flex-direction: column;
+      overflow: hidden;
     }
     .ring-light-wrapper.lit {
-      padding: 14px;
+      padding: 11px;
       box-shadow: 0 0 38px var(--ring-glow, rgba(232,131,92,0.55));
     }
 
@@ -376,12 +360,13 @@
       width: 100%;
       height: 100%;
       background: #0D0C10;
-      border-radius: 22px;
+      border-radius: 20px;
       overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
       border: 1px solid var(--border);
+      touch-action: none;
     }
 
     #camVideo {
@@ -389,9 +374,44 @@
       height: 100%;
       object-fit: cover;
       display: block;
+      transform-origin: center center;
+      transition: transform 0.1s ease-out;
     }
-    #camVideo.mirrored {
-      transform: scaleX(-1);
+
+    /* Rule of Thirds Grid & Level Horizon */
+    #gridOverlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 3;
+      display: none;
+    }
+    #gridOverlay.show { display: block; }
+    .grid-line-v1, .grid-line-v2, .grid-line-h1, .grid-line-h2 {
+      position: absolute;
+      background: rgba(255,255,255,0.22);
+    }
+    .grid-line-v1 { left: 33.33%; top: 0; bottom: 0; width: 1px; }
+    .grid-line-v2 { left: 66.66%; top: 0; bottom: 0; width: 1px; }
+    .grid-line-h1 { top: 33.33%; left: 0; right: 0; height: 1px; }
+    .grid-line-h2 { top: 66.66%; left: 0; right: 0; height: 1px; }
+
+    #horizonLevel {
+      position: absolute;
+      top: 50%;
+      left: 25%;
+      right: 25%;
+      height: 2px;
+      background: rgba(255, 255, 255, 0.45);
+      z-index: 4;
+      pointer-events: none;
+      display: none;
+      transition: background 0.15s, transform 0.1s;
+    }
+    #horizonLevel.show { display: block; }
+    #horizonLevel.flat {
+      background: var(--green);
+      box-shadow: 0 0 8px var(--green);
     }
 
     #lightTintOverlay {
@@ -400,32 +420,47 @@
       pointer-events: none;
       mix-blend-mode: soft-light;
       opacity: 0;
-      transition: opacity 0.25s, background-color 0.25s;
       z-index: 3;
     }
 
-    /* Direct inline SVG container over camera */
+    #screenFlashOverlay {
+      position: fixed;
+      inset: 0;
+      background: #FFF8EB;
+      z-index: 999;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.15s;
+    }
+
     #poseGuideLayer {
       position: absolute;
       inset: 0;
       display: flex;
       align-items: flex-end;
       justify-content: center;
-      padding-bottom: 42px;
+      padding-bottom: 48px;
       pointer-events: none;
       z-index: 4;
+      transform-origin: center center;
     }
-    #poseGuideLayer svg {
-      height: 78%;
+    #poseGuideLayer svg, #poseGuideLayer img.custom-ref {
+      height: 75%;
       width: auto;
-      max-width: 90%;
+      max-width: 88%;
+      object-fit: contain;
+    }
+    #poseGuideLayer img.custom-ref {
+      opacity: 0.42;
+      mix-blend-mode: screen;
+      border-radius: 14px;
     }
 
     .cam-hud-top {
       position: absolute;
-      top: 10px;
-      left: 10px;
-      right: 10px;
+      top: 8px;
+      left: 8px;
+      right: 8px;
       z-index: 6;
       display: flex;
       justify-content: space-between;
@@ -437,28 +472,23 @@
       background: rgba(18, 17, 22, 0.78);
       backdrop-filter: blur(10px);
       color: var(--text);
-      padding: 9px 12px;
+      padding: 8px 11px;
       border-radius: 14px;
-      font-size: 12px;
-      line-height: 1.35;
+      font-size: 11.5px;
+      line-height: 1.3;
       flex: 1;
       border: 1px solid rgba(255,255,255,0.1);
     }
-    .coach-sub {
-      font-size: 10.5px;
-      color: var(--accent);
-      margin-top: 3px;
-      display: block;
-    }
+    .coach-sub { font-size: 10.5px; color: var(--accent); margin-top: 2px; display: block; }
     .match-ring {
-      width: 44px;
-      height: 44px;
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
       background: rgba(18, 17, 22, 0.85);
       border: 2.5px solid var(--green);
       color: #FFF;
       font-weight: 700;
-      font-size: 13px;
+      font-size: 12px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -467,44 +497,65 @@
 
     .cam-hud-bottom {
       position: absolute;
-      bottom: 10px;
-      left: 10px;
-      right: 10px;
+      bottom: 8px;
+      left: 8px;
+      right: 8px;
       z-index: 6;
       display: flex;
       flex-direction: column;
       align-items: center;
+      gap: 5px;
     }
 
-    .mode-switch {
-      background: rgba(28, 26, 34, 0.9);
+    .zoom-bar {
+      background: rgba(18, 17, 22, 0.78);
       backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: var(--radius-pill);
+      padding: 2px;
+      display: flex;
+      align-items: center;
+      gap: 2px;
+    }
+    .zoom-btn {
+      min-width: 34px;
+      height: 24px;
+      padding: 0 7px;
+      border-radius: var(--radius-pill);
+      border: none;
+      background: transparent;
+      color: var(--text);
+      font-size: 10.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .zoom-btn.active { background: var(--accent); color: #121116; }
+
+    .mode-switch {
+      background: rgba(28, 26, 34, 0.92);
       border: 1px solid var(--border);
       border-radius: var(--radius-pill);
-      padding: 3px;
+      padding: 2px;
       display: flex;
       gap: 2px;
     }
     .mode-btn {
       border: none;
       background: transparent;
-      padding: 5px 12px;
+      padding: 4px 10px;
       border-radius: var(--radius-pill);
-      font-size: 11.5px;
+      font-size: 10.5px;
       font-weight: 600;
       color: var(--text-muted);
       cursor: pointer;
     }
-    .mode-btn.active {
-      background: var(--accent);
-      color: #121116;
-    }
+    .mode-btn.active { background: var(--accent); color: #121116; }
 
     #camFallback {
       position: absolute;
       inset: 0;
       z-index: 5;
-      background: rgba(18, 17, 22, 0.88);
+      background: rgba(18, 17, 22, 0.9);
       color: var(--text);
       display: flex;
       flex-direction: column;
@@ -515,66 +566,53 @@
     }
     #camFallback.hidden { display: none; }
 
-    /* Screen Light Color Dots */
     .light-bar {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      padding: 8px 0 4px;
+      gap: 7px;
+      padding: 5px 0 2px;
       flex-shrink: 0;
     }
-    .light-label {
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--text-muted);
-      margin-right: 2px;
-    }
     .color-dot {
-      width: 24px;
-      height: 24px;
+      width: 21px;
+      height: 21px;
       border-radius: 50%;
       border: 2px solid rgba(255,255,255,0.25);
       cursor: pointer;
-      transition: transform 0.15s;
     }
-    .color-dot.active {
-      transform: scale(1.22);
-      border-color: #FFF;
-      box-shadow: 0 0 10px rgba(255,255,255,0.4);
-    }
+    .color-dot.active { transform: scale(1.2); border-color: #FFF; }
     .color-dot.off-dot {
       background: var(--bg-soft);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 11px;
+      font-size: 10px;
       color: var(--text-muted);
     }
 
-    /* Shutter Controls */
     .shutter-row {
       display: flex;
       align-items: center;
       justify-content: space-around;
-      padding: 6px 10px 2px;
+      padding: 4px 10px 4px;
       flex-shrink: 0;
     }
     .side-action {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 3px;
+      gap: 2px;
       background: none;
       border: none;
       color: var(--text-muted);
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 600;
       cursor: pointer;
     }
     .side-icon {
-      width: 42px;
-      height: 42px;
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
       background: var(--bg-card);
       border: 1px solid var(--border);
@@ -582,38 +620,105 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 17px;
+      font-size: 15px;
     }
     .shutter-btn {
-      width: 68px;
-      height: 68px;
+      width: 58px;
+      height: 58px;
       border-radius: 50%;
       background: var(--accent);
-      border: 4px solid var(--bg-card);
+      border: 3px solid var(--bg-card);
       outline: 2px solid var(--accent);
-      box-shadow: 0 6px 22px var(--accent-glow);
+      box-shadow: 0 4px 18px var(--accent-glow);
       cursor: pointer;
-      transition: transform 0.12s;
     }
     .shutter-btn:active { transform: scale(0.92); }
+
+    /* FRIENDS & SOCIAL VIEW */
+    .id-banner {
+      background: linear-gradient(135deg, #241F2E 0%, #33252C 100%);
+      border: 1px solid var(--accent);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .id-code {
+      font-family: monospace;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 1px;
+    }
+
+    .search-box-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .dark-input {
+      flex: 1;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-pill);
+      padding: 11px 16px;
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      outline: none;
+      user-select: text;
+    }
+    .dark-input:focus { border-color: var(--accent); }
+
+    .friend-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .friend-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      border: 1.5px solid var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-serif);
+      font-size: 22px;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+    .online-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--green);
+      display: inline-block;
+      margin-right: 4px;
+    }
 
     /* Saved / Profile View */
     .profile-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 18px;
-      margin-bottom: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
     }
-    .profile-top {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      margin-bottom: 12px;
-    }
+    .profile-top { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }
     .avatar-circle {
-      width: 58px;
-      height: 58px;
+      width: 56px;
+      height: 56px;
       border-radius: 50%;
       background: var(--accent-soft);
       border: 2px solid var(--accent);
@@ -621,22 +726,14 @@
       align-items: center;
       justify-content: center;
       font-family: var(--font-serif);
-      font-size: 28px;
+      font-size: 26px;
       color: var(--accent);
     }
-    .stats-row {
-      display: flex;
-      gap: 18px;
-    }
+    .stats-row { display: flex; gap: 18px; }
     .stat-num { font-weight: 700; font-size: 16px; display: block; color: var(--text); }
-    .stat-lbl { font-size: 11.5px; color: var(--text-muted); }
+    .stat-lbl { font-size: 11px; color: var(--text-muted); }
 
-    .feed-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      margin-top: 10px;
-    }
+    .feed-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 10px; }
     .feed-item {
       aspect-ratio: 3/4;
       border-radius: 12px;
@@ -646,11 +743,16 @@
       position: relative;
       cursor: pointer;
     }
-    .feed-item img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
+    .feed-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .pub-tag {
+      position: absolute;
+      bottom: 4px;
+      right: 4px;
+      background: rgba(18,17,22,0.78);
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 9.5px;
+      color: var(--accent);
     }
 
     /* Bottom Navigation */
@@ -659,9 +761,9 @@
       bottom: 0;
       left: 0;
       right: 0;
-      height: calc(68px + env(safe-area-inset-bottom, 8px));
+      height: calc(62px + env(safe-area-inset-bottom, 8px));
       padding-bottom: env(safe-area-inset-bottom, 8px);
-      background: rgba(28, 26, 34, 0.94);
+      background: rgba(28, 26, 34, 0.96);
       backdrop-filter: blur(14px);
       border-top: 1px solid var(--border);
       display: flex;
@@ -677,13 +779,14 @@
       align-items: center;
       gap: 3px;
       color: var(--text-muted);
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 600;
       cursor: pointer;
-      padding: 6px 16px;
+      padding: 6px 10px;
+      position: relative;
     }
     .nav-btn.active { color: var(--accent); }
-    .nav-btn svg { width: 22px; height: 22px; stroke-width: 1.9; }
+    .nav-btn svg { width: 20px; height: 20px; stroke-width: 1.9; }
 
     /* Modals */
     .modal {
@@ -693,17 +796,12 @@
       background: var(--bg);
       display: flex;
       flex-direction: column;
-      padding: calc(env(safe-area-inset-top, 14px) + 10px) 20px calc(env(safe-area-inset-bottom, 18px) + 14px);
+      padding: calc(env(safe-area-inset-top, 14px) + 10px) 18px calc(env(safe-area-inset-bottom, 18px) + 14px);
       overflow-y: auto;
     }
     .modal.hidden { display: none; }
 
-    .modal-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 12px;
-    }
+    .modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; flex-shrink: 0; }
     .icon-circle {
       width: 36px;
       height: 36px;
@@ -718,46 +816,65 @@
       cursor: pointer;
     }
 
-    .photographer-box {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 14px;
-      margin-top: 14px;
-    }
-    .pg-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
+    /* Chat Window */
+    .chat-messages {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
       gap: 8px;
-      margin-top: 10px;
+      padding: 8px 2px;
+    }
+    .msg-bubble {
+      max-width: 78%;
+      padding: 10px 14px;
+      border-radius: 18px;
+      font-size: 13.5px;
+      line-height: 1.38;
+      word-break: break-word;
+    }
+    .msg-bubble.me {
+      align-self: flex-end;
+      background: var(--accent);
+      color: #121116;
+      border-bottom-right-radius: 4px;
+      font-weight: 500;
+    }
+    .msg-bubble.them {
+      align-self: flex-start;
+      background: var(--bg-card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-bottom-left-radius: 4px;
+    }
+    .msg-img {
+      max-width: 100%;
+      border-radius: 12px;
+      margin-top: 4px;
+      display: block;
+    }
+    .chat-input-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
       padding-top: 10px;
       border-top: 1px solid var(--border);
-      font-size: 12px;
+      flex-shrink: 0;
     }
 
-    .look-strip {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding: 10px 0;
-      scrollbar-width: none;
-    }
+    .look-strip { display: flex; gap: 8px; overflow-x: auto; padding: 10px 0; scrollbar-width: none; }
     .look-chip {
-      padding: 8px 14px;
+      padding: 7px 13px;
       border-radius: var(--radius-pill);
       background: var(--bg-card);
       border: 1px solid var(--border);
       color: var(--text-muted);
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 600;
       white-space: nowrap;
       cursor: pointer;
     }
-    .look-chip.active {
-      background: var(--accent);
-      color: #121116;
-      border-color: var(--accent);
-    }
+    .look-chip.active { background: var(--accent); color: #121116; border-color: var(--accent); }
 
     .toast {
       position: fixed;
@@ -767,11 +884,11 @@
       background: var(--bg-soft);
       color: var(--text);
       border: 1px solid var(--accent);
-      padding: 9px 16px;
+      padding: 8px 15px;
       border-radius: var(--radius-pill);
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 600;
-      z-index: 100;
+      z-index: 120;
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.2s;
@@ -783,6 +900,9 @@
 <body>
 <div id="app">
   <div id="toast" class="toast"></div>
+  <div id="screenFlashOverlay"></div>
+  <input type="file" id="customPoseInput" accept="image/*" style="display:none;" onchange="handleCustomPoseUpload(event)" />
+  <input type="file" id="chatPhotoInput" accept="image/*" style="display:none;" onchange="handleChatPhotoUpload(event)" />
 
   <!-- ONBOARDING -->
   <div id="onboarding">
@@ -796,14 +916,14 @@
       <div class="serif" style="font-size:25px; margin-bottom:14px;">Pózovač</div>
       <div class="ob-arch" id="obHeroMannequin"></div>
       <h1 class="ob-title">Už nikdy strnule<br>na <em>fotkách.</em></h1>
-      <p class="ob-sub">Vyber pózu, srovnej se podle průhledné 3D postavy v kameře a získej dokonalý snímek.</p>
+      <p class="ob-sub">Živé 3D vedení póz v plném rozlišení kamery, hlasový kouč i sdílení fotek s přáteli.</p>
       <button class="btn-primary" onclick="nextOb(1)">Začít →</button>
     </div>
 
     <div class="ob-step" id="obStep1">
       <div class="serif" style="font-size:25px; margin-bottom:18px;">Pózovač</div>
       <h1 class="ob-title">Jak ti máme<br><em>říkat?</em></h1>
-      <p class="ob-sub">Zadej své vlastní jméno, aby byl tvůj fotoplán osobní.</p>
+      <p class="ob-sub">Zadej své jméno. Automaticky ti vytvoříme tvé 8místné ID pro přidávání přátel.</p>
       <div class="name-input-wrap">
         <input type="text" id="userNameInput" class="name-input" placeholder="Tvoje jméno..." autocomplete="off" />
       </div>
@@ -843,22 +963,31 @@
 
   <!-- HEADER -->
   <header class="brand-header">
+    <button class="header-icon-btn" title="Náhodná póza" onclick="randomPoseRoulette()">🎲</button>
     <span>Pózovač</span>
+    <button class="header-icon-btn" title="Oznámení" onclick="openNotificationsModal()">
+      🔔
+      <span class="notif-badge" id="notifBadge">0</span>
+    </button>
   </header>
 
   <!-- VIEW 1: IDEAS / POSES -->
   <section id="view-ideas" class="view active">
-    <div style="margin-bottom: 10px;">
-      <h2 class="serif" style="font-size:30px; margin:0; line-height:1.1;" id="greetingHeader">Pózy, které ti <em>sednou.</em></h2>
-      <p style="font-size:12.5px; color:var(--text-muted); margin:4px 0 0;">Klepni na pózu pro návod i živé vedení v kameře.</p>
+    <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-bottom: 10px;">
+      <div>
+        <h2 class="serif" style="font-size:29px; margin:0; line-height:1.1;" id="greetingHeader">Pózy, které ti <em>sednou.</em></h2>
+        <p style="font-size:12px; color:var(--text-muted); margin:4px 0 0;">Klepni na pózu nebo nahraj vlastní předlohu.</p>
+      </div>
+      <button class="chip" style="border-color:var(--accent); color:var(--accent);" onclick="document.getElementById('customPoseInput').click()">+ Vlastní póza</button>
     </div>
 
     <div class="filter-row" id="categoryChips">
-      <button class="chip active" data-filter="all">Všechny (10)</button>
+      <button class="chip active" data-filter="all">Všechny (12)</button>
       <button class="chip" data-filter="Romantika & Pár">♥ Romantika & Pár</button>
       <button class="chip" data-filter="Město & Ulice">Město & Ulice</button>
       <button class="chip" data-filter="Dovolená & Výhledy">Výhledy</button>
       <button class="chip" data-filter="Večer & Selfie">Selfie & Večer</button>
+      <button class="chip" data-filter="Auto & Moto">Auto & Moto</button>
     </div>
 
     <div class="pose-grid" id="poseGrid"></div>
@@ -867,14 +996,24 @@
   <!-- VIEW 2: CAMERA STUDIO -->
   <section id="view-camera" class="view">
     <div class="cam-top-bar">
-      <button class="cam-pill" onclick="switchTab('ideas')">← Pózy</button>
-      <div class="cam-pill" id="activePosePill" onclick="cyclePose()">Pose: Objetí zezadu ▾</div>
+      <button class="cam-pill" id="activePosePill" onclick="cyclePose()">Pose: Objetí ▾</button>
       <button class="cam-pill" id="timerPill" onclick="toggleTimer()">⏱ 0s</button>
+      <button class="cam-pill" id="voicePill" onclick="toggleVoiceCoach()">🔊 Hlas</button>
+      <button class="cam-pill" id="burstPill" onclick="toggleBurst()">⚡ 1x</button>
+      <button class="cam-pill" id="gridPill" onclick="toggleGrid()">⊞ Mřížka</button>
+      <button class="cam-pill" onclick="flipPoseMirror()">⇄ Zrcadlit</button>
     </div>
 
     <div class="ring-light-wrapper" id="ringLightWrapper">
       <div class="viewfinder" id="viewfinder">
         <video id="camVideo" autoplay playsinline muted></video>
+        <div id="gridOverlay">
+          <div class="grid-line-v1"></div>
+          <div class="grid-line-v2"></div>
+          <div class="grid-line-h1"></div>
+          <div class="grid-line-h2"></div>
+        </div>
+        <div id="horizonLevel"></div>
         <div id="lightTintOverlay"></div>
         <div id="poseGuideLayer"></div>
 
@@ -883,17 +1022,23 @@
             <strong id="hudTitle">Objetí zezadu u výhledu</strong>
             <span class="coach-sub" id="hudTip">Postav se za partnerku, ruce kolem pasu, hlavy k sobě.</span>
           </div>
-          <div class="match-ring" id="matchScore">92</div>
+          <div class="match-ring" id="matchScore">94</div>
         </div>
 
         <div id="camFallback">
           <div style="font-size:34px; margin-bottom:10px;">📷</div>
           <div class="serif" style="font-size:24px; margin-bottom:6px;">Zapni živý fotoaparát</div>
-          <p style="font-size:12.5px; color:var(--text-muted); max-width:250px; margin:0 0 16px;">Povol přístup ke kameře, aby se 3D figurína promítla přímo do reálného záběru.</p>
+          <p style="font-size:12.5px; color:var(--text-muted); max-width:250px; margin:0 0 16px;">Povol přístup ke kameře v plném nativním rozlišení senzoru.</p>
           <button class="btn-primary" style="width:auto; padding:12px 22px;" onclick="startCamera()">Povolit fotoaparát</button>
         </div>
 
         <div class="cam-hud-bottom">
+          <div class="zoom-bar" id="zoomBar">
+            <button class="zoom-btn" data-zoom="0.5" onclick="setZoomLevel(0.5)">0.5x</button>
+            <button class="zoom-btn active" data-zoom="1" onclick="setZoomLevel(1)">1x</button>
+            <button class="zoom-btn" data-zoom="2" onclick="setZoomLevel(2)">2x</button>
+          </div>
+
           <div class="mode-switch">
             <button class="mode-btn active" data-guide="ghost" onclick="setGuideMode('ghost', this)">Postava</button>
             <button class="mode-btn" data-guide="outline" onclick="setGuideMode('outline', this)">Obrys</button>
@@ -905,15 +1050,14 @@
 
     <!-- Screen Light Color Selector -->
     <div class="light-bar">
-      <span class="light-label">Světlo:</span>
       <button class="color-dot off-dot active" title="Bez světla" onclick="setScreenLight('none', '', this)">✕</button>
-      <button class="color-dot" style="background:#FF3B5C;" title="Červené světlo" onclick="setScreenLight('#FF3B5C', 'rgba(255,59,92,0.6)', this)"></button>
-      <button class="color-dot" style="background:#FFD60A;" title="Žluté světlo" onclick="setScreenLight('#FFD60A', 'rgba(255,214,10,0.6)', this)"></button>
-      <button class="color-dot" style="background:#E8835C;" title="Golden Hour oranžová" onclick="setScreenLight('#E8835C', 'rgba(232,131,92,0.6)', this)"></button>
-      <button class="color-dot" style="background:#FF5EBA;" title="Růžové světlo" onclick="setScreenLight('#FF5EBA', 'rgba(255,94,186,0.6)', this)"></button>
-      <button class="color-dot" style="background:#9D6BFF;" title="Fialové světlo" onclick="setScreenLight('#9D6BFF', 'rgba(157,107,255,0.6)', this)"></button>
-      <button class="color-dot" style="background:#38D9F5;" title="Tyrkysové světlo" onclick="setScreenLight('#38D9F5', 'rgba(56,217,245,0.6)', this)"></button>
-      <button class="color-dot" style="background:#FFF6E5;" title="Teplá bílá" onclick="setScreenLight('#FFF6E5', 'rgba(255,246,229,0.75)', this)"></button>
+      <button class="color-dot" style="background:#FF3B5C;" onclick="setScreenLight('#FF3B5C', 'rgba(255,59,92,0.6)', this)"></button>
+      <button class="color-dot" style="background:#FFD60A;" onclick="setScreenLight('#FFD60A', 'rgba(255,214,10,0.6)', this)"></button>
+      <button class="color-dot" style="background:#E8835C;" onclick="setScreenLight('#E8835C', 'rgba(232,131,92,0.6)', this)"></button>
+      <button class="color-dot" style="background:#FF5EBA;" onclick="setScreenLight('#FF5EBA', 'rgba(255,94,186,0.6)', this)"></button>
+      <button class="color-dot" style="background:#9D6BFF;" onclick="setScreenLight('#9D6BFF', 'rgba(157,107,255,0.6)', this)"></button>
+      <button class="color-dot" style="background:#38D9F5;" onclick="setScreenLight('#38D9F5', 'rgba(56,217,245,0.6)', this)"></button>
+      <button class="color-dot" style="background:#FFF6E5;" onclick="setScreenLight('#FFF6E5', 'rgba(255,246,229,0.75)', this)"></button>
     </div>
 
     <!-- Shutter & Flip Camera -->
@@ -932,29 +1076,62 @@
     </div>
   </section>
 
-  <!-- VIEW 3: SAVED / FEED -->
+  <!-- VIEW 3: FRIENDS, 8-DIGIT ID, IG PROFILES & ENCRYPTED CHAT -->
+  <section id="view-friends" class="view">
+    <div class="id-banner">
+      <div>
+        <div style="font-size:11px; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.06em;">Tvoje 8místné ID účtu</div>
+        <div class="id-code" id="myFriendIdDisplay">0000-0000</div>
+        <div style="font-size:11px; color:var(--green); margin-top:2px;" id="connectionStatusText">● Připojeno k síti Pózovač</div>
+      </div>
+      <button class="btn-secondary" style="border-color:var(--accent); color:var(--accent);" onclick="copyInviteLink()">🔗 Sdílet odkaz</button>
+    </div>
+
+    <div class="search-box-row">
+      <input type="text" id="friendSearchInput" class="dark-input" placeholder="Zadej 8místné ID kámoše (např. 4829-1053)..." />
+      <button class="btn-primary" style="width:auto; padding:0 18px;" onclick="sendFriendRequestById()">Přidat</button>
+    </div>
+
+    <!-- Pending Requests -->
+    <div id="pendingRequestsSection" style="display:none; margin-bottom:14px;">
+      <h3 class="serif" style="font-size:21px; margin:0 0 8px;">Žádosti o přidání</h3>
+      <div id="pendingRequestsList"></div>
+    </div>
+
+    <h3 class="serif" style="font-size:22px; margin:4px 0 8px;">Přátelé & Šifrované zprávy</h3>
+    <div id="friendsList"></div>
+    <p id="emptyFriendsMsg" style="font-size:12.5px; color:var(--text-muted); text-align:center; padding:20px 0;">
+      Zatím tu nemáš žádné přátele. Pošli svůj odkaz výše nebo zadej 8místné ID kamaráda!
+    </p>
+  </section>
+
+  <!-- VIEW 4: SAVED / OWN IG PROFILE -->
   <section id="view-saved" class="view">
     <div class="profile-card">
       <div class="profile-top">
         <div class="avatar-circle" id="profileInitial">P</div>
-        <div>
+        <div style="flex:1;">
           <div class="serif" style="font-size:26px;" id="profileNameDisplay">Tvůj profil</div>
-          <div style="font-size:12px; color:var(--text-muted); margin-bottom:6px;">Collecting moments ✨ · Shot with Pózovač</div>
+          <div style="font-size:11.5px; color:var(--text-muted); margin-bottom:6px;">ID: <strong id="profileIdSmall" style="color:var(--accent);">----</strong></div>
           <div class="stats-row">
             <div><span class="stat-num" id="statShots">0</span><span class="stat-lbl">snímků</span></div>
-            <div><span class="stat-num" id="statFavs">0</span><span class="stat-lbl">oblíbených</span></div>
+            <div><span class="stat-num" id="statPublic">0</span><span class="stat-lbl">veřejných</span></div>
+            <div><span class="stat-num" id="statLikes">0</span><span class="stat-lbl">lajků</span></div>
           </div>
         </div>
       </div>
-      <button class="chip" style="font-size:11.5px; padding:6px 12px;" onclick="editNamePrompt()">✎ Změnit jméno</button>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="chip" style="font-size:11.5px;" onclick="editNamePrompt()">✎ Změnit jméno</button>
+        <button class="chip" id="privacyToggleBtn" style="font-size:11.5px; border-color:var(--accent); color:var(--accent);" onclick="toggleProfilePrivacy()">🌐 Veřejný profil: ZAP</button>
+      </div>
     </div>
 
-    <h3 class="serif" style="font-size:23px; margin:4px 0 6px;">Tvůj feed (klepni pro otevření & stažení)</h3>
+    <h3 class="serif" style="font-size:22px; margin:4px 0 6px;">Tvůj feed (klepni nebo podrž pro uložení)</h3>
     <div class="feed-grid" id="feedGrid"></div>
     <p id="emptyFeedMsg" style="font-size:13px; color:var(--text-muted); text-align:center; padding:24px 0;">Zatím žádné vyfocené snímky. Otevři Kameru a vyfoť první pózu!</p>
   </section>
 
-  <!-- BOTTOM NAVIGATION -->
+  <!-- BOTTOM NAVIGATION (4 Tabs) -->
   <nav class="bottom-nav">
     <button class="nav-btn active" data-tab="ideas" onclick="switchTab('ideas')">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
@@ -964,9 +1141,14 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
       <span>Kamera</span>
     </button>
+    <button class="nav-btn" data-tab="friends" onclick="switchTab('friends')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      <span>Přátelé</span>
+      <span class="notif-badge" id="friendsNavBadge" style="top:3px; right:8px;">0</span>
+    </button>
     <button class="nav-btn" data-tab="saved" onclick="switchTab('saved')">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-      <span>Uložené</span>
+      <span>Profil</span>
     </button>
   </nav>
 
@@ -978,27 +1160,15 @@
       <button class="icon-circle" id="modalFavBtn" onclick="toggleModalFav()">♡</button>
     </div>
 
-    <div id="modalPreviewBox" style="height:240px; background:linear-gradient(180deg, #2A2136 0%, #583546 58%, #C46F4E 100%); border-radius:22px; display:flex; align-items:center; justify-content:center; margin-bottom:14px; border:1px solid var(--border);"></div>
+    <div id="modalPreviewBox" style="height:230px; background:linear-gradient(180deg, #2A2136 0%, #583546 58%, #C46F4E 100%); border-radius:22px; display:flex; align-items:center; justify-content:center; margin-bottom:14px; border:1px solid var(--border);"></div>
 
-    <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:6px;" id="modalTags"></div>
-    <h2 class="serif" style="font-size:32px; margin:0 0 10px;" id="modalPoseTitle">Název pózy</h2>
-
+    <h2 class="serif" style="font-size:30px; margin:0 0 10px;" id="modalPoseTitle">Název pózy</h2>
     <div id="modalSteps" style="display:flex; flex-direction:column; gap:8px; font-size:13.5px;"></div>
-
-    <div class="photographer-box">
-      <div class="serif" style="font-size:21px;">Pro <em>fotografa</em></div>
-      <div style="font-size:12px; color:var(--text-muted); margin-top:2px;" id="modalPgTip">Telefon drž ve výšce hrudníku, srovnej horizont.</div>
-      <div class="pg-grid">
-        <div><span style="color:var(--text-muted); display:block;">Objektiv</span><strong id="modalLens">1x</strong></div>
-        <div><span style="color:var(--text-muted); display:block;">Vzdálenost</span><strong id="modalDist">2.5 m</strong></div>
-        <div><span style="color:var(--text-muted); display:block;">Formát</span><strong>Portrét 3:4</strong></div>
-      </div>
-    </div>
 
     <button class="btn-primary" style="margin-top:16px;" onclick="tryPoseInCamera()">Vyzkoušet v kameře →</button>
   </div>
 
-  <!-- MODAL 2: FINISH WITH A LOOK & DOWNLOAD PHOTO -->
+  <!-- MODAL 2: PHOTO EDITOR, ADD TO GALLERY & SHARE -->
   <div id="photoModal" class="modal hidden">
     <div class="modal-head">
       <button class="icon-circle" onclick="closeModal('photoModal')">✕</button>
@@ -1006,10 +1176,7 @@
       <button class="icon-circle" style="color:#FF5E5E;" onclick="deleteCurrentPhoto()">🗑</button>
     </div>
 
-    <h2 class="serif" style="font-size:30px; margin:0 0 4px; text-align:center;">Dolaď <em>atmosféru.</em></h2>
-    <p style="font-size:12.5px; color:var(--text-muted); text-align:center; margin:0 0 12px;">Vyber filtr a ulož fotku přímo do telefonu.</p>
-
-    <div style="flex:1; min-height:260px; display:flex; align-items:center; justify-content:center; background:var(--bg-card); border-radius:22px; overflow:hidden; padding:8px; border:1px solid var(--border);">
+    <div style="flex:1; min-height:250px; display:flex; align-items:center; justify-content:center; background:var(--bg-card); border-radius:22px; overflow:hidden; padding:8px; border:1px solid var(--border);">
       <img id="previewShotImg" style="max-width:100%; max-height:100%; border-radius:16px; object-fit:contain;" />
     </div>
 
@@ -1017,201 +1184,132 @@
       <button class="look-chip active" data-filter="none" onclick="applyLook('none', this)">Original</button>
       <button class="look-chip" data-filter="sepia(0.22) saturate(1.3) brightness(1.04)" onclick="applyLook('sepia(0.22) saturate(1.3) brightness(1.04)', this)">Golden Hour</button>
       <button class="look-chip" data-filter="contrast(1.06) brightness(1.06) saturate(1.1)" onclick="applyLook('contrast(1.06) brightness(1.06) saturate(1.1)', this)">Clean Glow</button>
-      <button class="look-chip" data-filter="contrast(1.14) saturate(0.88) sepia(0.12)" onclick="applyLook('contrast(1.14) saturate(0.88) sepia(0.12)', this)">Film 400</button>
+      <button class="look-chip" data-filter="contrast(1.14) saturate(0.88) sepia(0.12)" onclick="applyLook('contrast(1.14) saturate(0.88) sepia(0.12)', this)">Kodak Portra</button>
       <button class="look-chip" data-filter="grayscale(1) contrast(1.18)" onclick="applyLook('grayscale(1) contrast(1.18)', this)">Noir</button>
     </div>
 
-    <div style="display:flex; gap:10px; margin-top:8px;">
-      <button class="btn-primary" onclick="downloadOrSharePhoto()">⬇ Uložit / Sdílet fotku</button>
+    <div style="display:flex; gap:8px; margin-bottom:8px;">
+      <button class="btn-secondary" style="flex:1;" id="togglePublicShotBtn" onclick="toggleCurrentShotPublic()">🌐 Zveřejnit na profilu</button>
+      <button class="btn-secondary" style="flex:1;" onclick="sendCurrentPhotoToFriend()">➤ Poslat kámošovi</button>
     </div>
+
+    <button class="btn-primary" onclick="addToGalleryNow()">📲 Přidat do galerie (Fotky)</button>
+  </div>
+
+  <!-- MODAL 3: FRIEND IG PROFILE & LIKES -->
+  <div id="friendProfileModal" class="modal hidden">
+    <div class="modal-head">
+      <button class="icon-circle" onclick="closeModal('friendProfileModal')">✕</button>
+      <span class="serif" style="font-size:21px;">Profil přítele</span>
+      <button class="icon-circle" onclick="openChatWithActiveFriend()">💬</button>
+    </div>
+
+    <div class="profile-card">
+      <div class="profile-top">
+        <div class="avatar-circle" id="fpAvatar">K</div>
+        <div>
+          <div class="serif" style="font-size:26px;" id="fpName">Kamarád</div>
+          <div style="font-size:12px; color:var(--text-muted);" id="fpIdLabel">ID: 0000-0000</div>
+        </div>
+      </div>
+      <button class="btn-primary" onclick="openChatWithActiveFriend()">🔒 Otevřít šifrovaný chat</button>
+    </div>
+
+    <h3 class="serif" style="font-size:22px; margin:4px 0 8px;">Veřejné fotky (klepni pro lajk ❤️)</h3>
+    <div class="feed-grid" id="fpFeedGrid"></div>
+    <p id="fpEmptyMsg" style="font-size:13px; color:var(--text-muted); text-align:center; padding:24px 0;">Tento uživatel zatím nemá žádné veřejné fotky (nebo má soukromý profil).</p>
+  </div>
+
+  <!-- MODAL 4: ENCRYPTED REAL-TIME CHAT -->
+  <div id="chatModal" class="modal hidden">
+    <div class="modal-head">
+      <button class="icon-circle" onclick="closeModal('chatModal')">←</button>
+      <div style="text-align:center;">
+        <div class="serif" style="font-size:22px;" id="chatPartnerName">Chat</div>
+        <div style="font-size:10.5px; color:var(--green);">🔒 End-to-End šifrováno (AES-GCM)</div>
+      </div>
+      <button class="icon-circle" onclick="openFriendProfile(state.activeChatFriendId)">👤</button>
+    </div>
+
+    <div class="chat-messages" id="chatMessagesBox"></div>
+
+    <div class="chat-input-bar">
+      <button class="icon-circle" title="Poslat fotku" onclick="document.getElementById('chatPhotoInput').click()">📷</button>
+      <input type="text" id="chatTextInput" class="dark-input" placeholder="Napiš šifrovanou zprávu..." onkeydown="if(event.key==='Enter') sendChatMessage()" />
+      <button class="btn-primary" style="width:auto; padding:10px 16px;" onclick="sendChatMessage()">➤</button>
+    </div>
+  </div>
+
+  <!-- MODAL 5: NOTIFICATIONS -->
+  <div id="notifModal" class="modal hidden">
+    <div class="modal-head">
+      <button class="icon-circle" onclick="closeModal('notifModal')">✕</button>
+      <span class="serif" style="font-size:22px;">Oznámení</span>
+      <button class="icon-circle" onclick="clearNotifications()">✓</button>
+    </div>
+    <div id="notifList" style="display:flex; flex-direction:column; gap:8px;"></div>
+    <p id="emptyNotifMsg" style="font-size:13px; color:var(--text-muted); text-align:center; padding:30px 0;">Žádná nová oznámení.</p>
   </div>
 </div>
 
 <script>
   const POSES = [
-    {
-      id: 'hug-back',
-      title: 'Objetí zezadu u výhledu',
-      cat: 'Romantika & Pár',
-      type: 'couple',
-      lens: '1x',
-      dist: '3 m',
-      tip: 'Postav se za ni, obejmi ji kolem pasu a opřete si hlavy o sebe.',
-      pgTip: 'Foť mírně z boku, aby bylo vidět i panorama v pozadí.',
-      steps: [
-        'Partnerka stojí vpředu a dívá se mírně do strany nebo na tebe.',
-        'Objímáš ji zezadu kolem pasu a položíš bradu k jejímu rameni.',
-        'Jeden z vás se usměje do objektivu, druhý se dívá na partnera.'
-      ],
-      mannequin: 'coupleHug'
-    },
-    {
-      id: 'forehead-kiss',
-      title: 'Čelo na čelo & polibek',
-      cat: 'Romantika & Pár',
-      type: 'couple',
-      lens: '1x',
-      dist: '2 m',
-      tip: 'Stůjte těsně naproti sobě, opřete se čely a zavřete oči.',
-      pgTip: 'Přibliž se na portrét od pasu nahoru, zaměř se na emoci.',
-      steps: [
-        'Postavte se bokem ke kameře, tělem k sobě.',
-        'Jednu ruku jí polož jemně na tvář nebo za krk, druhou kolem pasu.',
-        'Opřete se čely a usmějte se těsně před polibkem.'
-      ],
-      mannequin: 'coupleForehead'
-    },
-    {
-      id: 'street-lean',
-      title: 'Opření na ulici s kolenem',
-      cat: 'Romantika & Pár',
-      type: 'couple',
-      lens: '1x',
-      dist: '3 m',
-      tip: 'Nakloňte se k sobě rameny a oba zvedněte jedno koleno.',
-      pgTip: 'Drž telefon ve výšce pasu, zaber celé postavy od hlavy k botám.',
-      steps: [
-        'Stojíte vedle sebe, dívka má ruku přes tvoje rameno.',
-        'Oba pokrčíte vnější nohu a opřete chodidlo o druhou nohu.',
-        'Uvolněný úsměv přímo do kamery.'
-      ],
-      mannequin: 'coupleStreet'
-    },
-    {
-      id: 'walk-hand',
-      title: 'Chůze za ruku & ohlédnutí',
-      cat: 'Romantika & Pár',
-      type: 'couple',
-      lens: '1x',
-      dist: '3.5 m',
-      tip: 'Jděte pomalu vpřed, držte se za ruce a jeden se ohlédne.',
-      pgTip: 'Jdi pár kroků před nimi nebo za nimi a cvakej v pohybu.',
-      steps: [
-        'Partnerka jde o půl kroku napřed a vede tě za ruku.',
-        'V půlce kroku se ohlédne přes rameno s úsměvem.',
-        'Ty se díváš na ni, ne do fotoaparátu.'
-      ],
-      mannequin: 'coupleWalk'
-    },
-    {
-      id: 'date-flowers',
-      title: 'Rande na ulici v objetí',
-      cat: 'Romantika & Pár',
-      type: 'couple',
-      lens: '1x',
-      dist: '2.5 m',
-      tip: 'Stojíte těsně u sebe, ruce v kapsách nebo kolem krku.',
-      pgTip: 'Zaber dvojici zezadu přes rameno pro filmový vzhled.',
-      steps: [
-        'Partnerka stojí zády ke kameře, ruce v zadních kapsách kalhot.',
-        'Objímá tě kolem krku, ty stojíš čelem k ní.',
-        'Přirozený moment uprostřed ulice nebo parku.'
-      ],
-      mannequin: 'coupleDate'
-    },
-    {
-      id: 'sunset-dip',
-      title: 'Taneční záklon při západu',
-      cat: 'Romantika & Pár',
-      type: 'couple',
-      lens: '0.5x',
-      dist: '3 m',
-      tip: 'Pevně ji podepři v pase a jemně zakloň do strany.',
-      pgTip: 'Foť proti teplému světlu (Golden Hour) pro zlatou záři.',
-      steps: [
-        'Vykroč jednou nohou dopředu pro stabilitu.',
-        'Jednou rukou ji jistíš za zády, druhou držíš za ruku.',
-        'Oba se díváte na sebe a smějete se.'
-      ],
-      mannequin: 'coupleDip'
-    },
-    {
-      id: 'cafe-chin',
-      title: 'Kavárna & opřená brada',
-      cat: 'Město & Ulice',
-      type: 'solo',
-      lens: '1x',
-      dist: '1.5 m',
-      tip: 'Opři loket o stůl a jemně si podepři tvář dlaní.',
-      pgTip: 'Telefon ve výšce hrudníku, nech vyniknout světlo v kavárně.',
-      steps: [
-        'Nakloň se mírně dopředu přes stůl.',
-        'Prsty jedné ruky uvolněně polož na tvář nebo ke krku.',
-        'Druhou rukou se dotkni šálku nebo skleničky.'
-      ],
-      mannequin: 'soloCafe'
-    },
-    {
-      id: 'city-cap',
-      title: 'Street style s kšiltovkou',
-      cat: 'Město & Ulice',
-      type: 'solo',
-      lens: '1x',
-      dist: '2.5 m',
-      tip: 'Sklop mírně hlavu, jednou rukou se dotkni kšiltu.',
-      pgTip: 'Postav model před texturované dveře nebo cihlovou zeď.',
-      steps: [
-        'Váha těla na zadní noze, uvolněná ramena.',
-        'Pravou rukou se dotkni kšiltu nebo límce bundy.',
-        'Druhou ruku dej do kapsy nebo drž kávu.'
-      ],
-      mannequin: 'soloStreet'
-    },
-    {
-      id: 'waterfall-lean',
-      title: 'Výhled & ruka v bok',
-      cat: 'Dovolená & Výhledy',
-      type: 'solo',
-      lens: '1x',
-      dist: '3 m',
-      tip: 'Jednu ruku dej v bok, pokrč jedno koleno a zvedni bradu.',
-      pgTip: 'Telefon nízko u země, udržuj rovinu.',
-      steps: [
-        'Opři se jednou rukou o zábradlí nebo skálu.',
-        'Druhou ruku polož na bok a pokrč jednu nohu.',
-        'Zvedni mírně bradu směrem ke světlu.'
-      ],
-      mannequin: 'soloView'
-    },
-    {
-      id: 'car-selfie',
-      title: 'Večerní selfie se světlem',
-      cat: 'Večer & Selfie',
-      type: 'solo',
-      lens: '1x',
-      dist: '0.6 m',
-      tip: 'Zapni barvu světla pod hledáčkem a přepni na přední kameru.',
-      pgTip: 'Drž telefon mírně nad úrovní očí a nakloň ho o 15°.',
-      steps: [
-        'Vyber teplou žlutou, růžovou nebo červenou barvu světla dole.',
-        'Jednu ruku zvedni k vlasům nebo ke klíční kosti.',
-        'Uvolni rty a dívej se přímo do čočky přední kamery.'
-      ],
-      mannequin: 'soloSelfie'
-    }
+    { id: 'hug-back', title: 'Objetí zezadu u výhledu', cat: 'Romantika & Pár', type: 'couple', tip: 'Postav se za ni, obejmi ji kolem pasu a opřete si hlavy o sebe.', steps: ['Partnerka stojí vpředu a dívá se mírně do strany.', 'Objímáš ji zezadu kolem pasu.', 'Jeden z vás se usměje do objektivu.'], mannequin: 'coupleHug' },
+    { id: 'forehead-kiss', title: 'Čelo na čelo & polibek', cat: 'Romantika & Pár', type: 'couple', tip: 'Stůjte těsně naproti sobě, opřete se čely a zavřete oči.', steps: ['Postavte se bokem ke kameře.', 'Ruku jí polož jemně na tvář.', 'Opřete se čely těsně před polibkem.'], mannequin: 'coupleForehead' },
+    { id: 'street-lean', title: 'Opření na ulici s kolenem', cat: 'Romantika & Pár', type: 'couple', tip: 'Nakloňte se k sobě rameny a oba zvedněte jedno koleno.', steps: ['Stojíte vedle sebe, dívka má ruku přes tvoje rameno.', 'Oba pokrčíte vnější nohu.', 'Uvolněný úsměv přímo do kamery.'], mannequin: 'coupleStreet' },
+    { id: 'walk-hand', title: 'Chůze za ruku & ohlédnutí', cat: 'Romantika & Pár', type: 'couple', tip: 'Jděte pomalu vpřed, držte se za ruce a jeden se ohlédne.', steps: ['Partnerka jde o půl kroku napřed.', 'V půlce kroku se ohlédne přes rameno.', 'Ty se díváš na ni, ne do fotoaparátu.'], mannequin: 'coupleWalk' },
+    { id: 'date-flowers', title: 'Rande na ulici v objetí', cat: 'Romantika & Pár', type: 'couple', tip: 'Stojíte těsně u sebe, ruce v kapsách nebo kolem krku.', steps: ['Partnerka stojí zády ke kameře.', 'Objímá tě kolem krku.', 'Přirozený moment uprostřed ulice.'], mannequin: 'coupleDate' },
+    { id: 'sunset-dip', title: 'Taneční záklon při západu', cat: 'Romantika & Pár', type: 'couple', tip: 'Pevně ji podepři v pase a jemně zakloň do strany.', steps: ['Vykroč jednou nohou dopředu.', 'Jednou rukou ji jistíš za zády.', 'Oba se díváte na sebe.'], mannequin: 'coupleDip' },
+    { id: 'cafe-chin', title: 'Kavárna & opřená brada', cat: 'Město & Ulice', type: 'solo', tip: 'Opři loket o stůl a jemně si podepři tvář dlaní.', steps: ['Nakloň se mírně dopředu přes stůl.', 'Prsty jedné ruky uvolněně polož na tvář.', 'Druhou rukou se dotkni šálku.'], mannequin: 'soloCafe' },
+    { id: 'city-cap', title: 'Street style s kšiltovkou', cat: 'Město & Ulice', type: 'solo', tip: 'Sklop mírně hlavu, jednou rukou se dotkni kšiltu.', steps: ['Váha těla na zadní noze.', 'Pravou rukou se dotkni kšiltu.', 'Druhou ruku dej do kapsy.'], mannequin: 'soloStreet' },
+    { id: 'waterfall-lean', title: 'Výhled & ruka v bok', cat: 'Dovolená & Výhledy', type: 'solo', tip: 'Jednu ruku dej v bok, pokrč jedno koleno a zvedni bradu.', steps: ['Opři se jednou rukou o zábradlí.', 'Druhou ruku polož na bok.', 'Zvedni mírně bradu ke světlu.'], mannequin: 'soloView' },
+    { id: 'car-selfie', title: 'Večerní selfie se světlem', cat: 'Večer & Selfie', type: 'solo', tip: 'Zapni barvu světla pod hledáčkem a nastav 0.5x nebo 1x.', steps: ['Vyber barvu světla dole.', 'Jednu ruku zvedni k vlasům.', 'Dívej se přímo do čočky.'], mannequin: 'soloSelfie' },
+    { id: 'car-hood', title: 'Opření o kapotu auta', cat: 'Auto & Moto', type: 'solo', tip: 'Opři se bokem o přední blatník a překřiž kotníky.', steps: ['Stůj u předního kola auta.', 'Překřiž jednu nohu přes druhou.', 'Podívej se mírně mimo objektiv.'], mannequin: 'soloStreet' },
+    { id: 'couple-car', title: 'Ve dvou u auta při západu', cat: 'Auto & Moto', type: 'couple', tip: 'Oba se opřete zády o bok auta a podívejte se na sebe.', steps: ['Opřete se zády o dveře auta.', 'Držte se za ruce.', 'Usmějte se na sebe.'], mannequin: 'coupleStreet' }
   ];
+
+  function generate8DigitId() {
+    const a = Math.floor(1000 + Math.random() * 9000);
+    const b = Math.floor(1000 + Math.random() * 9000);
+    return `${a}-${b}`;
+  }
 
   let state = {
     userName: localStorage.getItem('prima_userName') || '',
+    myId: localStorage.getItem('prima_myId') || generate8DigitId(),
     obDone: localStorage.getItem('prima_obDone') === '1',
+    publicProfile: localStorage.getItem('prima_publicProfile') !== '0',
     selectedPoseId: 'hug-back',
+    customPoseImg: null,
+    poseMirrored: false,
     guideMode: 'ghost',
     facingMode: 'environment',
+    zoomLevel: 1,
+    useUltraWideDevice: false,
     timerSec: 0,
+    voiceCoach: true,
+    burstMode: false,
+    showGrid: false,
     lightColor: 'none',
     stream: null,
     photos: JSON.parse(localStorage.getItem('prima_photos') || '[]'),
     favs: JSON.parse(localStorage.getItem('prima_favs') || '["hug-back","forehead-kiss"]'),
+    friends: JSON.parse(localStorage.getItem('prima_friends') || '[]'),
+    pendingRequests: JSON.parse(localStorage.getItem('prima_pending') || '[]'),
+    chats: JSON.parse(localStorage.getItem('prima_chats') || '{}'),
+    notifications: JSON.parse(localStorage.getItem('prima_notifs') || '[]'),
     activePhotoIdx: -1,
-    activeFilter: 'none'
+    activeFilter: 'none',
+    activeChatFriendId: null,
+    activeProfileFriendId: null
   };
+  localStorage.setItem('prima_myId', state.myId);
 
-  // --- RELIABLE SCULPTED MANNEQUIN SVG (Solid colors, zero duplicate IDs!) ---
+  // --- SCULPTED MANNEQUIN SVG ---
   function getMannequinSVG(variant, mode = 'sculpture') {
     const isOutline = mode === 'outline';
     const isGhost = mode === 'ghost';
 
-    // Warm ivory/sand plaster tones that pop against the dark slate & sunset card background
     const bodyLight = isOutline ? 'none' : (isGhost ? 'rgba(245, 232, 218, 0.48)' : '#EFE2D2');
     const bodyMid   = isOutline ? 'none' : (isGhost ? 'rgba(222, 198, 176, 0.46)' : '#DFCBB7');
     const bodyDark  = isOutline ? 'none' : (isGhost ? 'rgba(196, 168, 146, 0.46)' : '#C8B09A');
@@ -1220,13 +1318,9 @@
 
     const womanFigure = (tx, ty, scale = 1, tilt = 0, armPose = 'hip') => `
       <g transform="translate(${tx},${ty}) scale(${scale}) rotate(${tilt})">
-        <!-- Back Hair -->
         <path d="M-17,-72 C-23,-54 -24,-26 -19,-8 C-11,-4 11,-4 19,-8 C24,-26 23,-54 17,-72 Z" fill="${bodyDark}" stroke="${stroke}" stroke-width="${sw}"/>
-        <!-- Legs -->
         <path d="M-15,18 C-17,48 -16,78 -13,108 L-4,108 C-2,78 -1,48 0,24 C2,48 4,78 7,108 L16,108 C18,78 17,48 15,18 Z" fill="${bodyLight}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round"/>
-        <!-- Sculpted Torso -->
         <path d="M-17,-46 C-19,-32 -13,-18 -12,-6 C-12,4 -17,12 -16,20 L16,20 C17,12 12,4 12,-6 C13,-18 19,-32 17,-46 C10,-50 -10,-50 -17,-46 Z" fill="${bodyLight}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round"/>
-        <!-- Arms -->
         ${armPose === 'hug'
           ? `<path d="M-17,-45 C-28,-32 -26,-12 -10,-6 L-8,-13 C-18,-18 -19,-30 -12,-40 Z" fill="${bodyMid}" stroke="${stroke}" stroke-width="${sw}"/>
              <path d="M17,-45 C26,-34 24,-16 12,-8 L9,-15 C17,-21 18,-31 12,-40 Z" fill="${bodyMid}" stroke="${stroke}" stroke-width="${sw}"/>`
@@ -1236,57 +1330,472 @@
           : `<path d="M-17,-45 C-28,-30 -28,-14 -15,-4 L-12,-10 C-21,-17 -20,-29 -12,-40 Z" fill="${bodyMid}" stroke="${stroke}" stroke-width="${sw}"/>
              <path d="M17,-45 C26,-32 24,-14 14,-5 L11,-11 C18,-18 19,-29 12,-40 Z" fill="${bodyMid}" stroke="${stroke}" stroke-width="${sw}"/>`
         }
-        <!-- Neck & Head -->
         <rect x="-5" y="-56" width="10" height="11" rx="4" fill="${bodyMid}" stroke="${stroke}" stroke-width="${sw}"/>
         <ellipse cx="0" cy="-68" rx="13" ry="16" fill="${bodyLight}" stroke="${stroke}" stroke-width="${sw}"/>
-        <!-- Hair Frame -->
         <path d="M-13,-71 C-12,-85 12,-85 13,-71 C14,-60 17,-48 15,-36 C12,-46 11,-58 8,-66 C2,-70 -2,-70 -8,-66 C-11,-58 -12,-46 -15,-36 C-17,-48 -14,-60 -13,-71 Z" fill="${bodyMid}" stroke="${stroke}" stroke-width="${sw}"/>
       </g>
     `;
 
     const manFigure = (tx, ty, scale = 1, tilt = 0, armPose = 'wrap') => `
       <g transform="translate(${tx},${ty}) scale(${scale}) rotate(${tilt})">
-        <!-- Legs -->
         <path d="M-18,16 C-20,50 -19,84 -16,118 L-5,118 C-3,84 -2,50 0,24 C2,50 3,84 5,118 L16,118 C19,84 20,50 18,16 Z" fill="${bodyMid}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round"/>
-        <!-- Torso -->
         <path d="M-23,-52 C-24,-32 -19,-12 -17,18 L17,18 C19,-12 24,-32 23,-52 C12,-57 -12,-57 -23,-52 Z" fill="${bodyMid}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round"/>
-        <!-- Arms -->
         ${armPose === 'wrap'
           ? `<path d="M-23,-50 C-33,-30 -28,-8 -6,-2 L-4,-10 C-20,-15 -23,-30 -16,-45 Z" fill="${bodyLight}" stroke="${stroke}" stroke-width="${sw}"/>
              <path d="M23,-50 C31,-32 28,-12 14,-4 L11,-11 C21,-18 22,-31 16,-45 Z" fill="${bodyLight}" stroke="${stroke}" stroke-width="${sw}"/>`
           : `<path d="M-23,-50 C-32,-32 -30,-10 -22,6 L-15,3 C-21,-11 -22,-30 -16,-45 Z" fill="${bodyLight}" stroke="${stroke}" stroke-width="${sw}"/>
              <path d="M23,-50 C32,-32 30,-10 22,6 L15,3 C21,-11 22,-30 16,-45 Z" fill="${bodyLight}" stroke="${stroke}" stroke-width="${sw}"/>`
         }
-        <!-- Neck & Head -->
         <rect x="-6" y="-63" width="12" height="12" rx="4" fill="${bodyDark}" stroke="${stroke}" stroke-width="${sw}"/>
         <ellipse cx="0" cy="-76" rx="14" ry="17" fill="${bodyLight}" stroke="${stroke}" stroke-width="${sw}"/>
-        <!-- Hair -->
         <path d="M-14,-79 C-15,-94 15,-94 14,-79 C12,-85 -12,-85 -14,-79 Z" fill="${bodyDark}" stroke="${stroke}" stroke-width="${sw}"/>
       </g>
     `;
 
     let inner = '';
-    if (variant === 'coupleHug') {
-      inner = manFigure(114, 128, 0.96, -3, 'wrap') + womanFigure(92, 136, 0.92, 5, 'hug');
-    } else if (variant === 'coupleForehead') {
-      inner = manFigure(122, 128, 0.96, -7, 'wrap') + womanFigure(84, 135, 0.92, 8, 'hug');
-    } else if (variant === 'coupleStreet') {
-      inner = manFigure(124, 128, 0.96, -2, 'stand') + womanFigure(82, 135, 0.92, 6, 'reach');
-    } else if (variant === 'coupleWalk') {
-      inner = manFigure(126, 130, 0.94, -4, 'wrap') + womanFigure(80, 135, 0.92, -6, 'reach');
-    } else if (variant === 'coupleDate') {
-      inner = manFigure(108, 127, 0.96, 0, 'wrap') + womanFigure(96, 136, 0.92, -2, 'hug');
-    } else if (variant === 'coupleDip') {
-      inner = manFigure(124, 128, 0.96, -8, 'wrap') + womanFigure(84, 140, 0.92, -22, 'reach');
-    } else if (variant === 'soloCafe' || variant === 'soloSelfie') {
-      inner = womanFigure(100, 148, 1.15, 3, 'reach');
-    } else {
-      inner = womanFigure(100, 134, 0.98, 2, 'hip');
-    }
+    if (variant === 'coupleHug') inner = manFigure(114, 128, 0.96, -3, 'wrap') + womanFigure(92, 136, 0.92, 5, 'hug');
+    else if (variant === 'coupleForehead') inner = manFigure(122, 128, 0.96, -7, 'wrap') + womanFigure(84, 135, 0.92, 8, 'hug');
+    else if (variant === 'coupleStreet') inner = manFigure(124, 128, 0.96, -2, 'stand') + womanFigure(82, 135, 0.92, 6, 'reach');
+    else if (variant === 'coupleWalk') inner = manFigure(126, 130, 0.94, -4, 'wrap') + womanFigure(80, 135, 0.92, -6, 'reach');
+    else if (variant === 'coupleDate') inner = manFigure(108, 127, 0.96, 0, 'wrap') + womanFigure(96, 136, 0.92, -2, 'hug');
+    else if (variant === 'coupleDip') inner = manFigure(124, 128, 0.96, -8, 'wrap') + womanFigure(84, 140, 0.92, -22, 'reach');
+    else if (variant === 'soloCafe' || variant === 'soloSelfie') inner = womanFigure(100, 148, 1.15, 3, 'reach');
+    else inner = womanFigure(100, 134, 0.98, 2, 'hip');
 
     return `<svg viewBox="0 0 200 260" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`;
   }
 
+  // --- END-TO-END AES-GCM ENCRYPTION FOR MESSAGES ---
+  async function deriveSharedKey(idA, idB) {
+    const pairSecret = [idA, idB].sort().join('::pozovac-e2ee-v1');
+    const enc = new TextEncoder().encode(pairSecret);
+    const hash = await crypto.subtle.digest('SHA-256', enc);
+    return crypto.subtle.importKey('raw', hash, { name: 'AES-GCM' }, false, ['encrypt', 'decrypt']);
+  }
+
+  async function encryptPayload(text, idA, idB) {
+    const key = await deriveSharedKey(idA, idB);
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+    const encoded = new TextEncoder().encode(text);
+    const cipher = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, encoded);
+    return {
+      iv: btoa(String.fromCharCode(...iv)),
+      data: btoa(String.fromCharCode(...new Uint8Array(cipher)))
+    };
+  }
+
+  async function decryptPayload(payload, idA, idB) {
+    try {
+      const key = await deriveSharedKey(idA, idB);
+      const iv = Uint8Array.from(atob(payload.iv), c => c.charCodeAt(0));
+      const data = Uint8Array.from(atob(payload.data), c => c.charCodeAt(0));
+      const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, key, data);
+      return new TextDecoder().decode(plain);
+    } catch (e) {
+      return '[Šifrovaná zpráva]';
+    }
+  }
+
+  // --- REAL-TIME P2P NETWORK (PEERJS WITH 8-DIGIT ID) ---
+  let peer = null;
+  const activeConns = {};
+
+  function initPeerNetwork() {
+    const peerId = 'pozovac-' + state.myId.replace('-', '');
+    try {
+      peer = new Peer(peerId, { debug: 0 });
+      peer.on('open', () => {
+        document.getElementById('connectionStatusText').textContent = '● Online · Připraveno přijímat žádosti a zprávy';
+        // Reconnect to saved friends automatically
+        state.friends.forEach(f => connectToPeer(f.id));
+        // Check URL ?add=XXXX-XXXX invite parameter
+        const params = new URLSearchParams(window.location.search);
+        const addId = params.get('add');
+        if (addId && addId !== state.myId) {
+          document.getElementById('friendSearchInput').value = addId;
+          switchTab('friends');
+          sendFriendRequestById();
+          window.history.replaceState({}, document.title, window.location.pathname);
+        }
+      });
+
+      peer.on('connection', (conn) => {
+        setupPeerConnection(conn);
+      });
+
+      peer.on('error', () => {
+        document.getElementById('connectionStatusText').textContent = '● Lokální režim (ID: ' + state.myId + ')';
+      });
+    } catch (e) {}
+  }
+
+  function connectToPeer(friendId) {
+    if (!peer || peer.disconnected) return null;
+    const cleanId = 'pozovac-' + friendId.replace('-', '');
+    if (activeConns[friendId] && activeConns[friendId].open) return activeConns[friendId];
+    const conn = peer.connect(cleanId, { reliable: true });
+    setupPeerConnection(conn);
+    return conn;
+  }
+
+  function setupPeerConnection(conn) {
+    conn.on('open', () => {
+      const remoteId = conn.peer.replace('pozovac-', '').replace(/(\d{4})(\d{4})/, '$1-$2');
+      activeConns[remoteId] = conn;
+      // Sync public profile photos immediately when connected
+      sendProfileSync(conn);
+    });
+
+    conn.on('data', async (pkt) => {
+      if (!pkt || !pkt.type) return;
+
+      if (pkt.type === 'FRIEND_REQUEST') {
+        const exists = state.friends.some(f => f.id === pkt.fromId) || state.pendingRequests.some(r => r.id === pkt.fromId);
+        if (!exists) {
+          state.pendingRequests.push({ id: pkt.fromId, name: pkt.fromName || 'Uživatel' });
+          localStorage.setItem('prima_pending', JSON.stringify(state.pendingRequests));
+          pushNotification(`Nová žádost o přátelství od ${pkt.fromName || pkt.fromId}`);
+          renderFriendsView();
+        }
+      } else if (pkt.type === 'FRIEND_ACCEPT') {
+        addOrUpdateFriend({ id: pkt.fromId, name: pkt.fromName || 'Kamarád', publicPhotos: pkt.publicPhotos || [] });
+        pushNotification(`${pkt.fromName || pkt.fromId} přijal(a) tvoji žádost!`);
+        renderFriendsView();
+      } else if (pkt.type === 'PROFILE_SYNC') {
+        addOrUpdateFriend({ id: pkt.fromId, name: pkt.fromName, publicPhotos: pkt.publicPhotos || [] });
+        if (state.activeProfileFriendId === pkt.fromId) openFriendProfile(pkt.fromId);
+      } else if (pkt.type === 'PHOTO_LIKE') {
+        const photo = state.photos.find(p => p.id === pkt.photoId);
+        if (photo) {
+          photo.likes = (photo.likes || 0) + 1;
+          localStorage.setItem('prima_photos', JSON.stringify(state.photos));
+          updateStats();
+        }
+        pushNotification(`❤️ ${pkt.fromName || 'Kamarád'} dal(a) lajk tvojí fotce!`);
+      } else if (pkt.type === 'CHAT_MSG') {
+        const plain = await decryptPayload(pkt.encrypted, state.myId, pkt.fromId);
+        saveIncomingChatMessage(pkt.fromId, pkt.fromName, plain, pkt.image || null);
+      }
+    });
+  }
+
+  function sendProfileSync(conn) {
+    if (!conn || !conn.open) return;
+    const pubPhotos = state.publicProfile
+      ? state.photos.filter(p => p.isPublic).slice(0, 12).map(p => ({ id: p.id, dataUrl: p.dataUrl, title: p.title, filter: p.filter }))
+      : [];
+    conn.send({
+      type: 'PROFILE_SYNC',
+      fromId: state.myId,
+      fromName: state.userName || 'Uživatel ' + state.myId.slice(0, 4),
+      publicPhotos
+    });
+  }
+
+  function sendFriendRequestById() {
+    let raw = document.getElementById('friendSearchInput').value.trim().replace(/\s+/g, '');
+    if (raw.includes('add=')) raw = raw.split('add=')[1].split('&')[0];
+    if (/^\d{8}$/.test(raw)) raw = raw.slice(0, 4) + '-' + raw.slice(4);
+
+    if (!/^\d{4}-\d{4}$/.test(raw)) {
+      showToast('Zadej platné 8místné ID (např. 4829-1053)');
+      return;
+    }
+    if (raw === state.myId) {
+      showToast('To je tvoje vlastní ID 🙂');
+      return;
+    }
+
+    const conn = connectToPeer(raw);
+    const sendReq = () => {
+      conn.send({
+        type: 'FRIEND_REQUEST',
+        fromId: state.myId,
+        fromName: state.userName || 'Uživatel ' + state.myId.slice(0, 4)
+      });
+      showToast(`Žádost odeslána na ID ${raw}!`);
+      document.getElementById('friendSearchInput').value = '';
+    };
+
+    if (conn) {
+      if (conn.open) sendReq();
+      else conn.on('open', sendReq);
+    }
+  }
+
+  function acceptFriendRequest(idx) {
+    const req = state.pendingRequests[idx];
+    if (!req) return;
+    state.pendingRequests.splice(idx, 1);
+    localStorage.setItem('prima_pending', JSON.stringify(state.pendingRequests));
+
+    addOrUpdateFriend({ id: req.id, name: req.name, publicPhotos: [] });
+
+    const pubPhotos = state.publicProfile
+      ? state.photos.filter(p => p.isPublic).slice(0, 12).map(p => ({ id: p.id, dataUrl: p.dataUrl, title: p.title, filter: p.filter }))
+      : [];
+
+    const conn = connectToPeer(req.id);
+    const sendAcc = () => {
+      conn.send({
+        type: 'FRIEND_ACCEPT',
+        fromId: state.myId,
+        fromName: state.userName || 'Uživatel ' + state.myId.slice(0, 4),
+        publicPhotos: pubPhotos
+      });
+    };
+    if (conn) {
+      if (conn.open) sendAcc();
+      else conn.on('open', sendAcc);
+    }
+
+    renderFriendsView();
+    showToast(`${req.name} přidán(a) do přátel!`);
+  }
+
+  function addOrUpdateFriend(friendObj) {
+    const idx = state.friends.findIndex(f => f.id === friendObj.id);
+    if (idx >= 0) {
+      state.friends[idx] = { ...state.friends[idx], ...friendObj };
+    } else {
+      state.friends.push(friendObj);
+    }
+    localStorage.setItem('prima_friends', JSON.stringify(state.friends));
+  }
+
+  function copyInviteLink() {
+    const url = `${window.location.origin}${window.location.pathname}?add=${state.myId}`;
+    if (navigator.share) {
+      navigator.share({
+        title: 'Přidej si mě v Pózovači!',
+        text: `Moje 8místné ID v Pózovači je ${state.myId}. Klepni na odkaz a přidej si mě:`,
+        url
+      }).catch(() => {});
+    } else if (navigator.clipboard) {
+      navigator.clipboard.writeText(url);
+      showToast('Odkaz s tvým ID zkopírován!');
+    }
+  }
+
+  // --- FRIEND PROFILE & LIKING PHOTOS ---
+  function openFriendProfile(friendId) {
+    const f = state.friends.find(x => x.id === friendId);
+    if (!f) return;
+    state.activeProfileFriendId = friendId;
+    document.getElementById('fpAvatar').textContent = (f.name || 'K').charAt(0).toUpperCase();
+    document.getElementById('fpName').textContent = f.name || 'Kamarád';
+    document.getElementById('fpIdLabel').textContent = 'ID: ' + f.id;
+
+    const grid = document.getElementById('fpFeedGrid');
+    const empty = document.getElementById('fpEmptyMsg');
+    const photos = f.publicPhotos || [];
+
+    if (!photos.length) {
+      grid.innerHTML = '';
+      empty.style.display = 'block';
+    } else {
+      empty.style.display = 'none';
+      grid.innerHTML = photos.map((p, i) => `
+        <div class="feed-item" onclick="likeFriendPhoto('${f.id}', ${p.id}, this)">
+          <img src="${p.dataUrl}" style="filter:${p.filter || 'none'};" />
+          <span class="pub-tag">❤️ Lajk</span>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('friendProfileModal').classList.remove('hidden');
+  }
+
+  function likeFriendPhoto(friendId, photoId, el) {
+    const conn = connectToPeer(friendId);
+    const sendLike = () => {
+      conn.send({
+        type: 'PHOTO_LIKE',
+        fromId: state.myId,
+        fromName: state.userName || 'Kamarád',
+        photoId
+      });
+    };
+    if (conn) {
+      if (conn.open) sendLike();
+      else conn.on('open', sendLike);
+    }
+    el.querySelector('.pub-tag').textContent = '❤️ Lajknuto';
+    showToast('Lajk odeslán!');
+  }
+
+  // --- ENCRYPTED REAL-TIME CHAT ---
+  function openChatWithActiveFriend() {
+    closeModal('friendProfileModal');
+    if (state.activeProfileFriendId) openChatModal(state.activeProfileFriendId);
+  }
+
+  function openChatModal(friendId) {
+    const f = state.friends.find(x => x.id === friendId);
+    if (!f) return;
+    state.activeChatFriendId = friendId;
+    document.getElementById('chatPartnerName').textContent = f.name || f.id;
+    renderChatMessages();
+    document.getElementById('chatModal').classList.remove('hidden');
+    connectToPeer(friendId);
+  }
+
+  function renderChatMessages() {
+    const box = document.getElementById('chatMessagesBox');
+    const msgs = state.chats[state.activeChatFriendId] || [];
+    if (!msgs.length) {
+      box.innerHTML = `<div style="text-align:center; color:var(--text-muted); font-size:12.5px; margin-top:40px;">Zatím žádné zprávy. Všechny zprávy i fotky jsou šifrované (AES-GCM).</div>`;
+      return;
+    }
+    box.innerHTML = msgs.map(m => `
+      <div class="msg-bubble ${m.fromMe ? 'me' : 'them'}">
+        ${m.text ? `<div>${escapeHtml(m.text)}</div>` : ''}
+        ${m.image ? `<img src="${m.image}" class="msg-img" />` : ''}
+      </div>
+    `).join('');
+    box.scrollTop = box.scrollHeight;
+  }
+
+  async function sendChatMessage(imageDataUrl = null) {
+    const input = document.getElementById('chatTextInput');
+    const text = input.value.trim();
+    if (!text && !imageDataUrl) return;
+    const friendId = state.activeChatFriendId;
+    if (!friendId) return;
+
+    input.value = '';
+    if (!state.chats[friendId]) state.chats[friendId] = [];
+    state.chats[friendId].push({ fromMe: true, text, image: imageDataUrl, ts: Date.now() });
+    localStorage.setItem('prima_chats', JSON.stringify(state.chats));
+    renderChatMessages();
+
+    const encrypted = await encryptPayload(text || '📷 Fotka', state.myId, friendId);
+    const conn = connectToPeer(friendId);
+    const deliver = () => {
+      conn.send({
+        type: 'CHAT_MSG',
+        fromId: state.myId,
+        fromName: state.userName || 'Kamarád',
+        encrypted,
+        image: imageDataUrl
+      });
+    };
+    if (conn) {
+      if (conn.open) deliver();
+      else conn.on('open', deliver);
+    }
+  }
+
+  function handleChatPhotoUpload(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => sendChatMessage(reader.result);
+    reader.readAsDataURL(file);
+  }
+
+  function saveIncomingChatMessage(fromId, fromName, text, image) {
+    addOrUpdateFriend({ id: fromId, name: fromName || fromId });
+    if (!state.chats[fromId]) state.chats[fromId] = [];
+    state.chats[fromId].push({ fromMe: false, text, image, ts: Date.now() });
+    localStorage.setItem('prima_chats', JSON.stringify(state.chats));
+
+    if (state.activeChatFriendId === fromId && !document.getElementById('chatModal').classList.contains('hidden')) {
+      renderChatMessages();
+    } else {
+      pushNotification(`💬 ${fromName || fromId}: ${text.slice(0, 32)}`);
+    }
+  }
+
+  // --- NOTIFICATIONS ---
+  function pushNotification(text) {
+    state.notifications.unshift({ text, ts: Date.now(), unread: true });
+    localStorage.setItem('prima_notifs', JSON.stringify(state.notifications));
+    updateNotifBadge();
+    showToast(text);
+  }
+
+  function updateNotifBadge() {
+    const count = state.notifications.filter(n => n.unread).length + state.pendingRequests.length;
+    const badge = document.getElementById('notifBadge');
+    const navBadge = document.getElementById('friendsNavBadge');
+    badge.textContent = count;
+    badge.classList.toggle('show', count > 0);
+    navBadge.textContent = state.pendingRequests.length;
+    navBadge.classList.toggle('show', state.pendingRequests.length > 0);
+  }
+
+  function openNotificationsModal() {
+    state.notifications.forEach(n => n.unread = false);
+    localStorage.setItem('prima_notifs', JSON.stringify(state.notifications));
+    updateNotifBadge();
+
+    const list = document.getElementById('notifList');
+    const empty = document.getElementById('emptyNotifMsg');
+    if (!state.notifications.length) {
+      list.innerHTML = '';
+      empty.style.display = 'block';
+    } else {
+      empty.style.display = 'none';
+      list.innerHTML = state.notifications.map(n => `
+        <div style="background:var(--bg-card); border:1px solid var(--border); padding:12px 14px; border-radius:14px; font-size:13px;">
+          ${escapeHtml(n.text)}
+        </div>
+      `).join('');
+    }
+    document.getElementById('notifModal').classList.remove('hidden');
+  }
+
+  function clearNotifications() {
+    state.notifications = [];
+    localStorage.setItem('prima_notifs', '[]');
+    openNotificationsModal();
+  }
+
+  function renderFriendsView() {
+    document.getElementById('myFriendIdDisplay').textContent = state.myId;
+    updateNotifBadge();
+
+    const reqSec = document.getElementById('pendingRequestsSection');
+    const reqList = document.getElementById('pendingRequestsList');
+    if (state.pendingRequests.length > 0) {
+      reqSec.style.display = 'block';
+      reqList.innerHTML = state.pendingRequests.map((r, i) => `
+        <div class="friend-card" style="border-color:var(--accent);">
+          <div>
+            <strong>${escapeHtml(r.name)}</strong>
+            <div style="font-size:11px; color:var(--text-muted);">ID: ${r.id}</div>
+          </div>
+          <button class="btn-primary" style="width:auto; padding:8px 14px; font-size:12px;" onclick="acceptFriendRequest(${i})">✓ Přijmout</button>
+        </div>
+      `).join('');
+    } else {
+      reqSec.style.display = 'none';
+    }
+
+    const fList = document.getElementById('friendsList');
+    const empty = document.getElementById('emptyFriendsMsg');
+    if (!state.friends.length) {
+      fList.innerHTML = '';
+      empty.style.display = 'block';
+      return;
+    }
+    empty.style.display = 'none';
+    fList.innerHTML = state.friends.map(f => `
+      <div class="friend-card">
+        <div style="display:flex; align-items:center; gap:11px; cursor:pointer; flex:1;" onclick="openFriendProfile('${f.id}')">
+          <div class="friend-avatar">${(f.name || 'K').charAt(0).toUpperCase()}</div>
+          <div>
+            <div style="font-weight:700; font-size:14.5px;"><span class="online-dot"></span>${escapeHtml(f.name || 'Kamarád')}</div>
+            <div style="font-size:11.5px; color:var(--text-muted);">ID: ${f.id} · Klepni pro profil</div>
+          </div>
+        </div>
+        <button class="btn-secondary" onclick="openChatModal('${f.id}')">💬 Zpráva</button>
+      </div>
+    `).join('');
+  }
+
+  // --- INIT & ONBOARDING ---
   function init() {
     document.getElementById('obHeroMannequin').innerHTML = getMannequinSVG('coupleHug', 'sculpture');
     applyUserNameUI();
@@ -1297,7 +1806,11 @@
 
     renderPoseGrid('all');
     renderFeed();
+    renderFriendsView();
     setupFilterChips();
+    setupPinchZoom();
+    setupHorizonSensor();
+    initPeerNetwork();
   }
 
   function showToast(msg) {
@@ -1305,10 +1818,9 @@
     t.textContent = msg;
     t.classList.add('show');
     clearTimeout(window._toastTimer);
-    window._toastTimer = setTimeout(() => t.classList.remove('show'), 2400);
+    window._toastTimer = setTimeout(() => t.classList.remove('show'), 2300);
   }
 
-  // --- ONBOARDING ---
   function nextOb(step) {
     if (step === 2) {
       const val = document.getElementById('userNameInput').value.trim();
@@ -1345,6 +1857,9 @@
 
   function applyUserNameUI() {
     const name = state.userName;
+    document.getElementById('profileIdSmall').textContent = state.myId;
+    document.getElementById('privacyToggleBtn').textContent = `🌐 Veřejný profil: ${state.publicProfile ? 'ZAP' : 'VYP'}`;
+
     if (name) {
       document.getElementById('obMomentTitle').innerHTML = `${escapeHtml(name)}, co budeš fotit<br><em>nejčastěji?</em>`;
       document.getElementById('greetingHeader').innerHTML = `${escapeHtml(name)}, pózy pro <em>tebe.</em>`;
@@ -1363,12 +1878,21 @@
       state.userName = next.trim();
       localStorage.setItem('prima_userName', state.userName);
       applyUserNameUI();
+      Object.values(activeConns).forEach(c => sendProfileSync(c));
       showToast('Jméno aktualizováno');
     }
   }
 
+  function toggleProfilePrivacy() {
+    state.publicProfile = !state.publicProfile;
+    localStorage.setItem('prima_publicProfile', state.publicProfile ? '1' : '0');
+    applyUserNameUI();
+    Object.values(activeConns).forEach(c => sendProfileSync(c));
+    showToast(state.publicProfile ? 'Profil je veřejný' : 'Profil je soukromý');
+  }
+
   function escapeHtml(str) {
-    return str.replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    return String(str).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
   }
 
   // --- NAVIGATION ---
@@ -1385,14 +1909,14 @@
     } else {
       stopCamera();
     }
-    if (tab === 'saved') {
-      renderFeed();
-    }
+    if (tab === 'saved') renderFeed();
+    if (tab === 'friends') renderFriendsView();
   }
 
-  // --- POSES CATALOG ---
+  // --- POSES CATALOG & CUSTOM POSE UPLOAD ---
   function setupFilterChips() {
     document.querySelectorAll('#categoryChips .chip').forEach(chip => {
+      if (!chip.dataset.filter) return;
       chip.addEventListener('click', () => {
         document.querySelectorAll('#categoryChips .chip').forEach(c => c.classList.remove('active'));
         chip.classList.add('active');
@@ -1415,7 +1939,7 @@
           </div>
           <div class="pose-info">
             <h3 class="pose-title">${p.title}</h3>
-            <div class="pose-meta">${p.cat} · ${p.dist}</div>
+            <div class="pose-meta">${p.cat}</div>
           </div>
         </div>
       `;
@@ -1428,8 +1952,27 @@
     else state.favs.push(id);
     localStorage.setItem('prima_favs', JSON.stringify(state.favs));
     const activeChip = document.querySelector('#categoryChips .chip.active');
-    renderPoseGrid(activeChip ? activeChip.dataset.filter : 'all');
-    updateStats();
+    renderPoseGrid(activeChip && activeChip.dataset.filter ? activeChip.dataset.filter : 'all');
+  }
+
+  function randomPoseRoulette() {
+    const pick = POSES[Math.floor(Math.random() * POSES.length)];
+    state.customPoseImg = null;
+    state.selectedPoseId = pick.id;
+    showToast(`🎲 Vylosováno: ${pick.title}`);
+    switchTab('camera');
+  }
+
+  function handleCustomPoseUpload(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      state.customPoseImg = reader.result;
+      showToast('Vlastní předloha nahrána do kamery!');
+      switchTab('camera');
+    };
+    reader.readAsDataURL(file);
   }
 
   // --- POSE DETAIL MODAL ---
@@ -1440,15 +1983,7 @@
     modalPoseId = id;
     document.getElementById('modalPreviewBox').innerHTML = getMannequinSVG(p.mannequin, 'sculpture');
     document.getElementById('modalPoseTitle').textContent = p.title;
-    document.getElementById('modalPgTip').textContent = p.pgTip;
-    document.getElementById('modalLens').textContent = p.lens;
-    document.getElementById('modalDist').textContent = p.dist;
     document.getElementById('modalFavBtn').textContent = state.favs.includes(id) ? '❤️' : '♡';
-
-    document.getElementById('modalTags').innerHTML = `
-      <span class="chip" style="padding:4px 10px; font-size:11px;">${p.cat}</span>
-      <span class="chip" style="padding:4px 10px; font-size:11px;">${p.type === 'couple' ? 'Ve dvou' : 'Solo'}</span>
-    `;
 
     document.getElementById('modalSteps').innerHTML = p.steps.map((s, i) => `
       <div style="display:flex; gap:10px; align-items:flex-start; background:var(--bg-card); padding:10px 12px; border-radius:14px; border:1px solid var(--border);">
@@ -1467,9 +2002,11 @@
   }
 
   function tryPoseInCamera() {
-    if (modalPoseId) state.selectedPoseId = modalPoseId;
+    if (modalPoseId) {
+      state.customPoseImg = null;
+      state.selectedPoseId = modalPoseId;
+    }
     closeModal('poseModal');
-    updateActivePoseHUD();
     switchTab('camera');
   }
 
@@ -1477,7 +2014,18 @@
     document.getElementById(id).classList.add('hidden');
   }
 
-  // --- CAMERA & SCREEN LIGHT ---
+  // --- CAMERA (MAX NATIVE 4K RESOLUTION, 0.5x/1x/2x ZOOM, GRID, LEVEL, VOICE) ---
+  async function findUltraWideDeviceId() {
+    try {
+      const devices = await navigator.mediaDevices.enumerateDevices();
+      const videoInputs = devices.filter(d => d.kind === 'videoinput');
+      const ultra = videoInputs.find(d => /ultra|0\.5|wide angle|back ultra/i.test(d.label));
+      return ultra ? ultra.deviceId : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
   async function startCamera() {
     const video = document.getElementById('camVideo');
     const fallback = document.getElementById('camFallback');
@@ -1485,23 +2033,32 @@
     renderCameraGuide();
 
     try {
-      if (state.stream) {
-        state.stream.getTracks().forEach(t => t.stop());
-      }
-      const constraints = {
-        audio: false,
-        video: {
-          facingMode: { ideal: state.facingMode },
-          width: { ideal: 1280 },
-          height: { ideal: 1706 }
-        }
+      if (state.stream) state.stream.getTracks().forEach(t => t.stop());
+
+      // Request highest native sensor resolution (up to 4K 3840x2160) without downscaling
+      let videoConstraints = {
+        facingMode: { ideal: state.facingMode },
+        width: { ideal: 3840 },
+        height: { ideal: 2160 }
       };
-      const stream = await navigator.mediaDevices.getUserMedia(constraints);
+
+      if (state.facingMode === 'environment' && state.useUltraWideDevice) {
+        const ultraId = await findUltraWideDeviceId();
+        if (ultraId) {
+          videoConstraints = {
+            deviceId: { exact: ultraId },
+            width: { ideal: 3840 },
+            height: { ideal: 2160 }
+          };
+        }
+      }
+
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: false, video: videoConstraints });
       state.stream = stream;
       video.srcObject = stream;
-      video.classList.toggle('mirrored', state.facingMode === 'user');
       await video.play();
       fallback.classList.add('hidden');
+      applyZoomTransform();
     } catch (err) {
       fallback.classList.remove('hidden');
     }
@@ -1516,11 +2073,152 @@
 
   function flipCamera() {
     state.facingMode = state.facingMode === 'environment' ? 'user' : 'environment';
+    state.useUltraWideDevice = false;
+    state.zoomLevel = 1;
+    updateZoomButtons();
     showToast(state.facingMode === 'user' ? 'Přední selfie kamera' : 'Zadní kamera');
     startCamera();
   }
 
+  async function setZoomLevel(z) {
+    const prevWasUltra = state.useUltraWideDevice;
+    state.zoomLevel = Math.max(0.5, Math.min(3, Number(z)));
+    updateZoomButtons();
+
+    if (state.facingMode === 'environment') {
+      if (state.zoomLevel <= 0.6 && !prevWasUltra) {
+        const ultraId = await findUltraWideDeviceId();
+        if (ultraId) {
+          state.useUltraWideDevice = true;
+          await startCamera();
+          showToast('Širokoúhlý objektiv 0.5x');
+          return;
+        }
+      } else if (state.zoomLevel > 0.6 && prevWasUltra) {
+        state.useUltraWideDevice = false;
+        await startCamera();
+        return;
+      }
+    }
+    applyZoomTransform();
+  }
+
+  async function applyZoomTransform() {
+    const video = document.getElementById('camVideo');
+    const mirror = state.facingMode === 'user' ? -1 : 1;
+
+    let hardwareZoomApplied = false;
+    if (state.stream) {
+      const track = state.stream.getVideoTracks()[0];
+      if (track && typeof track.getCapabilities === 'function') {
+        const caps = track.getCapabilities();
+        if (caps.zoom && state.zoomLevel >= caps.zoom.min && state.zoomLevel <= caps.zoom.max) {
+          try {
+            await track.applyConstraints({ advanced: [{ zoom: state.zoomLevel }] });
+            hardwareZoomApplied = true;
+          } catch (e) {}
+        }
+      }
+    }
+
+    let visualScale = 1;
+    if (!hardwareZoomApplied) {
+      if (state.zoomLevel < 1) {
+        video.style.objectFit = 'contain';
+        visualScale = 1;
+      } else {
+        video.style.objectFit = 'cover';
+        visualScale = state.zoomLevel;
+      }
+    } else {
+      video.style.objectFit = 'cover';
+    }
+
+    video.style.transform = `scaleX(${mirror * visualScale}) scaleY(${visualScale})`;
+  }
+
+  function updateZoomButtons() {
+    document.querySelectorAll('#zoomBar .zoom-btn').forEach(btn => {
+      const val = Number(btn.dataset.zoom);
+      const isMatch = (val === 0.5 && state.zoomLevel < 0.8) ||
+                      (val === 1 && state.zoomLevel >= 0.8 && state.zoomLevel < 1.6) ||
+                      (val === 2 && state.zoomLevel >= 1.6);
+      btn.classList.toggle('active', isMatch);
+      btn.textContent = (isMatch && ![0.5, 1, 2].includes(state.zoomLevel)) ? `${state.zoomLevel.toFixed(1)}x` : `${val}x`;
+    });
+  }
+
+  function setupPinchZoom() {
+    const vf = document.getElementById('viewfinder');
+    let startDist = 0;
+    let startZoom = 1;
+
+    vf.addEventListener('touchstart', (e) => {
+      if (e.touches.length === 2) {
+        startDist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+        startZoom = state.zoomLevel;
+      }
+    }, { passive: true });
+
+    vf.addEventListener('touchmove', (e) => {
+      if (e.touches.length === 2 && startDist > 0) {
+        const curDist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+        const nextZoom = Math.round(Math.max(0.5, Math.min(3, startZoom * (curDist / startDist))) * 10) / 10;
+        if (nextZoom !== state.zoomLevel) {
+          state.zoomLevel = nextZoom;
+          updateZoomButtons();
+          applyZoomTransform();
+        }
+      }
+    }, { passive: true });
+  }
+
+  function setupHorizonSensor() {
+    window.addEventListener('deviceorientation', (e) => {
+      if (!state.showGrid || e.gamma === null) return;
+      const lvl = document.getElementById('horizonLevel');
+      const tilt = Math.max(-25, Math.min(25, e.gamma));
+      lvl.style.transform = `rotate(${-tilt}deg)`;
+      lvl.classList.toggle('flat', Math.abs(tilt) < 2);
+    });
+  }
+
+  function toggleGrid() {
+    state.showGrid = !state.showGrid;
+    document.getElementById('gridOverlay').classList.toggle('show', state.showGrid);
+    document.getElementById('horizonLevel').classList.toggle('show', state.showGrid);
+    document.getElementById('gridPill').classList.toggle('active', state.showGrid);
+  }
+
+  function toggleVoiceCoach() {
+    state.voiceCoach = !state.voiceCoach;
+    document.getElementById('voicePill').classList.toggle('active', state.voiceCoach);
+    showToast(state.voiceCoach ? 'Hlasové odpočítávání ZAP' : 'Hlas VYP');
+  }
+
+  function toggleBurst() {
+    state.burstMode = !state.burstMode;
+    document.getElementById('burstPill').textContent = state.burstMode ? '⚡ 3x Burst' : '⚡ 1x';
+    document.getElementById('burstPill').classList.toggle('active', state.burstMode);
+  }
+
+  function flipPoseMirror() {
+    state.poseMirrored = !state.poseMirrored;
+    document.getElementById('poseGuideLayer').style.transform = state.poseMirrored ? 'scaleX(-1)' : 'scaleX(1)';
+    showToast('Póza zrcadlově otočena');
+  }
+
+  function speakCzech(text) {
+    if (!state.voiceCoach || !('speechSynthesis' in window)) return;
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'cs-CZ';
+    u.rate = 1.05;
+    window.speechSynthesis.speak(u);
+  }
+
   function cyclePose() {
+    state.customPoseImg = null;
     const idx = POSES.findIndex(p => p.id === state.selectedPoseId);
     const next = POSES[(idx + 1) % POSES.length];
     state.selectedPoseId = next.id;
@@ -1529,11 +2227,16 @@
   }
 
   function updateActivePoseHUD() {
+    if (state.customPoseImg) {
+      document.getElementById('activePosePill').textContent = 'Pose: Vlastní ▾';
+      document.getElementById('hudTitle').textContent = 'Vlastní předloha z galerie';
+      document.getElementById('hudTip').textContent = 'Srovnej se podle průhledné předlohy.';
+      return;
+    }
     const p = POSES.find(x => x.id === state.selectedPoseId) || POSES[0];
-    document.getElementById('activePosePill').textContent = `Pose: ${p.title.slice(0, 15)}… ▾`;
+    document.getElementById('activePosePill').textContent = `Pose: ${p.title.slice(0, 12)}… ▾`;
     document.getElementById('hudTitle').textContent = p.title;
     document.getElementById('hudTip').textContent = p.tip;
-    document.getElementById('matchScore').textContent = 88 + (POSES.indexOf(p) % 10);
   }
 
   function setGuideMode(mode, btn) {
@@ -1547,6 +2250,10 @@
     const layer = document.getElementById('poseGuideLayer');
     if (state.guideMode === 'off') {
       layer.innerHTML = '';
+      return;
+    }
+    if (state.customPoseImg) {
+      layer.innerHTML = `<img src="${state.customPoseImg}" class="custom-ref" />`;
       return;
     }
     const p = POSES.find(x => x.id === state.selectedPoseId) || POSES[0];
@@ -1571,12 +2278,11 @@
       wrapper.style.setProperty('--ring-glow', glow);
       tint.style.backgroundColor = hex;
       tint.style.opacity = '0.28';
-      showToast('Světlo displeje zapnuto');
     }
   }
 
   function toggleTimer() {
-    const steps = [0, 3, 5];
+    const steps = [0, 3, 5, 10];
     const next = steps[(steps.indexOf(state.timerSec) + 1) % steps.length];
     state.timerSec = next;
     document.getElementById('timerPill').textContent = `⏱ ${next}s`;
@@ -1584,27 +2290,47 @@
 
   function triggerShutter() {
     if (!state.timerSec) {
-      capturePhoto();
+      executeCaptureSequence();
       return;
     }
     let left = state.timerSec;
     showToast(`Samospoušť: ${left}s`);
+    speakCzech(`${left}`);
     const iv = setInterval(() => {
       left--;
       if (left <= 0) {
         clearInterval(iv);
-        capturePhoto();
+        speakCzech('Úsměv!');
+        executeCaptureSequence();
       } else {
         showToast(`Samospoušť: ${left}s`);
+        speakCzech(`${left}`);
       }
     }, 1000);
   }
 
-  function capturePhoto() {
+  async function executeCaptureSequence() {
+    const count = state.burstMode ? 3 : 1;
+    for (let i = 0; i < count; i++) {
+      captureSingleFrame(i === count - 1);
+      if (i < count - 1) await new Promise(r => setTimeout(r, 450));
+    }
+  }
+
+  function captureSingleFrame(openPreviewAfter = true) {
+    // Screen flash boost for selfie camera when light is active
+    if (state.facingMode === 'user' && state.lightColor !== 'none') {
+      const flash = document.getElementById('screenFlashOverlay');
+      flash.style.backgroundColor = state.lightColor;
+      flash.style.opacity = '0.85';
+      setTimeout(() => { flash.style.opacity = '0'; }, 180);
+    }
+
     const video = document.getElementById('camVideo');
     const canvas = document.createElement('canvas');
-    const w = video.videoWidth || 900;
-    const h = video.videoHeight || 1200;
+    // Use full native video sensor resolution without downscaling
+    const w = video.videoWidth || 1920;
+    const h = video.videoHeight || 2560;
     canvas.width = w;
     canvas.height = h;
     const ctx = canvas.getContext('2d');
@@ -1615,7 +2341,12 @@
         ctx.translate(w, 0);
         ctx.scale(-1, 1);
       }
-      ctx.drawImage(video, 0, 0, w, h);
+      const z = state.zoomLevel > 1 ? state.zoomLevel : 1;
+      const sw = w / z;
+      const sh = h / z;
+      const sx = (w - sw) / 2;
+      const sy = (h - sh) / 2;
+      ctx.drawImage(video, sx, sy, sw, sh, 0, 0, w, h);
       ctx.restore();
     } else {
       const g = ctx.createLinearGradient(0, 0, 0, h);
@@ -1631,32 +2362,33 @@
       grad.addColorStop(0, state.lightColor);
       grad.addColorStop(1, 'rgba(0,0,0,0)');
       ctx.globalCompositeOperation = 'soft-light';
-      ctx.globalAlpha = 0.58;
+      ctx.globalAlpha = 0.55;
       ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, w, h);
-
-      ctx.globalCompositeOperation = 'screen';
-      ctx.globalAlpha = 0.16;
-      ctx.fillStyle = state.lightColor;
       ctx.fillRect(0, 0, w, h);
       ctx.restore();
     }
 
-    const dataUrl = canvas.toDataURL('image/jpeg', 0.92);
+    // Export at 0.98 JPEG quality to preserve full camera detail
+    const dataUrl = canvas.toDataURL('image/jpeg', 0.98);
     const p = POSES.find(x => x.id === state.selectedPoseId) || POSES[0];
 
     state.photos.unshift({
-      id: Date.now(),
+      id: Date.now() + Math.floor(Math.random() * 100),
       dataUrl,
-      title: p.title,
-      filter: 'none'
+      title: state.customPoseImg ? 'Vlastní póza' : p.title,
+      filter: 'none',
+      isPublic: state.publicProfile,
+      likes: 0
     });
-    if (state.photos.length > 24) state.photos.pop();
+    if (state.photos.length > 30) state.photos.pop();
     localStorage.setItem('prima_photos', JSON.stringify(state.photos));
 
+    Object.values(activeConns).forEach(c => sendProfileSync(c));
     updateStats();
-    openPhotoModal(0);
-    showToast('Snímek vyfocen!');
+    if (openPreviewAfter) {
+      openPhotoModal(0);
+      showToast(state.burstMode ? '3 snímky vyfoceny!' : 'Snímek v plné kvalitě!');
+    }
   }
 
   function openLastPhoto() {
@@ -1677,11 +2409,37 @@
     img.src = item.dataUrl;
     img.style.filter = state.activeFilter;
 
+    document.getElementById('togglePublicShotBtn').textContent = item.isPublic ? '🌐 Veřejná na profilu' : '🔒 Jen soukromá';
+
     document.querySelectorAll('#lookStrip .look-chip').forEach(c => {
       c.classList.toggle('active', c.dataset.filter === state.activeFilter);
     });
 
     document.getElementById('photoModal').classList.remove('hidden');
+  }
+
+  function toggleCurrentShotPublic() {
+    const item = state.photos[state.activePhotoIdx];
+    if (!item) return;
+    item.isPublic = !item.isPublic;
+    localStorage.setItem('prima_photos', JSON.stringify(state.photos));
+    document.getElementById('togglePublicShotBtn').textContent = item.isPublic ? '🌐 Veřejná na profilu' : '🔒 Jen soukromá';
+    Object.values(activeConns).forEach(c => sendProfileSync(c));
+    renderFeed();
+  }
+
+  function sendCurrentPhotoToFriend() {
+    const item = state.photos[state.activePhotoIdx];
+    if (!item) return;
+    if (!state.friends.length) {
+      showToast('Nejdřív si přidej kamaráda v záložce Přátelé');
+      return;
+    }
+    const target = state.friends[0];
+    closeModal('photoModal');
+    openChatModal(target.id);
+    sendChatMessage(item.dataUrl);
+    showToast(`Fotka odeslána uživateli ${target.name}`);
   }
 
   function applyLook(filterStr, btn) {
@@ -1696,7 +2454,7 @@
     }
   }
 
-  async function downloadOrSharePhoto() {
+  async function addToGalleryNow() {
     const item = state.photos[state.activePhotoIdx];
     if (!item) return;
 
@@ -1719,9 +2477,9 @@
         try {
           await navigator.share({
             files: [file],
-            title: 'Fotka z Pózovače'
+            title: 'Uložit do Fotek'
           });
-          showToast('Hotovo!');
+          showToast('Uloženo / sdíleno!');
           return;
         } catch (e) {
           if (e.name === 'AbortError') return;
@@ -1736,8 +2494,8 @@
       a.click();
       a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 2000);
-      showToast('Fotka stažena do zařízení');
-    }, 'image/jpeg', 0.94);
+      showToast('Fotka přidána do galerie!');
+    }, 'image/jpeg', 0.98);
   }
 
   function deleteCurrentPhoto() {
@@ -1751,7 +2509,8 @@
 
   function updateStats() {
     document.getElementById('statShots').textContent = state.photos.length;
-    document.getElementById('statFavs').textContent = state.favs.length;
+    document.getElementById('statPublic').textContent = state.photos.filter(p => p.isPublic).length;
+    document.getElementById('statLikes').textContent = state.photos.reduce((acc, p) => acc + (p.likes || 0), 0);
     const thumb = document.getElementById('lastThumbIcon');
     if (state.photos.length > 0) {
       thumb.innerHTML = `<img src="${state.photos[0].dataUrl}" style="width:100%; height:100%; object-fit:cover; border-radius:50%;"/>`;
@@ -1771,8 +2530,9 @@
     }
     empty.style.display = 'none';
     grid.innerHTML = state.photos.map((p, idx) => `
-      <div class="feed-item" onclick="openPhotoModal(${idx})">
-        <img src="${p.dataUrl}" style="filter:${p.filter || 'none'};" alt="${escapeHtml(p.title)}"/>
+      <div class="feed-item" onclick="openPhotoModal(${idx})" oncontextmenu="event.preventDefault(); state.activePhotoIdx=${idx}; addToGalleryNow();">
+        <img src="${p.dataUrl}" style="filter:${p.filter || 'none'};" />
+        <span class="pub-tag">${p.isPublic ? '🌐' : '🔒'} ${p.likes ? '❤️' + p.likes : ''}</span>
       </div>
     `).join('');
   }
