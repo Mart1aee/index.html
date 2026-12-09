@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="cs" data-theme="dark">
+<html lang="cs" data-theme="dark" data-accent="coral">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
@@ -27,9 +27,9 @@
 
     html[data-theme="oled"] {
       --bg: #000000;
-      --surface: #0b0b0c;
-      --surface-2: #141416;
-      --surface-3: #1e1e22;
+      --surface: #0a0a0c;
+      --surface-2: #131316;
+      --surface-3: #1c1c20;
       --text: #f7f7f8;
       --muted: #a1a1aa;
       --border: rgba(255, 255, 255, 0.12);
@@ -70,7 +70,7 @@
     }
 
     body {
-      padding-bottom: calc(var(--nav-h) + 20px);
+      padding-bottom: calc(var(--nav-h) + 24px);
     }
 
     button, input, select, textarea {
@@ -122,11 +122,6 @@
       gap: 10px;
     }
 
-    .brand {
-      display: flex;
-      flex-direction: column;
-    }
-
     .brand-title {
       font-weight: 700;
       font-size: 1.08rem;
@@ -155,7 +150,7 @@
     }
 
     .container {
-      max-width: 960px;
+      max-width: 980px;
       margin: 0 auto;
       padding: 14px 16px 24px;
     }
@@ -299,13 +294,12 @@
       top: 8px;
       left: 8px;
       z-index: 2;
-      background: rgba(0, 0, 0, 0.62);
+      background: rgba(0, 0, 0, 0.65);
       color: #fff;
       font-size: 0.72rem;
       font-weight: 700;
       padding: 3px 8px;
       border-radius: 999px;
-      backdrop-filter: blur(4px);
     }
 
     .pose-fav-btn {
@@ -318,7 +312,7 @@
       border-radius: 999px;
       display: grid;
       place-items: center;
-      background: rgba(0, 0, 0, 0.58);
+      background: rgba(0, 0, 0, 0.6);
       color: #fff;
       border: none;
       font-size: 0.95rem;
@@ -387,6 +381,7 @@
       height: 100%;
       object-fit: cover;
       display: block;
+      transition: transform 0.2s ease;
     }
 
     .cam-placeholder {
@@ -398,8 +393,9 @@
       justify-content: center;
       text-align: center;
       padding: 20px;
-      color: #e8dfd6;
+      color: #f6efe8;
       background: radial-gradient(circle at top, #2a221c, #0d0b09);
+      z-index: 2;
     }
 
     .cam-overlay-layer {
@@ -410,6 +406,7 @@
       align-items: center;
       justify-content: center;
       overflow: hidden;
+      z-index: 3;
     }
 
     .cam-grid {
@@ -419,6 +416,7 @@
       grid-template-columns: repeat(3, 1fr);
       grid-template-rows: repeat(3, 1fr);
       pointer-events: none;
+      z-index: 4;
     }
 
     .cam-grid.active {
@@ -441,18 +439,11 @@
       text-shadow: 0 4px 24px rgba(0, 0, 0, 0.75);
       background: rgba(0, 0, 0, 0.25);
       pointer-events: none;
+      z-index: 5;
     }
 
     .cam-countdown.active {
       display: flex;
-    }
-
-    .cam-screen-light {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      opacity: 0;
-      transition: opacity 0.2s ease;
     }
 
     .cam-controls {
@@ -469,6 +460,19 @@
       gap: 8px;
       align-items: center;
       justify-content: space-between;
+    }
+
+    .zoom-group {
+      display: inline-flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .zoom-btn.active {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: transparent;
+      font-weight: 700;
     }
 
     .shutter-btn {
@@ -496,7 +500,62 @@
       accent-color: var(--accent);
     }
 
-    /* Gallery & Friends & Profile & Settings */
+    /* Profile */
+    .profile-hero {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .avatar-box {
+      width: 78px;
+      height: 78px;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 2px solid var(--accent);
+      background: var(--surface-2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.7rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .avatar-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .profile-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .stat-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px;
+      text-align: center;
+    }
+
+    .stat-val {
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--accent-2);
+    }
+
+    .stat-lbl {
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
     .photo-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -534,17 +593,26 @@
       gap: 6px;
     }
 
+    /* Settings */
+    .settings-group-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent-2);
+      margin: 14px 0 6px;
+    }
+
     .settings-section {
       display: grid;
-      gap: 10px;
-      margin-bottom: 14px;
+      gap: 8px;
     }
 
     .setting-item {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 12px 14px;
+      padding: 11px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -553,11 +621,11 @@
 
     .setting-title {
       font-weight: 600;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
     }
 
     .setting-desc {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       color: var(--muted);
       margin-top: 2px;
     }
@@ -566,8 +634,8 @@
       background: var(--surface-2);
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
-      padding: 8px 10px;
-      font-size: 0.85rem;
+      padding: 7px 10px;
+      font-size: 0.84rem;
     }
 
     .switch {
@@ -725,7 +793,7 @@
   </header>
 
   <main class="container">
-    <!-- TAB 1: NÁPADY (150 PÓZ + PÓZA DNE) -->
+    <!-- TAB 1: NÁPADY -->
     <section class="tab-view active" id="tab-ideas">
       <div class="daily-banner" id="dailyBanner">
         <div>
@@ -766,11 +834,13 @@
 
         <div class="cam-stage" id="camStage">
           <video class="cam-video" id="camVideo" autoplay playsinline muted></video>
+          <img id="camBgPhoto" alt="" style="display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;" />
+
           <div class="cam-placeholder" id="camPlaceholder">
             <div style="font-size:2rem;margin-bottom:8px;">📷</div>
-            <div style="font-weight:700;" id="uiCamOffTitle">Kamera není spuštěna</div>
-            <div class="muted mt-8" style="max-width:280px;font-size:0.82rem;" id="uiCamOffDesc">
-              Spusť kameru nebo nahraj vlastní fotku jako pozadí pro testování pózy.
+            <div style="font-weight:700;">Kamera není spuštěna</div>
+            <div class="muted mt-8" style="max-width:290px;font-size:0.82rem;">
+              Spusť kameru nebo nahraj vlastní fotku jako pozadí pro vyzkoušení pózy.
             </div>
             <div class="row-gap mt-12">
               <button class="btn-primary pill-btn" id="btnStartCam" type="button">Zapnout kameru</button>
@@ -787,11 +857,22 @@
             <span></span><span></span><span></span>
             <span></span><span></span><span></span>
           </div>
-          <div class="cam-screen-light" id="camScreenLight"></div>
           <div class="cam-countdown" id="camCountdown">3</div>
         </div>
 
         <div class="cam-controls">
+          <div class="cam-row">
+            <div class="zoom-group" id="zoomGroup">
+              <button type="button" class="pill-btn zoom-btn" data-zoom="0.75">0.5x</button>
+              <button type="button" class="pill-btn zoom-btn active" data-zoom="1">1x</button>
+              <button type="button" class="pill-btn zoom-btn" data-zoom="1.5">2x</button>
+            </div>
+            <label class="pill-btn" style="cursor:pointer;">
+              📁 Pozadí
+              <input type="file" accept="image/*" id="camUploadBgBar" hidden />
+            </label>
+          </div>
+
           <div class="slider-row">
             <span>Šablona</span>
             <input type="range" id="overlayOpacity" min="0" max="100" value="65" />
@@ -832,62 +913,100 @@
     <!-- TAB 3: PŘÁTELÉ -->
     <section class="tab-view" id="tab-friends">
       <div class="card">
-        <strong id="uiFriendsTitle">Přátelé &amp; Sdílení póz</strong>
-        <p class="muted mt-8" style="font-size:0.82rem;" id="uiFriendsDesc">
-          Přidej si kamaráda podle přezdívky nebo 8místného ID a pošli mu tip na pózu.
+        <div class="row-gap" style="justify-content:space-between;">
+          <div>
+            <div class="muted" style="font-size:0.76rem;">Tvoje ID přítele</div>
+            <strong id="myFriendId" style="font-size:1.1rem;letter-spacing:0.06em;color:var(--accent-2);">--------</strong>
+          </div>
+          <button class="pill-btn" id="btnCopyMyId" type="button">📋 Kopírovat ID</button>
+        </div>
+      </div>
+
+      <div class="card mt-12">
+        <strong>Přidat přítele</strong>
+        <p class="muted mt-8" style="font-size:0.8rem;">
+          Zadej jméno nebo 8místné ID kamaráda. Hned se ti zobrazí v seznamu níže.
         </p>
         <div class="search-row mt-8" style="margin-bottom:0;">
-          <input class="search-input" id="friendNameInput" type="text" placeholder="Jméno nebo ID kamaráda..." />
+          <input class="search-input" id="friendNameInput" type="text" placeholder="Např. Kuba nebo 48291034..." />
           <button class="btn-primary" id="btnAddFriend" type="button">+ Přidat</button>
         </div>
       </div>
 
-      <div id="friendsList" class="mt-12" style="display:grid;gap:10px;"></div>
+      <h3 class="mt-12" style="margin-bottom:4px;">Moji přátelé (<span id="friendsCount">0</span>)</h3>
+      <div id="friendsList" class="mt-8" style="display:grid;gap:10px;"></div>
     </section>
 
     <!-- TAB 4: PROFIL & GALERIE -->
     <section class="tab-view" id="tab-profile">
       <div class="card">
-        <div class="row-gap" style="justify-content:space-between;">
-          <div>
-            <strong id="profileDisplayName">Martin</strong>
-            <div class="muted" id="profileDisplayBio" style="font-size:0.82rem;">150 póz • Street &amp; Pár</div>
+        <div class="profile-hero">
+          <div class="avatar-box" id="profileAvatarBox">M</div>
+          <div style="flex:1;min-width:180px;">
+            <div class="row-gap" style="justify-content:space-between;">
+              <strong id="profileDisplayName" style="font-size:1.12rem;">Martin</strong>
+              <span class="pill-btn" id="profileVisibilityBadge">🌐 Veřejný</span>
+            </div>
+            <div class="muted mt-8" id="profileDisplayBio" style="font-size:0.84rem;margin-top:4px;"></div>
+            <div class="row-gap mt-8">
+              <label class="pill-btn" style="cursor:pointer;">
+                🖼 Změnit profilovku
+                <input type="file" accept="image/*" id="inputAvatarUpload" hidden />
+              </label>
+              <button class="pill-btn btn-ghost" id="btnClearAvatar" type="button">Odebrat fotku</button>
+            </div>
           </div>
-          <span class="pill-btn" id="profileVisibilityBadge">🌐 Veřejný</span>
         </div>
+
+        <div class="profile-stats">
+          <div class="stat-box">
+            <div class="stat-val" id="statPhotos">0</div>
+            <div class="stat-lbl">Fotky</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" id="statFavs">0</div>
+            <div class="stat-lbl">Oblíbené</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" id="statFriends">0</div>
+            <div class="stat-lbl">Přátelé</div>
+          </div>
+        </div>
+
         <div class="mt-12" style="display:grid;gap:8px;">
           <input class="ctrl-input" id="editProfileName" type="text" placeholder="Tvoje jméno / přezdívka" />
-          <input class="ctrl-input" id="editProfileBio" type="text" placeholder="Krátké bio..." />
+          <textarea class="ctrl-input" id="editProfileBio" rows="2" placeholder="Tvoje bio..."></textarea>
           <button class="btn-primary" id="btnSaveProfile" type="button">Uložit profil</button>
         </div>
       </div>
 
-      <h3 class="mt-12" style="margin-bottom:4px;" id="uiGalleryTitle">Moje fotky (<span id="photoCount">0</span>)</h3>
+      <h3 class="mt-12" style="margin-bottom:4px;">Moje fotky (<span id="photoCount">0</span>)</h3>
       <div class="photo-grid" id="photoGrid"></div>
     </section>
 
-    <!-- TAB 5: NASTAVENÍ -->
+    <!-- TAB 5: NASTAVENÍ (25+ VOLEB) -->
     <section class="tab-view" id="tab-settings">
+      <div class="settings-group-title">Vzhled a rozhraní</div>
       <div class="settings-section">
         <div class="setting-item">
           <div>
-            <div class="setting-title" id="uiSetThemeTitle">Motiv aplikace</div>
-            <div class="setting-desc" id="uiSetThemeDesc">Černý (OLED), Tmavý nebo Světlý režim</div>
+            <div class="setting-title">Motiv aplikace</div>
+            <div class="setting-desc">Černý (OLED), Tmavý nebo Světlý režim</div>
           </div>
           <select class="ctrl-select" id="setTheme">
             <option value="oled">Černý (OLED)</option>
-            <option value="dark" selected>Tmavý</option>
+            <option value="dark">Tmavý</option>
             <option value="light">Světlý</option>
           </select>
         </div>
 
         <div class="setting-item">
           <div>
-            <div class="setting-title" id="uiSetAccentTitle">Akcentní barva</div>
-            <div class="setting-desc" id="uiSetAccentDesc">Zvýraznění tlačítek a prvků</div>
+            <div class="setting-title">Akcentní barva</div>
+            <div class="setting-desc">Barva hlavních tlačítek a prvků</div>
           </div>
           <select class="ctrl-select" id="setAccent">
-            <option value="coral" selected>Korálová</option>
+            <option value="coral">Korálová</option>
             <option value="sand">Písková</option>
             <option value="ice">Ledová</option>
             <option value="violet">Fialová</option>
@@ -897,62 +1016,219 @@
 
         <div class="setting-item">
           <div>
-            <div class="setting-title" id="uiSetLangTitle">Jazyk / Language</div>
-            <div class="setting-desc" id="uiSetLangDesc">Čeština nebo English</div>
+            <div class="setting-title">Jazyk aplikace</div>
+            <div class="setting-desc">Čeština nebo English</div>
           </div>
           <select class="ctrl-select" id="setLang">
-            <option value="cs" selected>Čeština</option>
+            <option value="cs">Čeština</option>
             <option value="en">English</option>
           </select>
         </div>
 
         <div class="setting-item">
           <div>
-            <div class="setting-title" id="uiSetFontTitle">Velikost písma</div>
-            <div class="setting-desc" id="uiSetFontDesc">Menší, standardní nebo větší</div>
+            <div class="setting-title">Velikost písma</div>
+            <div class="setting-desc">Menší, standardní nebo větší</div>
           </div>
           <select class="ctrl-select" id="setFont">
             <option value="0.92">Menší</option>
-            <option value="1" selected>Standardní</option>
+            <option value="1">Standardní</option>
             <option value="1.12">Větší</option>
           </select>
         </div>
 
         <div class="setting-item">
           <div>
-            <div class="setting-title" id="uiSetPublicTitle">Veřejný profil</div>
-            <div class="setting-desc" id="uiSetPublicDesc">Zobrazit profil a veřejné fotky ostatním</div>
+            <div class="setting-title">Banner „Póza dne“</div>
+            <div class="setting-desc">Zobrazit denní tip měnící se o půlnoci</div>
           </div>
           <label class="switch">
-            <input type="checkbox" id="setPublicProfile" checked />
+            <input type="checkbox" id="setShowDailyBanner" />
             <span class="slider-switch"></span>
           </label>
         </div>
 
         <div class="setting-item">
           <div>
-            <div class="setting-title" id="uiSetVoiceTitle">Hlasový kouč / pípnutí</div>
-            <div class="setting-desc" id="uiSetVoiceDesc">Zvukové signály při odpočtu a spoušti</div>
+            <div class="setting-title">Čísla póz (#1–#150)</div>
+            <div class="setting-desc">Zobrazit číselné štítky na kartách</div>
           </div>
           <label class="switch">
-            <input type="checkbox" id="setVoiceCoach" checked />
+            <input type="checkbox" id="setShowPoseNumbers" />
+            <span class="slider-switch"></span>
+          </label>
+        </div>
+
+        <div class="setting-item">
+          <div>
+            <div class="setting-title">Kompaktní mřížka póz</div>
+            <div class="setting-desc">Menší rozestupy mezi kartami</div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="setCompactGrid" />
             <span class="slider-switch"></span>
           </label>
         </div>
       </div>
 
+      <div class="settings-group-title">Kamera, šablony a spoušť</div>
+      <div class="settings-section">
+        <div class="setting-item">
+          <div>
+            <div class="setting-title">Výchozí poměr stran</div>
+            <div class="setting-desc">Formát záběru v kameře</div>
+          </div>
+          <select class="ctrl-select" id="setDefaultRatio">
+            <option value="3/4">3:4</option>
+            <option value="4/5">4:5</option>
+            <option value="1/1">1:1</option>
+            <option value="16/9">16:9</option>
+          </select>
+        </div>
+
+        <div class="setting-item">
+          <div>
+            <div class="setting-title">Výchozí samospoušť</div>
+            <div class="setting-desc">Počet sekund před pořízením fotky</div>
+          </div>
+          <select class="ctrl-select" id="setDefaultTimer">
+            <option value="0">0s</option>
+            <option value="3">3s</option>
+            <option value="5">5s</option>
+            <option value="10">10s</option>
+          </select>
+        </div>
+
+        <div class="setting-item">
+          <div>
+            <div class="setting-title">Výchozí průhlednost šablony</div>
+            <div class="setting-desc">Kolik % má mít postava při otevření kamery</div>
+          </div>
+          <select class="ctrl-select" id="setDefaultOpacity">
+            <option value="40">40%</option>
+            <option value="65">65%</option>
+            <option value="85">85%</option>
+          </select>
+        </div>
+
+        <div class="setting-item">
+          <div>
+            <div class="setting-title">Šablona zapnutá při startu kamery</div>
+            <div class="setting-desc">Automaticky zobrazit pózu přes náhled</div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="setDefaultOverlay" />
+            <span class="slider-switch"></span>
+          </label>
+        </div>
+
+        <div class="setting-item">
+          <div>
+            <div class="setting-title">Mřížka 3×3 při startu kamery</div>
+            <div class="setting-desc">Pomocné čáry pro srovnání záběru</div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="setDefaultGrid" />
+            <span class="slider-switch"></span>
+          </label>
+        </div>
+
+        <div class="setting-item">
+          <div>
+            <div class="setting-title">Zrcadlení šablony při otevření</div>
+            <div class="setting-desc">Překlopit pózu vodorovně</div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="setDefaultMirror" />
+            <span class="slider-switch"></span>
+          </label>
+        </div>
+
+        <div class="setting-item">
+          <div>
+            <div class="setting-title">Zvukové signály / pípnutí</div>
+            <div class="setting-desc">Zvuk při odpočtu a spoušti</div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="setVoiceCoach" />
+            <span class="slider-switch"></span>
+          </label>
+        </div>
+
+        <div class="setting-item">
+          <div>
+            <div class="setting-title">Preferovaná kamera</div>
+            <div class="setting-desc">Zadní nebo přední objektiv</div>
+          </div>
+          <select class="ctrl-select" id="setPreferredFacing">
+            <option value="environment">Zadní</option>
+            <option value="user">Přední</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="settings-group-title">Soukromí, sdílení a galerie</div>
+      <div class="settings-section">
+        <div class="setting-item">
+          <div>
+            <div class="setting-title">Veřejný profil</div>
+            <div class="setting-desc">Profil a veřejné fotky jsou viditelné přátelům</div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="setPublicProfile" />
+            <span class="slider-switch"></span>
+          </label>
+        </div>
+
+        <div class="setting-item">
+          <div>
+            <div class="setting-title">Nové fotky automaticky veřejné</div>
+            <div class="setting-desc">Označit pořízené snímky jako veřejné</div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="setAutoPublicPhoto" />
+            <span class="slider-switch"></span>
+          </label>
+        </div>
+
+        <div class="setting-item">
+          <div>
+            <div class="setting-title">Potvrzení před mazáním</div>
+            <div class="setting-desc">Zeptat se před smazáním fotky nebo přítele</div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="setConfirmDelete" />
+            <span class="slider-switch"></span>
+          </label>
+        </div>
+
+        <div class="setting-item">
+          <div>
+            <div class="setting-title">Kvalita ukládání fotek</div>
+            <div class="setting-desc">Vyšší kvalita nebo menší velikost v paměti</div>
+          </div>
+          <select class="ctrl-select" id="setPhotoQuality">
+            <option value="0.92">Vysoká (92%)</option>
+            <option value="0.8">Vyvážená (80%)</option>
+            <option value="0.62">Úsporná (62%)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="settings-group-title">Záloha, paměť a systém</div>
       <div class="card">
-        <strong id="uiBackupTitle">Záloha a správa dat</strong>
-        <p class="muted mt-8" style="font-size:0.8rem;" id="uiBackupDesc">
-          Stáhni si zálohu (profil, oblíbené, přátelé, fotky, nastavení) nebo ji obnov ze souboru.
+        <strong>Záloha a obnovení (JSON)</strong>
+        <p class="muted mt-8" style="font-size:0.8rem;">
+          Uloží profil, profilovku, bio, oblíbené pózy, přátele, fotky i nastavení.
         </p>
         <div class="row-gap mt-12">
-          <button class="btn-primary" id="btnExportBackup" type="button">⬇ Exportovat zálohu (JSON)</button>
+          <button class="btn-primary" id="btnExportBackup" type="button">⬇ Exportovat zálohu</button>
           <label class="btn-ghost" style="padding:8px 12px;border-radius:var(--radius-sm);cursor:pointer;font-size:0.85rem;">
             ⬆ Importovat zálohu
             <input type="file" accept=".json,application/json" id="inputImportBackup" hidden />
           </label>
-          <button class="btn-danger" id="btnResetApp" type="button">🗑 Reset dat</button>
+          <button class="btn-ghost" id="btnResetSettingsOnly" type="button">↺ Výchozí nastavení</button>
+          <button class="btn-danger" id="btnResetApp" type="button">🗑 Smazat všechna data</button>
         </div>
         <div class="muted mt-12" style="font-size:0.78rem;" id="storageStats"></div>
       </div>
@@ -979,23 +1255,23 @@
   <nav class="bottom-nav">
     <button class="nav-btn active" data-tab="ideas" type="button">
       <span class="nav-icon">💡</span>
-      <span data-i18n="navIdeas">Nápady</span>
+      <span>Nápady</span>
     </button>
     <button class="nav-btn" data-tab="camera" type="button">
       <span class="nav-icon">📷</span>
-      <span data-i18n="navCamera">Kamera</span>
+      <span>Kamera</span>
     </button>
     <button class="nav-btn" data-tab="friends" type="button">
       <span class="nav-icon">👥</span>
-      <span data-i18n="navFriends">Přátelé</span>
+      <span>Přátelé</span>
     </button>
     <button class="nav-btn" data-tab="profile" type="button">
       <span class="nav-icon">👤</span>
-      <span data-i18n="navProfile">Profil</span>
+      <span>Profil</span>
     </button>
     <button class="nav-btn" data-tab="settings" type="button">
       <span class="nav-icon">⚙</span>
-      <span data-i18n="navSettings">Nastavení</span>
+      <span>Nastavení</span>
     </button>
   </nav>
 
@@ -1027,7 +1303,7 @@
       ["Pár", "Opření zády o zeď vedle sebe", "Ruce v kapsách nebo volně podél těla."],
       ["Pár", "Sed na lavičce s přiblížením na hlavu/ramena", "Teplá nálada a blízkost."],
       ["Pár", "Zrcadlo v koupelně / šatně ve dvou", "Jeden drží mobil, druhý pózuje vedle."],
-      ["Pár", "Večerní procházka u lamp", "Teplé světlo lamp, delší expozice nebo stabilní ruka."],
+      ["Pár", "Večerní procházka u lamp", "Teplé světlo lamp, stabilní ruka."],
       ["Kluk", "Opření o bok auta s rukama v kapsách", "Celá postava, lehký náklon, čisté pozadí."],
       ["Kluk", "Sed na kapotě auta z čela", "Nohy opřené, uvolněný výraz."],
       ["Kluk", "Chůze po chodníku s pohledem dolů", "Street styl na 1x, celé boty vidět."],
@@ -1170,24 +1446,45 @@
       };
     });
 
-    const STORAGE_KEY = "pozovac_app_state_v1";
+    const STORAGE_KEY = "pozovac_app_state_v2";
+
+    function generate8DigitId() {
+      return String(Math.floor(10000000 + Math.random() * 90000000));
+    }
+
+    const defaultSettings = {
+      theme: "dark",
+      accent: "coral",
+      lang: "cs",
+      fontScale: 1,
+      showDailyBanner: true,
+      showPoseNumbers: true,
+      compactGrid: false,
+      defaultRatio: "3/4",
+      defaultTimer: 3,
+      defaultOpacity: 65,
+      defaultOverlay: true,
+      defaultGrid: false,
+      defaultMirror: false,
+      voiceCoach: true,
+      preferredFacing: "environment",
+      autoPublicPhoto: true,
+      confirmDelete: true,
+      photoQuality: 0.85
+    };
 
     const defaultState = {
       profile: {
+        id: generate8DigitId(),
         name: "Martin",
-        bio: "150 póz • Street & Pár",
+        bio: "150 póz • Street, Auto & Pár",
+        avatarUrl: "",
         publicProfile: true
       },
-      settings: {
-        theme: "dark",
-        accent: "coral",
-        lang: "cs",
-        fontScale: 1,
-        voiceCoach: true
-      },
+      settings: { ...defaultSettings },
       favorites: [1, 2, 15, 20],
       friends: [
-        { id: "F-1042", name: "Kámoš z dílny", note: "Připraven na fotky u auta" }
+        { id: "48291034", name: "Kuba", note: "Připraven na fotky u auta" }
       ],
       photos: []
     };
@@ -1197,15 +1494,17 @@
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return structuredClone(defaultState);
         const parsed = JSON.parse(raw);
-        return {
+        const merged = {
           ...structuredClone(defaultState),
           ...parsed,
           profile: { ...defaultState.profile, ...(parsed.profile || {}) },
-          settings: { ...defaultState.settings, ...(parsed.settings || {}) },
+          settings: { ...defaultSettings, ...(parsed.settings || {}) },
           favorites: Array.isArray(parsed.favorites) ? parsed.favorites : defaultState.favorites,
           friends: Array.isArray(parsed.friends) ? parsed.friends : defaultState.friends,
           photos: Array.isArray(parsed.photos) ? parsed.photos : []
         };
+        if (!merged.profile.id) merged.profile.id = generate8DigitId();
+        return merged;
       } catch {
         return structuredClone(defaultState);
       }
@@ -1218,16 +1517,17 @@
     let selectedPoseId = 1;
     let modalPoseId = 1;
     let camStream = null;
-    let camFacingMode = "environment";
-    let overlayVisible = true;
-    let overlayMirrored = false;
-    let gridVisible = false;
+    let camFacingMode = state.settings.preferredFacing || "environment";
+    let camZoom = 1;
+    let overlayVisible = state.settings.defaultOverlay;
+    let overlayMirrored = state.settings.defaultMirror;
+    let gridVisible = state.settings.defaultGrid;
     let isCountingDown = false;
 
     function saveState() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch (e) {
+      } catch {
         showToast("Úložiště je plné – zkus smazat starší fotky.");
       }
       updateStorageStats();
@@ -1256,6 +1556,8 @@
     }
 
     function updateDailyPoseBanner() {
+      const banner = document.getElementById("dailyBanner");
+      banner.style.display = state.settings.showDailyBanner ? "flex" : "none";
       const { pose, countdown } = getMidnightDailyPose();
       document.getElementById("dailyPoseTitle").textContent = `#${pose.id} • ${pose.title}`;
       document.getElementById("dailyPoseMeta").textContent = `${pose.category} — ${pose.tip}`;
@@ -1265,7 +1567,6 @@
       document.getElementById("btnDetailDailyPose").onclick = () => openPoseModal(pose.id);
     }
 
-    // Renderuje obrázek ze složky ./poses/pXXX.jpg nebo čistou záložní figurínu bez prázdného boxu
     function createPoseVisual(pose, small = false) {
       const wrap = document.createElement("div");
       wrap.style.width = "100%";
@@ -1331,6 +1632,8 @@
 
     function renderPoseGrid() {
       const grid = document.getElementById("poseGrid");
+      grid.style.gap = state.settings.compactGrid ? "7px" : "12px";
+
       const q = searchQuery.trim().toLowerCase().replace(/^#/, "");
       const filtered = ALL_POSES.filter((p) => {
         if (activeCategory === "Oblíbené" && !state.favorites.includes(p.id)) return false;
@@ -1359,9 +1662,12 @@
         preview.className = "pose-preview";
         preview.onclick = () => openPoseModal(pose.id);
 
-        const badge = document.createElement("span");
-        badge.className = "pose-badge-num";
-        badge.textContent = `#${pose.id}`;
+        if (state.settings.showPoseNumbers) {
+          const badge = document.createElement("span");
+          badge.className = "pose-badge-num";
+          badge.textContent = `#${pose.id}`;
+          preview.appendChild(badge);
+        }
 
         const favBtn = document.createElement("button");
         favBtn.type = "button";
@@ -1372,7 +1678,6 @@
           toggleFavorite(pose.id);
         };
 
-        preview.appendChild(badge);
         preview.appendChild(favBtn);
         preview.appendChild(createPoseVisual(pose, false));
 
@@ -1414,6 +1719,7 @@
       saveState();
       renderPoseGrid();
       updateModalFavState();
+      updateProfileStats();
       showToast(idx >= 0 ? "Odebráno z oblíbených" : "Přidáno do oblíbených");
     }
 
@@ -1440,6 +1746,28 @@
       document.getElementById("poseModal").classList.remove("open");
       switchTab("camera");
       updateCameraOverlay();
+    }
+
+    function applyCameraZoom() {
+      const video = document.getElementById("camVideo");
+      const bgImg = document.getElementById("camBgPhoto");
+      const mirrorFactor = camFacingMode === "user" ? -1 : 1;
+      const transformVal = `scale(${camZoom}) scaleX(${mirrorFactor})`;
+      video.style.transform = transformVal;
+      bgImg.style.transform = `scale(${camZoom})`;
+    }
+
+    function setCameraBgFile(file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const bgImg = document.getElementById("camBgPhoto");
+        bgImg.src = String(reader.result || "");
+        bgImg.style.display = "block";
+        document.getElementById("camPlaceholder").style.display = "none";
+        showToast("Pozadí fotky načteno");
+      };
+      reader.readAsDataURL(file);
     }
 
     function updateCameraOverlay() {
@@ -1473,9 +1801,11 @@
         });
         const video = document.getElementById("camVideo");
         video.srcObject = camStream;
+        document.getElementById("camBgPhoto").style.display = "none";
         document.getElementById("camPlaceholder").style.display = "none";
+        applyCameraZoom();
       } catch {
-        showToast("Kamera není dostupná – můžeš nahrát fotku.");
+        showToast("Kamera není dostupná – můžeš nahrát fotku jako pozadí.");
       }
     }
 
@@ -1504,8 +1834,8 @@
 
       const capture = () => {
         beep(920, 140);
-        const stage = document.getElementById("camStage");
         const video = document.getElementById("camVideo");
+        const bgImg = document.getElementById("camBgPhoto");
         const canvas = document.createElement("canvas");
         canvas.width = 600;
         canvas.height = 800;
@@ -1513,6 +1843,8 @@
 
         if (video.srcObject && video.readyState >= 2) {
           ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+        } else if (bgImg.style.display !== "none" && bgImg.src) {
+          ctx.drawImage(bgImg, 0, 0, canvas.width, canvas.height);
         } else {
           ctx.fillStyle = "#26201a";
           ctx.fillRect(0, 0, canvas.width, canvas.height);
@@ -1522,15 +1854,18 @@
         }
 
         const pose = ALL_POSES.find((p) => p.id === selectedPoseId) || ALL_POSES[0];
+        const q = Number(state.settings.photoQuality) || 0.85;
         state.photos.unshift({
           id: Date.now(),
           poseId: pose.id,
           title: `#${pose.id} ${pose.title}`,
           createdAt: new Date().toLocaleString(),
-          dataUrl: canvas.toDataURL("image/jpeg", 0.85)
+          isPublic: Boolean(state.settings.autoPublicPhoto),
+          dataUrl: canvas.toDataURL("image/jpeg", q)
         });
         saveState();
         renderPhotos();
+        updateProfileStats();
         showToast(`Uloženo: #${pose.id}`);
       };
 
@@ -1560,6 +1895,8 @@
     }
 
     function renderFriends() {
+      document.getElementById("myFriendId").textContent = state.profile.id;
+      document.getElementById("friendsCount").textContent = String(state.friends.length);
       const list = document.getElementById("friendsList");
       list.innerHTML = "";
       if (!state.friends.length) {
@@ -1572,7 +1909,7 @@
         card.innerHTML = `
           <div class="row-gap" style="justify-content:space-between;">
             <div>
-              <strong>${f.name}</strong> <span class="muted" style="font-size:0.78rem;">(${f.id})</span>
+              <strong>${f.name}</strong> <span class="muted" style="font-size:0.78rem;">ID: ${f.id}</span>
               <div class="muted" style="font-size:0.8rem;">${f.note || ""}</div>
             </div>
             <div class="row-gap">
@@ -1587,12 +1924,30 @@
           showToast(`Posláno ${f.name}: #${pose.id} ${pose.title}`);
         };
         btns[1].onclick = () => {
+          if (state.settings.confirmDelete && !confirm(`Odebrat přítele ${f.name}?`)) return;
           state.friends.splice(idx, 1);
           saveState();
           renderFriends();
+          updateProfileStats();
         };
         list.appendChild(card);
       });
+    }
+
+    function renderAvatar() {
+      const box = document.getElementById("profileAvatarBox");
+      if (state.profile.avatarUrl) {
+        box.innerHTML = `<img src="${state.profile.avatarUrl}" alt="Profilovka" />`;
+      } else {
+        const initial = (state.profile.name || "M").trim().charAt(0).toUpperCase() || "M";
+        box.textContent = initial;
+      }
+    }
+
+    function updateProfileStats() {
+      document.getElementById("statPhotos").textContent = String(state.photos.length);
+      document.getElementById("statFavs").textContent = String(state.favorites.length);
+      document.getElementById("statFriends").textContent = String(state.friends.length);
     }
 
     function renderPhotos() {
@@ -1610,14 +1965,16 @@
           <img src="${ph.dataUrl}" alt="${ph.title}" />
           <div class="photo-tile-meta">
             <strong>${ph.title}</strong>
-            <span class="muted">${ph.createdAt}</span>
+            <span class="muted">${ph.createdAt} • ${ph.isPublic ? "Veřejná" : "Soukromá"}</span>
             <button class="btn-danger" type="button" style="padding:5px 8px;">Smazat</button>
           </div>
         `;
         tile.querySelector("button").onclick = () => {
+          if (state.settings.confirmDelete && !confirm("Smazat tuto fotku?")) return;
           state.photos.splice(idx, 1);
           saveState();
           renderPhotos();
+          updateProfileStats();
         };
         grid.appendChild(tile);
       });
@@ -1632,8 +1989,23 @@
       document.getElementById("setAccent").value = state.settings.accent;
       document.getElementById("setLang").value = state.settings.lang;
       document.getElementById("setFont").value = String(state.settings.fontScale || 1);
-      document.getElementById("setPublicProfile").checked = Boolean(state.profile.publicProfile);
+      document.getElementById("setShowDailyBanner").checked = Boolean(state.settings.showDailyBanner);
+      document.getElementById("setShowPoseNumbers").checked = Boolean(state.settings.showPoseNumbers);
+      document.getElementById("setCompactGrid").checked = Boolean(state.settings.compactGrid);
+
+      document.getElementById("setDefaultRatio").value = state.settings.defaultRatio;
+      document.getElementById("setDefaultTimer").value = String(state.settings.defaultTimer);
+      document.getElementById("setDefaultOpacity").value = String(state.settings.defaultOpacity);
+      document.getElementById("setDefaultOverlay").checked = Boolean(state.settings.defaultOverlay);
+      document.getElementById("setDefaultGrid").checked = Boolean(state.settings.defaultGrid);
+      document.getElementById("setDefaultMirror").checked = Boolean(state.settings.defaultMirror);
       document.getElementById("setVoiceCoach").checked = Boolean(state.settings.voiceCoach);
+      document.getElementById("setPreferredFacing").value = state.settings.preferredFacing;
+
+      document.getElementById("setPublicProfile").checked = Boolean(state.profile.publicProfile);
+      document.getElementById("setAutoPublicPhoto").checked = Boolean(state.settings.autoPublicPhoto);
+      document.getElementById("setConfirmDelete").checked = Boolean(state.settings.confirmDelete);
+      document.getElementById("setPhotoQuality").value = String(state.settings.photoQuality);
 
       document.getElementById("editProfileName").value = state.profile.name;
       document.getElementById("editProfileBio").value = state.profile.bio;
@@ -1652,7 +2024,10 @@
         ? "Pose of the day (changes at midnight)"
         : "Póza dne (mění se o půlnoci)";
 
+      renderAvatar();
+      updateProfileStats();
       updateDailyPoseBanner();
+      renderPoseGrid();
       updateStorageStats();
     }
 
@@ -1660,7 +2035,7 @@
       const bytes = new Blob([JSON.stringify(state)]).size;
       const kb = (bytes / 1024).toFixed(1);
       document.getElementById("storageStats").textContent =
-        `Využití lokálních dat: ${kb} KB • Uloženo fotek: ${state.photos.length} • Oblíbených: ${state.favorites.length}`;
+        `Využití lokálních dat: ${kb} KB • Uloženo fotek: ${state.photos.length} • Přátel: ${state.friends.length}`;
     }
 
     function switchTab(tabName) {
@@ -1673,6 +2048,10 @@
       });
       if (tabName === "camera") {
         updateCameraOverlay();
+        applyCameraZoom();
+      }
+      if (tabName === "friends") {
+        renderFriends();
       }
     }
 
@@ -1709,15 +2088,18 @@
         camFacingMode = camFacingMode === "environment" ? "user" : "environment";
         startCamera();
       };
-      document.getElementById("camUploadBg").onchange = (e) => {
-        const file = e.target.files?.[0];
-        if (!file) return;
-        const url = URL.createObjectURL(file);
-        const video = document.getElementById("camVideo");
-        video.poster = url;
-        document.getElementById("camPlaceholder").style.display = "none";
-        showToast("Pozadí načteno");
-      };
+      document.getElementById("camUploadBg").onchange = (e) => setCameraBgFile(e.target.files?.[0]);
+      document.getElementById("camUploadBgBar").onchange = (e) => setCameraBgFile(e.target.files?.[0]);
+
+      document.querySelectorAll(".zoom-btn").forEach((btn) => {
+        btn.onclick = () => {
+          camZoom = Number(btn.dataset.zoom) || 1;
+          document.querySelectorAll(".zoom-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          applyCameraZoom();
+        };
+      });
+
       document.getElementById("overlayOpacity").oninput = updateCameraOverlay;
       document.getElementById("overlayScale").oninput = updateCameraOverlay;
       document.getElementById("btnToggleOverlay").onclick = () => {
@@ -1750,22 +2132,50 @@
       document.getElementById("btnShutter").onclick = triggerShutter;
 
       // Friends
+      document.getElementById("btnCopyMyId").onclick = () => {
+        navigator.clipboard?.writeText(state.profile.id).catch(() => {});
+        showToast(`Zkopírováno ID: ${state.profile.id}`);
+      };
+
       document.getElementById("btnAddFriend").onclick = () => {
         const inp = document.getElementById("friendNameInput");
-        const val = inp.value.trim();
-        if (!val) return;
-        state.friends.unshift({
-          id: "ID-" + Math.floor(1000 + Math.random() * 9000),
-          name: val,
+        const raw = inp.value.trim();
+        if (!raw) return;
+        const isDigits = /^\d{6,10}$/.test(raw);
+        const newFriend = {
+          id: isDigits ? raw : generate8DigitId(),
+          name: isDigits ? `Uživatel ${raw}` : raw,
           note: "Přidáno v aplikaci"
-        });
+        };
+        state.friends.unshift(newFriend);
         inp.value = "";
         saveState();
         renderFriends();
-        showToast("Přítel přidán");
+        updateProfileStats();
+        showToast(`Přidán: ${newFriend.name}`);
       };
 
       // Profile
+      document.getElementById("inputAvatarUpload").onchange = (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          state.profile.avatarUrl = String(reader.result || "");
+          saveState();
+          renderAvatar();
+          showToast("Profilovka uložena");
+        };
+        reader.readAsDataURL(file);
+      };
+
+      document.getElementById("btnClearAvatar").onclick = () => {
+        state.profile.avatarUrl = "";
+        saveState();
+        renderAvatar();
+        showToast("Profilovka odebrána");
+      };
+
       document.getElementById("btnSaveProfile").onclick = () => {
         state.profile.name = document.getElementById("editProfileName").value.trim() || "Martin";
         state.profile.bio = document.getElementById("editProfileBio").value.trim() || "";
@@ -1774,7 +2184,7 @@
         showToast("Profil uložen");
       };
 
-      // Settings
+      // Settings bindings
       document.getElementById("setTheme").onchange = (e) => {
         state.settings.theme = e.target.value;
         saveState();
@@ -1795,13 +2205,82 @@
         saveState();
         applySettingsToUI();
       };
+      document.getElementById("setShowDailyBanner").onchange = (e) => {
+        state.settings.showDailyBanner = e.target.checked;
+        saveState();
+        updateDailyPoseBanner();
+      };
+      document.getElementById("setShowPoseNumbers").onchange = (e) => {
+        state.settings.showPoseNumbers = e.target.checked;
+        saveState();
+        renderPoseGrid();
+      };
+      document.getElementById("setCompactGrid").onchange = (e) => {
+        state.settings.compactGrid = e.target.checked;
+        saveState();
+        renderPoseGrid();
+      };
+
+      document.getElementById("setDefaultRatio").onchange = (e) => {
+        state.settings.defaultRatio = e.target.value;
+        document.getElementById("camRatioSelect").value = e.target.value;
+        document.getElementById("camRatioSelect").dispatchEvent(new Event("change"));
+        saveState();
+      };
+      document.getElementById("setDefaultTimer").onchange = (e) => {
+        state.settings.defaultTimer = Number(e.target.value) || 0;
+        document.getElementById("camTimerSelect").value = String(state.settings.defaultTimer);
+        saveState();
+      };
+      document.getElementById("setDefaultOpacity").onchange = (e) => {
+        state.settings.defaultOpacity = Number(e.target.value) || 65;
+        document.getElementById("overlayOpacity").value = String(state.settings.defaultOpacity);
+        saveState();
+        updateCameraOverlay();
+      };
+      document.getElementById("setDefaultOverlay").onchange = (e) => {
+        state.settings.defaultOverlay = e.target.checked;
+        overlayVisible = e.target.checked;
+        saveState();
+        updateCameraOverlay();
+      };
+      document.getElementById("setDefaultGrid").onchange = (e) => {
+        state.settings.defaultGrid = e.target.checked;
+        gridVisible = e.target.checked;
+        document.getElementById("camGrid").classList.toggle("active", gridVisible);
+        saveState();
+      };
+      document.getElementById("setDefaultMirror").onchange = (e) => {
+        state.settings.defaultMirror = e.target.checked;
+        overlayMirrored = e.target.checked;
+        saveState();
+        updateCameraOverlay();
+      };
+      document.getElementById("setVoiceCoach").onchange = (e) => {
+        state.settings.voiceCoach = e.target.checked;
+        saveState();
+      };
+      document.getElementById("setPreferredFacing").onchange = (e) => {
+        state.settings.preferredFacing = e.target.value;
+        camFacingMode = e.target.value;
+        saveState();
+      };
+
       document.getElementById("setPublicProfile").onchange = (e) => {
         state.profile.publicProfile = e.target.checked;
         saveState();
         applySettingsToUI();
       };
-      document.getElementById("setVoiceCoach").onchange = (e) => {
-        state.settings.voiceCoach = e.target.checked;
+      document.getElementById("setAutoPublicPhoto").onchange = (e) => {
+        state.settings.autoPublicPhoto = e.target.checked;
+        saveState();
+      };
+      document.getElementById("setConfirmDelete").onchange = (e) => {
+        state.settings.confirmDelete = e.target.checked;
+        saveState();
+      };
+      document.getElementById("setPhotoQuality").onchange = (e) => {
+        state.settings.photoQuality = Number(e.target.value) || 0.85;
         saveState();
       };
 
@@ -1828,11 +2307,11 @@
               ...structuredClone(defaultState),
               ...imported,
               profile: { ...defaultState.profile, ...(imported.profile || {}) },
-              settings: { ...defaultState.settings, ...(imported.settings || {}) }
+              settings: { ...defaultSettings, ...(imported.settings || {}) }
             };
+            if (!state.profile.id) state.profile.id = generate8DigitId();
             saveState();
             applySettingsToUI();
-            renderPoseGrid();
             renderFriends();
             renderPhotos();
             showToast("Záloha obnovena");
@@ -1843,12 +2322,20 @@
         reader.readAsText(file);
       };
 
+      document.getElementById("btnResetSettingsOnly").onclick = () => {
+        state.settings = { ...defaultSettings };
+        saveState();
+        applySettingsToUI();
+        showToast("Nastavení vráceno do základu");
+      };
+
       document.getElementById("btnResetApp").onclick = () => {
         if (!confirm("Opravdu smazat všechna lokální data aplikace?")) return;
+        const keepId = state.profile.id;
         localStorage.removeItem(STORAGE_KEY);
         state = structuredClone(defaultState);
+        state.profile.id = keepId;
         applySettingsToUI();
-        renderPoseGrid();
         renderFriends();
         renderPhotos();
         showToast("Data byla vymazána");
@@ -1856,11 +2343,16 @@
     }
 
     bindEvents();
+    document.getElementById("camRatioSelect").value = state.settings.defaultRatio;
+    document.getElementById("camTimerSelect").value = String(state.settings.defaultTimer);
+    document.getElementById("overlayOpacity").value = String(state.settings.defaultOpacity);
+    document.getElementById("camGrid").classList.toggle("active", gridVisible);
+
     renderChips();
-    renderPoseGrid();
     renderFriends();
     renderPhotos();
     applySettingsToUI();
+    updateCameraOverlay();
     setInterval(updateDailyPoseBanner, 30000);
   </script>
 </body>
