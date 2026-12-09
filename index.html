@@ -50,13 +50,13 @@
       display: flex; flex-direction: column; padding: calc(16px + env(safe-area-inset-top)) 22px calc(24px + env(safe-area-inset-bottom));
       transition: opacity 0.35s ease, transform 0.35s ease;
     }
-    #onboarding.hidden { opacity: 0; pointer-events: none; transform: translateY(14px); }
+    #onboarding.hidden { opacity: 0; pointer-events: none; transform: translateY(14px); display: none; }
 
     .ob-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
     .ob-progress { display: flex; gap: 6px; flex: 1; margin-right: 16px; }
     .ob-bar { height: 3px; flex: 1; border-radius: 99px; background: rgba(255,255,255,0.14); transition: background 0.3s; }
     .ob-bar.active { background: var(--accent); }
-    .btn-ghost { background: none; border: none; color: var(--text-muted); font-size: 13px; font-weight: 600; cursor: pointer; padding: 6px; }
+    .btn-ghost { background: none; border: none; color: var(--text-muted); font-size: 13px; font-weight: 600; cursor: pointer; padding: 6px 10px; }
 
     .ob-step { display: none; flex-direction: column; flex: 1; justify-content: space-between; animation: fadeIn 0.3s ease; }
     .ob-step.active { display: flex; }
@@ -408,7 +408,7 @@
         <div class="ob-bar" id="bar-1"></div>
         <div class="ob-bar" id="bar-2"></div>
       </div>
-      <button class="btn-ghost" onclick="skipOb()">Přeskočit</button>
+      <button type="button" class="btn-ghost" id="btnSkipOb">Přeskočit</button>
     </div>
 
     <div class="ob-step active" id="ob-0">
@@ -419,7 +419,7 @@
           Vyber si ze 100 reálných póz pro kluka, holku, pár, u auta i v zrcadle, srovnej se podle šablony a foť v plném rozlišení.
         </p>
       </div>
-      <button class="btn-primary" onclick="nextOb(1)">Začít →</button>
+      <button type="button" class="btn-primary" id="btnObNext1">Začít →</button>
     </div>
 
     <div class="ob-step" id="ob-1">
@@ -430,7 +430,7 @@
         </p>
         <input type="text" id="userNameInput" class="dark-input" placeholder="Tvoje jméno nebo přezdívka..." maxlength="24" />
       </div>
-      <button class="btn-primary" onclick="nextOb(2)">Pokračovat →</button>
+      <button type="button" class="btn-primary" id="btnObNext2">Pokračovat →</button>
     </div>
 
     <div class="ob-step" id="ob-2">
@@ -460,7 +460,7 @@
           </div>
         </div>
       </div>
-      <button class="btn-primary" onclick="finishOb()">Otevřít 100 póz →</button>
+      <button type="button" class="btn-primary" id="btnObFinish">Otevřít 100 póz →</button>
     </div>
   </div>
 
@@ -472,11 +472,11 @@
         <div style="font-size:11.5px; color:var(--text-muted);" id="poseCountSubtitle">Zobrazeno 100 z 100 reálných póz</div>
       </div>
       <div style="display:flex; gap:7px;">
-        <button class="icon-circle" title="Vlastní fotka jako šablona" onclick="document.getElementById('customPoseInput').click()">＋</button>
-        <button class="icon-circle" title="Oznámení" onclick="openNotificationsModal()">
+        <button type="button" class="icon-circle" title="Vlastní fotka jako šablona" onclick="document.getElementById('customPoseInput').click()">＋</button>
+        <button type="button" class="icon-circle" title="Oznámení" onclick="openNotificationsModal()">
           🔔<span class="notif-badge" id="notifBadge">0</span>
         </button>
-        <button class="icon-circle" title="Náhodná póza" onclick="randomPoseRoulette()">🎲</button>
+        <button type="button" class="icon-circle" title="Náhodná póza" onclick="randomPoseRoulette()">🎲</button>
       </div>
     </div>
 
@@ -486,14 +486,14 @@
     </div>
 
     <div class="chips-row" id="categoryChips">
-      <button class="chip active" data-filter="all">Vše (100)</button>
-      <button class="chip" data-filter="Pár">Pár (25)</button>
-      <button class="chip" data-filter="Kluk">Kluk (25)</button>
-      <button class="chip" data-filter="Holka">Holka (25)</button>
-      <button class="chip" data-filter="Auto & Fitko">Auto & Fitko</button>
-      <button class="chip" data-filter="Selfie & Zrcadlo">Selfie & Zrcadlo</button>
-      <button class="chip" data-filter="Město & Výhledy">Město & Výhledy</button>
-      <button class="chip" style="border-color:var(--accent); color:var(--accent);" onclick="document.getElementById('customPoseInput').click()">＋ Vlastní fotka</button>
+      <button type="button" class="chip active" data-filter="all">Vše (100)</button>
+      <button type="button" class="chip" data-filter="Pár">Pár (25)</button>
+      <button type="button" class="chip" data-filter="Kluk">Kluk (25)</button>
+      <button type="button" class="chip" data-filter="Holka">Holka (25)</button>
+      <button type="button" class="chip" data-filter="Auto & Fitko">Auto & Fitko</button>
+      <button type="button" class="chip" data-filter="Selfie & Zrcadlo">Selfie & Zrcadlo</button>
+      <button type="button" class="chip" data-filter="Město & Výhledy">Město & Výhledy</button>
+      <button type="button" class="chip" style="border-color:var(--accent); color:var(--accent);" onclick="document.getElementById('customPoseInput').click()">＋ Vlastní fotka</button>
     </div>
 
     <div class="pose-grid" id="poseGrid"></div>
@@ -516,18 +516,18 @@
         <div id="camFallback" class="hidden">
           <p style="font-size:14px; font-weight:600; margin:0 0 6px;">Živý náhled kamery čeká na povolení</p>
           <p style="font-size:12px; color:rgba(255,255,255,0.75); max-width:260px; margin:0 0 14px;">Povol přístup ke kameře v prohlížeči (HTTPS), nebo otestuj spoušť nanečisto.</p>
-          <button class="btn-primary" style="width:auto; padding:10px 18px; font-size:13px;" onclick="startCamera()">Povolit kameru</button>
+          <button type="button" class="btn-primary" style="width:auto; padding:10px 18px; font-size:13px;" onclick="startCamera()">Povolit kameru</button>
         </div>
 
         <div id="poseGuideLayer"></div>
 
         <div class="cam-top-bar">
-          <button class="glass-pill" id="activePosePill" onclick="cyclePose()">#1 Póza ▾</button>
+          <button type="button" class="glass-pill" id="activePosePill" onclick="cyclePose()">#1 Póza ▾</button>
           <div style="display:flex; gap:5px;">
-            <button class="glass-pill" id="gridPill" onclick="toggleGrid()" title="Mřížka a vodováha">⊞</button>
-            <button class="glass-pill active" id="voicePill" onclick="toggleVoiceCoach()" title="Hlasový kouč">🔊</button>
-            <button class="glass-pill" id="burstPill" onclick="toggleBurst()" title="3 snímky za sebou">⚡ 1x</button>
-            <button class="glass-pill" id="timerPill" onclick="toggleTimer()">⏱ 0s</button>
+            <button type="button" class="glass-pill" id="gridPill" onclick="toggleGrid()" title="Mřížka a vodováha">⊞</button>
+            <button type="button" class="glass-pill active" id="voicePill" onclick="toggleVoiceCoach()" title="Hlasový kouč">🔊</button>
+            <button type="button" class="glass-pill" id="burstPill" onclick="toggleBurst()" title="3 snímky za sebou">⚡ 1x</button>
+            <button type="button" class="glass-pill" id="timerPill" onclick="toggleTimer()">⏱ 0s</button>
           </div>
         </div>
 
@@ -536,14 +536,14 @@
             <h4 id="hudTitle" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Objetí zezadu u výhledu</h4>
             <p id="hudTip">Postav se za ni, obejmi ji kolem pasu a opřete si hlavy o sebe.</p>
           </div>
-          <button class="glass-pill" style="padding:5px 9px;" onclick="flipPoseMirror()" title="Zrcadlit pózu">⇄</button>
+          <button type="button" class="glass-pill" style="padding:5px 9px;" onclick="flipPoseMirror()" title="Zrcadlit pózu">⇄</button>
         </div>
 
         <div class="cam-controls">
           <div class="zoom-bar" id="zoomBar">
-            <button class="zoom-btn" data-zoom="0.5" onclick="setZoomLevel(0.5)">0.5x</button>
-            <button class="zoom-btn active" data-zoom="1" onclick="setZoomLevel(1)">1x</button>
-            <button class="zoom-btn" data-zoom="2" onclick="setZoomLevel(2)">2x</button>
+            <button type="button" class="zoom-btn" data-zoom="0.5" onclick="setZoomLevel(0.5)">0.5x</button>
+            <button type="button" class="zoom-btn active" data-zoom="1" onclick="setZoomLevel(1)">1x</button>
+            <button type="button" class="zoom-btn" data-zoom="2" onclick="setZoomLevel(2)">2x</button>
           </div>
 
           <div class="light-strip">
@@ -556,19 +556,19 @@
           </div>
 
           <div class="shutter-row">
-            <button class="icon-circle" id="lastThumbBtn" onclick="openLastPhoto()" style="width:44px; height:44px; overflow:hidden; padding:0;">
+            <button type="button" class="icon-circle" id="lastThumbBtn" onclick="openLastPhoto()" style="width:44px; height:44px; overflow:hidden; padding:0;">
               <span id="lastThumbIcon">🖼️</span>
             </button>
-            <button class="shutter-btn" onclick="triggerShutter()" aria-label="Vyfotit">
+            <button type="button" class="shutter-btn" onclick="triggerShutter()" aria-label="Vyfotit">
               <div class="shutter-inner"></div>
             </button>
-            <button class="icon-circle" onclick="flipCamera()" style="width:44px; height:44px;" title="Otočit kameru">🔄</button>
+            <button type="button" class="icon-circle" onclick="flipCamera()" style="width:44px; height:44px;" title="Otočit kameru">🔄</button>
           </div>
 
           <div class="mode-switch">
-            <button class="mode-btn active" onclick="setGuideMode('ghost', this)">Průhledná</button>
-            <button class="mode-btn" onclick="setGuideMode('outline', this)">Obrys</button>
-            <button class="mode-btn" onclick="setGuideMode('off', this)">Bez</button>
+            <button type="button" class="mode-btn active" onclick="setGuideMode('ghost', this)">Průhledná</button>
+            <button type="button" class="mode-btn" onclick="setGuideMode('outline', this)">Obrys</button>
+            <button type="button" class="mode-btn" onclick="setGuideMode('off', this)">Bez</button>
           </div>
         </div>
       </div>
@@ -579,21 +579,21 @@
   <section id="view-friends" class="view">
     <div class="header-row">
       <h1 class="serif" style="font-size:30px; margin:0;">Přátelé & <em>Chat</em></h1>
-      <button class="icon-circle" onclick="copyInviteLink()" title="Sdílet odkaz">📤</button>
+      <button type="button" class="icon-circle" onclick="copyInviteLink()" title="Sdílet odkaz">📤</button>
     </div>
 
     <div class="id-banner">
       <div style="font-size:12px; color:var(--text-muted);">Tvoje osobní 8místné ID pro přidání přátel:</div>
       <div class="id-code-box">
         <strong id="myFriendIdDisplay" style="font-size:18px; letter-spacing:1.5px; color:var(--accent);">---- ----</strong>
-        <button class="btn-secondary" style="padding:6px 12px; font-size:11.5px;" onclick="copyInviteLink()">Kopírovat odkaz</button>
+        <button type="button" class="btn-secondary" style="padding:6px 12px; font-size:11.5px;" onclick="copyInviteLink()">Kopírovat odkaz</button>
       </div>
       <div style="font-size:11px; color:var(--green); margin-top:7px;" id="connectionStatusText">● Připojování k síti...</div>
     </div>
 
     <div style="display:flex; gap:8px; margin-bottom:14px;">
       <input type="text" id="friendSearchInput" class="dark-input" placeholder="Zadej 8místné ID kámoše (např. 4829-1053)..." />
-      <button class="btn-primary" style="width:auto; padding:0 18px;" onclick="sendFriendRequestById()">Přidat</button>
+      <button type="button" class="btn-primary" style="width:auto; padding:0 18px;" onclick="sendFriendRequestById()">Přidat</button>
     </div>
 
     <div id="pendingRequestsSection" style="display:none; margin-bottom:14px;">
@@ -628,8 +628,8 @@
         </div>
       </div>
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
-        <button class="chip" style="font-size:11.5px;" onclick="openEditProfileModal()">✎ Upravit profil & fotku</button>
-        <button class="chip" id="privacyToggleBtn" style="font-size:11.5px; border-color:var(--accent); color:var(--accent);" onclick="toggleProfilePrivacy()">🌐 Veřejný profil: ZAP</button>
+        <button type="button" class="chip" style="font-size:11.5px;" onclick="openEditProfileModal()">✎ Upravit profil & fotku</button>
+        <button type="button" class="chip" id="privacyToggleBtn" style="font-size:11.5px; border-color:var(--accent); color:var(--accent);" onclick="toggleProfilePrivacy()">🌐 Veřejný profil: ZAP</button>
       </div>
     </div>
 
@@ -640,20 +640,20 @@
 
   <!-- BOTTOM NAVIGATION -->
   <nav class="bottom-nav">
-    <button class="nav-btn active" data-tab="ideas" onclick="switchTab('ideas')">
+    <button type="button" class="nav-btn active" data-tab="ideas" onclick="switchTab('ideas')">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
       <span>Nápady</span>
     </button>
-    <button class="nav-btn" data-tab="camera" onclick="switchTab('camera')">
+    <button type="button" class="nav-btn" data-tab="camera" onclick="switchTab('camera')">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
       <span>Kamera</span>
     </button>
-    <button class="nav-btn" data-tab="friends" onclick="switchTab('friends')">
+    <button type="button" class="nav-btn" data-tab="friends" onclick="switchTab('friends')">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
       <span>Přátelé</span>
       <span class="notif-badge" id="friendsNavBadge" style="top:3px; right:8px;">0</span>
     </button>
-    <button class="nav-btn" data-tab="saved" onclick="switchTab('saved')">
+    <button type="button" class="nav-btn" data-tab="saved" onclick="switchTab('saved')">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
       <span>Profil</span>
     </button>
@@ -662,9 +662,9 @@
   <!-- MODAL 1: POSE DETAIL -->
   <div id="poseModal" class="modal hidden">
     <div class="modal-head">
-      <button class="icon-circle" onclick="closeModal('poseModal')">✕</button>
+      <button type="button" class="icon-circle" onclick="closeModal('poseModal')">✕</button>
       <span class="serif" style="font-size:21px;">Detail pózy</span>
-      <button class="icon-circle" id="modalFavBtn" onclick="toggleModalFav()">♡</button>
+      <button type="button" class="icon-circle" id="modalFavBtn" onclick="toggleModalFav()">♡</button>
     </div>
 
     <div id="modalPreviewBox" style="height:230px; background:linear-gradient(180deg, #2A2136 0%, #583546 58%, #C46F4E 100%); border-radius:22px; display:flex; align-items:center; justify-content:center; margin-bottom:14px; border:1px solid var(--border);"></div>
@@ -673,15 +673,15 @@
     <h2 class="serif" style="font-size:30px; margin:0 0 10px;" id="modalPoseTitle">Název pózy</h2>
     <div id="modalSteps" style="display:flex; flex-direction:column; gap:8px; font-size:13.5px;"></div>
 
-    <button class="btn-primary" style="margin-top:16px;" onclick="tryPoseInCamera()">Vyzkoušet v kameře →</button>
+    <button type="button" class="btn-primary" style="margin-top:16px;" onclick="tryPoseInCamera()">Vyzkoušet v kameře →</button>
   </div>
 
   <!-- MODAL 2: PHOTO EDITOR & ADD TO GALLERY -->
   <div id="photoModal" class="modal hidden">
     <div class="modal-head">
-      <button class="icon-circle" onclick="closeModal('photoModal')">✕</button>
+      <button type="button" class="icon-circle" onclick="closeModal('photoModal')">✕</button>
       <span class="serif" style="font-size:21px;">Tvůj snímek</span>
-      <button class="icon-circle" style="color:#FF5E5E;" onclick="deleteCurrentPhoto()">🗑</button>
+      <button type="button" class="icon-circle" style="color:#FF5E5E;" onclick="deleteCurrentPhoto()">🗑</button>
     </div>
 
     <div style="flex:1; min-height:250px; display:flex; align-items:center; justify-content:center; background:var(--bg-card); border-radius:22px; overflow:hidden; padding:8px; border:1px solid var(--border);">
@@ -689,27 +689,27 @@
     </div>
 
     <div class="look-strip" id="lookStrip">
-      <button class="look-chip active" data-filter="none" onclick="applyLook('none', this)">Original</button>
-      <button class="look-chip" data-filter="sepia(0.22) saturate(1.3) brightness(1.04)" onclick="applyLook('sepia(0.22) saturate(1.3) brightness(1.04)', this)">Golden Hour</button>
-      <button class="look-chip" data-filter="contrast(1.06) brightness(1.06) saturate(1.1)" onclick="applyLook('contrast(1.06) brightness(1.06) saturate(1.1)', this)">Clean Glow</button>
-      <button class="look-chip" data-filter="contrast(1.14) saturate(0.88) sepia(0.12)" onclick="applyLook('contrast(1.14) saturate(0.88) sepia(0.12)', this)">Kodak Portra</button>
-      <button class="look-chip" data-filter="grayscale(1) contrast(1.18)" onclick="applyLook('grayscale(1) contrast(1.18)', this)">Noir</button>
+      <button type="button" class="look-chip active" data-filter="none" onclick="applyLook('none', this)">Original</button>
+      <button type="button" class="look-chip" data-filter="sepia(0.22) saturate(1.3) brightness(1.04)" onclick="applyLook('sepia(0.22) saturate(1.3) brightness(1.04)', this)">Golden Hour</button>
+      <button type="button" class="look-chip" data-filter="contrast(1.06) brightness(1.06) saturate(1.1)" onclick="applyLook('contrast(1.06) brightness(1.06) saturate(1.1)', this)">Clean Glow</button>
+      <button type="button" class="look-chip" data-filter="contrast(1.14) saturate(0.88) sepia(0.12)" onclick="applyLook('contrast(1.14) saturate(0.88) sepia(0.12)', this)">Kodak Portra</button>
+      <button type="button" class="look-chip" data-filter="grayscale(1) contrast(1.18)" onclick="applyLook('grayscale(1) contrast(1.18)', this)">Noir</button>
     </div>
 
     <div style="display:flex; gap:8px; margin-bottom:8px;">
-      <button class="btn-secondary" style="flex:1;" id="togglePublicShotBtn" onclick="toggleCurrentShotPublic()">🌐 Zveřejnit na profilu</button>
-      <button class="btn-secondary" style="flex:1;" onclick="sendCurrentPhotoToFriend()">➤ Poslat kámošovi</button>
+      <button type="button" class="btn-secondary" style="flex:1;" id="togglePublicShotBtn" onclick="toggleCurrentShotPublic()">🌐 Zveřejnit na profilu</button>
+      <button type="button" class="btn-secondary" style="flex:1;" onclick="sendCurrentPhotoToFriend()">➤ Poslat kámošovi</button>
     </div>
 
-    <button class="btn-primary" onclick="addToGalleryNow()">📲 Přidat do galerie (Fotky)</button>
+    <button type="button" class="btn-primary" onclick="addToGalleryNow()">📲 Přidat do galerie (Fotky)</button>
   </div>
 
   <!-- MODAL 3: FRIEND IG PROFILE & LIKES -->
   <div id="friendProfileModal" class="modal hidden">
     <div class="modal-head">
-      <button class="icon-circle" onclick="closeModal('friendProfileModal')">✕</button>
+      <button type="button" class="icon-circle" onclick="closeModal('friendProfileModal')">✕</button>
       <span class="serif" style="font-size:21px;">Profil přítele</span>
-      <button class="icon-circle" onclick="openChatWithActiveFriend()">💬</button>
+      <button type="button" class="icon-circle" onclick="openChatWithActiveFriend()">💬</button>
     </div>
 
     <div class="profile-card">
@@ -721,7 +721,7 @@
           <div style="font-size:11.5px; color:var(--text-muted);" id="fpIdLabel">ID: 0000-0000</div>
         </div>
       </div>
-      <button class="btn-primary" onclick="openChatWithActiveFriend()">🔒 Otevřít šifrovaný chat</button>
+      <button type="button" class="btn-primary" onclick="openChatWithActiveFriend()">🔒 Otevřít šifrovaný chat</button>
     </div>
 
     <h3 class="serif" style="font-size:22px; margin:4px 0 8px;">Veřejné fotky (klepni pro lajk ❤️)</h3>
@@ -732,29 +732,29 @@
   <!-- MODAL 4: ENCRYPTED REAL-TIME CHAT -->
   <div id="chatModal" class="modal hidden">
     <div class="modal-head">
-      <button class="icon-circle" onclick="closeModal('chatModal')">←</button>
+      <button type="button" class="icon-circle" onclick="closeModal('chatModal')">←</button>
       <div style="text-align:center;">
         <div class="serif" style="font-size:22px;" id="chatPartnerName">Chat</div>
         <div style="font-size:10.5px; color:var(--green);">🔒 End-to-End šifrováno (AES-GCM)</div>
       </div>
-      <button class="icon-circle" onclick="openFriendProfile(state.activeChatFriendId)">👤</button>
+      <button type="button" class="icon-circle" onclick="openFriendProfile(state.activeChatFriendId)">👤</button>
     </div>
 
     <div class="chat-messages" id="chatMessagesBox"></div>
 
     <div class="chat-input-bar">
-      <button class="icon-circle" title="Poslat fotku" onclick="document.getElementById('chatPhotoInput').click()">📷</button>
+      <button type="button" class="icon-circle" title="Poslat fotku" onclick="document.getElementById('chatPhotoInput').click()">📷</button>
       <input type="text" id="chatTextInput" class="dark-input" placeholder="Napiš šifrovanou zprávu..." onkeydown="if(event.key==='Enter') sendChatMessage()" />
-      <button class="btn-primary" style="width:auto; padding:10px 16px;" onclick="sendChatMessage()">➤</button>
+      <button type="button" class="btn-primary" style="width:auto; padding:10px 16px;" onclick="sendChatMessage()">➤</button>
     </div>
   </div>
 
   <!-- MODAL 5: NOTIFICATIONS -->
   <div id="notifModal" class="modal hidden">
     <div class="modal-head">
-      <button class="icon-circle" onclick="closeModal('notifModal')">✕</button>
+      <button type="button" class="icon-circle" onclick="closeModal('notifModal')">✕</button>
       <span class="serif" style="font-size:22px;">Oznámení</span>
-      <button class="icon-circle" onclick="clearNotifications()">✓</button>
+      <button type="button" class="icon-circle" onclick="clearNotifications()">✓</button>
     </div>
     <div id="notifList" style="display:flex; flex-direction:column; gap:8px;"></div>
     <p id="emptyNotifMsg" style="font-size:13px; color:var(--text-muted); text-align:center; padding:30px 0;">Žádná nová oznámení.</p>
@@ -763,7 +763,7 @@
   <!-- MODAL 6: EDIT PROFILE (AVATAR, NAME, BIO) -->
   <div id="editProfileModal" class="modal hidden">
     <div class="modal-head">
-      <button class="icon-circle" onclick="closeModal('editProfileModal')">✕</button>
+      <button type="button" class="icon-circle" onclick="closeModal('editProfileModal')">✕</button>
       <span class="serif" style="font-size:22px;">Upravit profil</span>
       <div style="width:38px;"></div>
     </div>
@@ -771,8 +771,8 @@
     <div style="display:flex; flex-direction:column; align-items:center; gap:10px; margin:10px 0 18px;">
       <div class="avatar-circle" id="editModalAvatar" style="width:92px; height:92px; font-size:34px;" onclick="document.getElementById('avatarUploadInput').click()">P</div>
       <div style="display:flex; gap:8px;">
-        <button class="btn-secondary" onclick="document.getElementById('avatarUploadInput').click()">📷 Vybrat profilovku</button>
-        <button class="btn-secondary" style="color:#FF6B6B;" onclick="removeUserAvatar()">Smazat fotku</button>
+        <button type="button" class="btn-secondary" onclick="document.getElementById('avatarUploadInput').click()">📷 Vybrat profilovku</button>
+        <button type="button" class="btn-secondary" style="color:#FF6B6B;" onclick="removeUserAvatar()">Smazat fotku</button>
       </div>
     </div>
 
@@ -782,9 +782,10 @@
     <label style="font-size:12px; color:var(--text-muted); margin-bottom:6px; font-weight:600;">Popis profilu (Bio)</label>
     <input type="text" id="editProfileBioInput" class="dark-input" placeholder="Napiš krátké bio o sobě..." maxlength="80" style="margin-bottom:20px;" />
 
-    <button class="btn-primary" onclick="saveProfileChanges()">✓ Uložit změny profilu</button>
+    <button type="button" class="btn-primary" onclick="saveProfileChanges()">✓ Uložit změny profilu</button>
   </div>
 </div>
+
 <script>
   const RAW_POSES = [
     ["Objetí zezadu u výhledu", "Pár", "Romantika", "Postav se za ni, obejmi ji kolem pasu a opřete si hlavy o sebe.", "Partnerka stojí vpředu a dívá se mírně do strany.", "Objímáš ji zezadu kolem pasu a položíš bradu k rameni.", "Jeden se usměje do objektivu, druhý na partnera.", "couple_hug_back"],
@@ -953,7 +954,7 @@
     const bodyDark  = isOutline ? 'none' : (isGhost ? 'rgba(196, 168, 146, 0.46)' : '#C8B09A');
     const propFill  = isOutline ? 'none' : 'rgba(255, 255, 255, 0.14)';
     const stroke    = isOutline ? '#E8835C' : (isGhost ? 'rgba(255, 245, 235, 0.82)' : 'rgba(255, 250, 244, 0.48)');
-    const propStroke= isOutline ? 'rgba(232, 131, 92, 0.65)' : 'rgba(255, 245, 235, 0.45)');
+    const propStroke= isOutline ? 'rgba(232, 131, 92, 0.65)' : 'rgba(255, 245, 235, 0.45)';
     const sw        = isOutline ? '2.3' : '1.1';
 
     const girl = (tx, ty, sc = 1, tilt = 0, pose = 'hip') => `
@@ -1185,6 +1186,10 @@
   const activeConns = {};
 
   function initPeerNetwork() {
+    if (typeof Peer === 'undefined') {
+      document.getElementById('connectionStatusText').textContent = '● Lokální režim (ID: ' + state.myId + ')';
+      return;
+    }
     const peerId = 'pozovac-' + state.myId.replace('-', '');
     try {
       peer = new Peer(peerId, { debug: 0 });
@@ -1311,6 +1316,8 @@
     if (conn) {
       if (conn.open) sendReq();
       else conn.on('open', sendReq);
+    } else {
+      showToast('Síť se právě připojuje, zkus to za vteřinu');
     }
   }
 
@@ -1536,7 +1543,7 @@
             <strong>${escapeHtml(r.name)}</strong>
             <div style="font-size:11px; color:var(--text-muted);">ID: ${r.id}</div>
           </div>
-          <button class="btn-primary" style="width:auto; padding:8px 14px; font-size:12px;" onclick="acceptFriendRequest(${i})">✓ Přijmout</button>
+          <button type="button" class="btn-primary" style="width:auto; padding:8px 14px; font-size:12px;" onclick="acceptFriendRequest(${i})">✓ Přijmout</button>
         </div>
       `).join('');
     } else {
@@ -1562,26 +1569,9 @@
             <div style="font-size:11.5px; color:var(--text-muted);">ID: ${f.id} · Klepni pro profil</div>
           </div>
         </div>
-        <button class="btn-secondary" onclick="openChatModal('${f.id}')">💬 Zpráva</button>
+        <button type="button" class="btn-secondary" onclick="openChatModal('${f.id}')">💬 Zpráva</button>
       </div>
     `).join('');
-  }
-
-  function init() {
-    document.getElementById('obHeroMannequin').innerHTML = getMannequinSVG('couple_hug_back', 'sculpture');
-    applyUserNameUI();
-
-    if (state.obDone) {
-      document.getElementById('onboarding').classList.add('hidden');
-    }
-
-    filterPoses();
-    renderFeed();
-    renderFriendsView();
-    setupFilterChips();
-    setupPinchZoom();
-    setupHorizonSensor();
-    initPeerNetwork();
   }
 
   function showToast(msg) {
@@ -1662,7 +1652,8 @@
     document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
 
     document.getElementById('view-' + tab).classList.add('active');
-    document.querySelector(`.nav-btn[data-tab="${tab}"]`).classList.add('active');
+    const navBtn = document.querySelector(`.nav-btn[data-tab="${tab}"]`);
+    if (navBtn) navBtn.classList.add('active');
 
     if (tab === 'camera') {
       startCamera();
@@ -1716,7 +1707,7 @@
         <div class="pose-card" onclick="openPoseDetail('${p.id}')">
           <div class="pose-preview">
             <span class="pose-badge">#${p.num} · ${p.cat}</span>
-            <button class="pose-fav" onclick="event.stopPropagation(); toggleFav('${p.id}')">${isFav ? '❤️' : '🤍'}</button>
+            <button type="button" class="pose-fav" onclick="event.stopPropagation(); toggleFav('${p.id}')">${isFav ? '❤️' : '🤍'}</button>
             ${getMannequinSVG(p.scene, 'sculpture')}
           </div>
           <div class="pose-info">
@@ -1815,6 +1806,11 @@
     const fallback = document.getElementById('camFallback');
     updateActivePoseHUD();
     renderCameraGuide();
+
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      fallback.classList.remove('hidden');
+      return;
+    }
 
     try {
       if (state.stream) state.stream.getTracks().forEach(t => t.stop());
@@ -2317,7 +2313,43 @@
     `).join('');
   }
 
-  init();
+  function bindOnboardingButtons() {
+    const skipBtn = document.getElementById('btnSkipOb');
+    const next1Btn = document.getElementById('btnObNext1');
+    const next2Btn = document.getElementById('btnObNext2');
+    const finishBtn = document.getElementById('btnObFinish');
+
+    if (skipBtn) skipBtn.addEventListener('click', skipOb);
+    if (next1Btn) next1Btn.addEventListener('click', () => nextOb(1));
+    if (next2Btn) next2Btn.addEventListener('click', () => nextOb(2));
+    if (finishBtn) finishBtn.addEventListener('click', finishOb);
+  }
+
+  function init() {
+    bindOnboardingButtons();
+    const heroEl = document.getElementById('obHeroMannequin');
+    if (heroEl) heroEl.innerHTML = getMannequinSVG('couple_hug_back', 'sculpture');
+
+    applyUserNameUI();
+
+    if (state.obDone) {
+      document.getElementById('onboarding').classList.add('hidden');
+    }
+
+    filterPoses();
+    renderFeed();
+    renderFriendsView();
+    setupFilterChips();
+    setupPinchZoom();
+    setupHorizonSensor();
+    initPeerNetwork();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
 </script>
 </body>
 </html>
