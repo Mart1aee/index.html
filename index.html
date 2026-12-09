@@ -4,30 +4,29 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="Prima" />
-  <meta name="theme-color" content="#F7F3EC" />
-  <title>Prima — Pose & Camera Coach</title>
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Pózovač" />
+  <meta name="theme-color" content="#121116" />
+  <title>Pózovač — Pose & Camera Coach</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #F7F3EC;
-      --bg-card: #FFFFFF;
-      --bg-soft: #EFE9DF;
-      --border: #E5DDD0;
-      --text: #1E1B18;
-      --text-muted: #766E64;
-      --gold: #9E8656;
-      --gold-light: #DFD3BC;
-      --dark: #1E1A17;
-      --green: #389E5D;
-      --radius-lg: 26px;
+      --bg: #121116;
+      --bg-card: #1C1A22;
+      --bg-soft: #26232E;
+      --border: #312D3B;
+      --text: #F5F2F7;
+      --text-muted: #9D96A8;
+      --accent: #E8835C;
+      --accent-soft: rgba(232, 131, 92, 0.16);
+      --accent-glow: rgba(232, 131, 92, 0.35);
+      --green: #38B86D;
+      --radius-lg: 24px;
       --radius-md: 18px;
       --radius-pill: 999px;
-      --shadow: 0 10px 30px rgba(30, 26, 23, 0.06);
-      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-serif: 'Instrument Serif', Georgia, serif;
       --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     }
 
@@ -60,29 +59,25 @@
       overflow: hidden;
     }
 
-    /* Typography */
     .serif {
       font-family: var(--font-serif);
-      font-weight: 600;
-      letter-spacing: -0.02em;
+      font-weight: 400;
+      letter-spacing: 0.01em;
     }
     .serif em {
       font-style: italic;
-      color: var(--gold);
-      font-weight: 500;
+      color: var(--accent);
     }
 
     .brand-header {
       text-align: center;
-      padding: calc(env(safe-area-inset-top, 12px) + 10px) 20px 10px;
+      padding: calc(env(safe-area-inset-top, 12px) + 10px) 20px 8px;
       font-family: var(--font-serif);
-      font-size: 23px;
-      font-weight: 600;
-      letter-spacing: 0.01em;
+      font-size: 26px;
+      color: var(--text);
       display: flex;
       align-items: center;
       justify-content: center;
-      position: relative;
       flex-shrink: 0;
     }
 
@@ -112,33 +107,33 @@
       border-radius: 3px;
       transition: background 0.3s;
     }
-    .ob-bar.active { background: var(--gold); }
+    .ob-bar.active { background: var(--accent); }
 
     .ob-step { display: none; flex-direction: column; align-items: center; text-align: center; flex: 1; justify-content: center; }
     .ob-step.active { display: flex; }
 
     .ob-arch {
-      width: 230px;
-      height: 270px;
-      background: linear-gradient(180deg, #EAE2D3 0%, #F7F3EC 100%);
-      border-radius: 130px 130px 16px 16px;
+      width: 220px;
+      height: 255px;
+      background: linear-gradient(180deg, #32243B 0%, #6E3E4C 55%, #D97E58 100%);
+      border-radius: 120px 120px 20px 20px;
       display: flex;
       align-items: center;
       justify-content: center;
       margin-bottom: 18px;
-      position: relative;
-      box-shadow: inset 0 4px 20px rgba(0,0,0,0.03);
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.1);
     }
 
     .ob-title {
       font-family: var(--font-serif);
-      font-size: 36px;
-      line-height: 1.08;
+      font-size: 38px;
+      line-height: 1.05;
       margin: 0 0 10px;
       color: var(--text);
     }
     .ob-sub {
-      font-size: 14px;
+      font-size: 13.5px;
       color: var(--text-muted);
       line-height: 1.45;
       margin: 0 0 22px;
@@ -147,16 +142,16 @@
 
     .name-input-wrap {
       width: 100%;
-      max-width: 290px;
+      max-width: 280px;
       margin: 10px auto 12px;
     }
     .name-input {
       width: 100%;
       background: transparent;
       border: none;
-      border-bottom: 2px solid var(--gold);
+      border-bottom: 2px solid var(--accent);
       font-family: var(--font-serif);
-      font-size: 34px;
+      font-size: 36px;
       text-align: center;
       color: var(--text);
       padding: 6px 8px;
@@ -164,7 +159,7 @@
       user-select: text;
     }
     .name-input::placeholder {
-      color: #C4B9A8;
+      color: #564E63;
       font-style: italic;
     }
 
@@ -183,37 +178,34 @@
       text-align: center;
       cursor: pointer;
       transition: all 0.2s;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.02);
     }
     .choice-card.selected {
-      border-color: var(--dark);
-      background: #FCFBF8;
-      transform: translateY(-2px);
+      border-color: var(--accent);
+      background: var(--accent-soft);
     }
     .choice-card .emoji { font-size: 24px; margin-bottom: 6px; display: block; }
-    .choice-card .c-title { font-family: var(--font-serif); font-size: 18px; font-weight: 600; display: block; }
+    .choice-card .c-title { font-family: var(--font-serif); font-size: 20px; display: block; color: var(--text); }
     .choice-card .c-desc { font-size: 11.5px; color: var(--text-muted); margin-top: 2px; display: block; }
 
     .btn-primary {
       width: 100%;
-      background: var(--dark);
-      color: #FFF;
+      background: var(--accent);
+      color: #121116;
       border: none;
       border-radius: var(--radius-pill);
-      padding: 17px 24px;
+      padding: 16px 24px;
       font-family: var(--font-sans);
       font-size: 15px;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      box-shadow: 0 8px 20px rgba(30, 26, 23, 0.16);
-      transition: transform 0.15s, opacity 0.15s;
+      box-shadow: 0 8px 24px var(--accent-glow);
+      transition: transform 0.15s;
     }
     .btn-primary:active { transform: scale(0.98); }
-    .btn-primary:disabled { opacity: 0.4; pointer-events: none; }
 
     .btn-link {
       background: none;
@@ -249,19 +241,19 @@
     .chip {
       background: var(--bg-card);
       border: 1px solid var(--border);
-      color: var(--text);
+      color: var(--text-muted);
       padding: 8px 15px;
       border-radius: var(--radius-pill);
-      font-size: 13px;
-      font-weight: 500;
+      font-size: 12.5px;
+      font-weight: 600;
       white-space: nowrap;
       cursor: pointer;
       transition: all 0.2s;
     }
     .chip.active {
-      background: var(--dark);
-      color: #FFF;
-      border-color: var(--dark);
+      background: var(--accent);
+      color: #121116;
+      border-color: var(--accent);
     }
 
     /* Pose Cards Grid */
@@ -277,7 +269,6 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      box-shadow: var(--shadow);
       cursor: pointer;
       position: relative;
       transition: transform 0.15s;
@@ -285,7 +276,7 @@
     .pose-card:active { transform: scale(0.98); }
     .pose-preview {
       height: 175px;
-      background: linear-gradient(180deg, #EFE9DF 0%, #E5DDD0 100%);
+      background: linear-gradient(180deg, #2A2136 0%, #583546 58%, #C46F4E 100%);
       position: relative;
       display: flex;
       align-items: center;
@@ -295,13 +286,14 @@
       position: absolute;
       top: 8px;
       left: 8px;
-      background: rgba(255,255,255,0.88);
+      background: rgba(18, 17, 22, 0.72);
       backdrop-filter: blur(6px);
       padding: 4px 9px;
       border-radius: var(--radius-pill);
       font-size: 10.5px;
       font-weight: 600;
-      color: var(--text);
+      color: var(--accent);
+      border: 1px solid rgba(255,255,255,0.08);
     }
     .pose-fav {
       position: absolute;
@@ -310,12 +302,12 @@
       width: 28px;
       height: 28px;
       border-radius: 50%;
-      background: rgba(255,255,255,0.88);
-      border: none;
+      background: rgba(18, 17, 22, 0.72);
+      border: 1px solid rgba(255,255,255,0.08);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 14px;
+      font-size: 13px;
       cursor: pointer;
       z-index: 2;
     }
@@ -324,10 +316,10 @@
     }
     .pose-title {
       font-family: var(--font-serif);
-      font-size: 17px;
-      font-weight: 600;
+      font-size: 19px;
       margin: 0 0 3px;
       line-height: 1.15;
+      color: var(--text);
     }
     .pose-meta {
       font-size: 11px;
@@ -338,7 +330,6 @@
     #view-camera {
       padding: 0 14px 86px;
       justify-content: space-between;
-      transition: background-color 0.25s ease;
     }
 
     .cam-top-bar {
@@ -350,8 +341,9 @@
       flex-shrink: 0;
     }
     .cam-pill {
-      background: rgba(255,255,255,0.9);
+      background: var(--bg-card);
       border: 1px solid var(--border);
+      color: var(--text);
       border-radius: var(--radius-pill);
       padding: 6px 11px;
       font-size: 12px;
@@ -366,8 +358,8 @@
     .ring-light-wrapper {
       position: relative;
       flex: 1;
-      min-height: 320px;
-      border-radius: 30px;
+      min-height: 310px;
+      border-radius: 28px;
       padding: 0px;
       background: transparent;
       transition: padding 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
@@ -376,19 +368,20 @@
     }
     .ring-light-wrapper.lit {
       padding: 14px;
-      box-shadow: 0 0 35px var(--ring-glow, rgba(255,200,0,0.5));
+      box-shadow: 0 0 38px var(--ring-glow, rgba(232,131,92,0.55));
     }
 
     .viewfinder {
       position: relative;
       width: 100%;
       height: 100%;
-      background: #1C1917;
+      background: #0D0C10;
       border-radius: 22px;
       overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
+      border: 1px solid var(--border);
     }
 
     #camVideo {
@@ -401,7 +394,6 @@
       transform: scaleX(-1);
     }
 
-    /* Subtle color light wash over live preview */
     #lightTintOverlay {
       position: absolute;
       inset: 0;
@@ -412,13 +404,21 @@
       z-index: 3;
     }
 
-    #poseOverlayCanvas {
+    /* Direct inline SVG container over camera */
+    #poseGuideLayer {
       position: absolute;
       inset: 0;
-      width: 100%;
-      height: 100%;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-bottom: 42px;
       pointer-events: none;
       z-index: 4;
+    }
+    #poseGuideLayer svg {
+      height: 78%;
+      width: auto;
+      max-width: 90%;
     }
 
     .cam-hud-top {
@@ -434,19 +434,19 @@
       pointer-events: none;
     }
     .coach-box {
-      background: rgba(24, 21, 18, 0.72);
+      background: rgba(18, 17, 22, 0.78);
       backdrop-filter: blur(10px);
-      color: #FFF;
+      color: var(--text);
       padding: 9px 12px;
       border-radius: 14px;
       font-size: 12px;
       line-height: 1.35;
       flex: 1;
-      border: 1px solid rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.1);
     }
     .coach-sub {
       font-size: 10.5px;
-      color: #DFD3BC;
+      color: var(--accent);
       margin-top: 3px;
       display: block;
     }
@@ -454,7 +454,7 @@
       width: 44px;
       height: 44px;
       border-radius: 50%;
-      background: rgba(24, 21, 18, 0.78);
+      background: rgba(18, 17, 22, 0.85);
       border: 2.5px solid var(--green);
       color: #FFF;
       font-weight: 700;
@@ -474,17 +474,16 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 6px;
     }
 
     .mode-switch {
-      background: rgba(255,255,255,0.92);
+      background: rgba(28, 26, 34, 0.9);
       backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
       border-radius: var(--radius-pill);
       padding: 3px;
       display: flex;
       gap: 2px;
-      box-shadow: 0 4px 14px rgba(0,0,0,0.15);
     }
     .mode-btn {
       border: none;
@@ -493,20 +492,20 @@
       border-radius: var(--radius-pill);
       font-size: 11.5px;
       font-weight: 600;
-      color: var(--text);
+      color: var(--text-muted);
       cursor: pointer;
     }
     .mode-btn.active {
-      background: var(--dark);
-      color: #FFF;
+      background: var(--accent);
+      color: #121116;
     }
 
     #camFallback {
       position: absolute;
       inset: 0;
       z-index: 5;
-      background: #221E1B;
-      color: #FFF;
+      background: rgba(18, 17, 22, 0.88);
+      color: var(--text);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -535,15 +534,14 @@
       width: 24px;
       height: 24px;
       border-radius: 50%;
-      border: 2px solid #FFF;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+      border: 2px solid rgba(255,255,255,0.25);
       cursor: pointer;
       transition: transform 0.15s;
-      position: relative;
     }
     .color-dot.active {
-      transform: scale(1.2);
-      outline: 2px solid var(--dark);
+      transform: scale(1.22);
+      border-color: #FFF;
+      box-shadow: 0 0 10px rgba(255,255,255,0.4);
     }
     .color-dot.off-dot {
       background: var(--bg-soft);
@@ -569,7 +567,7 @@
       gap: 3px;
       background: none;
       border: none;
-      color: var(--text);
+      color: var(--text-muted);
       font-size: 11px;
       font-weight: 600;
       cursor: pointer;
@@ -580,19 +578,20 @@
       border-radius: 50%;
       background: var(--bg-card);
       border: 1px solid var(--border);
+      color: var(--text);
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 17px;
-      box-shadow: 0 3px 10px rgba(0,0,0,0.04);
     }
     .shutter-btn {
       width: 68px;
       height: 68px;
       border-radius: 50%;
-      background: var(--dark);
-      border: 4px solid var(--gold-light);
-      box-shadow: 0 6px 18px rgba(30, 26, 23, 0.25);
+      background: var(--accent);
+      border: 4px solid var(--bg-card);
+      outline: 2px solid var(--accent);
+      box-shadow: 0 6px 22px var(--accent-glow);
       cursor: pointer;
       transition: transform 0.12s;
     }
@@ -605,7 +604,6 @@
       border-radius: var(--radius-lg);
       padding: 18px;
       margin-bottom: 16px;
-      box-shadow: var(--shadow);
     }
     .profile-top {
       display: flex;
@@ -614,24 +612,23 @@
       margin-bottom: 12px;
     }
     .avatar-circle {
-      width: 60px;
-      height: 60px;
+      width: 58px;
+      height: 58px;
       border-radius: 50%;
-      background: var(--bg-soft);
-      border: 2px solid var(--gold);
+      background: var(--accent-soft);
+      border: 2px solid var(--accent);
       display: flex;
       align-items: center;
       justify-content: center;
       font-family: var(--font-serif);
-      font-size: 26px;
-      color: var(--gold);
-      font-weight: 700;
+      font-size: 28px;
+      color: var(--accent);
     }
     .stats-row {
       display: flex;
       gap: 18px;
     }
-    .stat-num { font-weight: 700; font-size: 16px; display: block; }
+    .stat-num { font-weight: 700; font-size: 16px; display: block; color: var(--text); }
     .stat-lbl { font-size: 11.5px; color: var(--text-muted); }
 
     .feed-grid {
@@ -642,9 +639,10 @@
     }
     .feed-item {
       aspect-ratio: 3/4;
-      border-radius: 10px;
+      border-radius: 12px;
       overflow: hidden;
       background: var(--bg-soft);
+      border: 1px solid var(--border);
       position: relative;
       cursor: pointer;
     }
@@ -663,7 +661,7 @@
       right: 0;
       height: calc(68px + env(safe-area-inset-bottom, 8px));
       padding-bottom: env(safe-area-inset-bottom, 8px);
-      background: rgba(255, 255, 255, 0.94);
+      background: rgba(28, 26, 34, 0.94);
       backdrop-filter: blur(14px);
       border-top: 1px solid var(--border);
       display: flex;
@@ -684,10 +682,10 @@
       cursor: pointer;
       padding: 6px 16px;
     }
-    .nav-btn.active { color: var(--dark); }
+    .nav-btn.active { color: var(--accent); }
     .nav-btn svg { width: 22px; height: 22px; stroke-width: 1.9; }
 
-    /* Modals (Pose Detail & Photo Finish/Download) */
+    /* Modals */
     .modal {
       position: absolute;
       inset: 0;
@@ -712,6 +710,7 @@
       border-radius: 50%;
       background: var(--bg-card);
       border: 1px solid var(--border);
+      color: var(--text);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -748,15 +747,16 @@
       border-radius: var(--radius-pill);
       background: var(--bg-card);
       border: 1px solid var(--border);
+      color: var(--text-muted);
       font-size: 12.5px;
       font-weight: 600;
       white-space: nowrap;
       cursor: pointer;
     }
     .look-chip.active {
-      background: var(--dark);
-      color: #FFF;
-      border-color: var(--dark);
+      background: var(--accent);
+      color: #121116;
+      border-color: var(--accent);
     }
 
     .toast {
@@ -764,12 +764,13 @@
       top: calc(env(safe-area-inset-top, 16px) + 52px);
       left: 50%;
       transform: translateX(-50%);
-      background: var(--dark);
-      color: #FFF;
+      background: var(--bg-soft);
+      color: var(--text);
+      border: 1px solid var(--accent);
       padding: 9px 16px;
       border-radius: var(--radius-pill);
       font-size: 12.5px;
-      font-weight: 500;
+      font-weight: 600;
       z-index: 100;
       opacity: 0;
       pointer-events: none;
@@ -783,7 +784,7 @@
 <div id="app">
   <div id="toast" class="toast"></div>
 
-  <!-- ONBOARDING (Custom Name, no hardcoded Martin) -->
+  <!-- ONBOARDING -->
   <div id="onboarding">
     <div class="ob-progress">
       <div class="ob-bar active" id="obBar0"></div>
@@ -791,18 +792,16 @@
       <div class="ob-bar" id="obBar2"></div>
     </div>
 
-    <!-- Step 0: Welcome -->
     <div class="ob-step active" id="obStep0">
-      <div class="serif" style="font-size:22px; margin-bottom:14px;">Prima</div>
+      <div class="serif" style="font-size:25px; margin-bottom:14px;">Pózovač</div>
       <div class="ob-arch" id="obHeroMannequin"></div>
       <h1 class="ob-title">Už nikdy strnule<br>na <em>fotkách.</em></h1>
-      <p class="ob-sub">Vyber pózu, srovnej se podle průhledné 3D figuríny a získej dokonalý snímek.</p>
+      <p class="ob-sub">Vyber pózu, srovnej se podle průhledné 3D postavy v kameře a získej dokonalý snímek.</p>
       <button class="btn-primary" onclick="nextOb(1)">Začít →</button>
     </div>
 
-    <!-- Step 1: Enter Your Own Name -->
     <div class="ob-step" id="obStep1">
-      <div class="serif" style="font-size:22px; margin-bottom:18px;">Prima</div>
+      <div class="serif" style="font-size:25px; margin-bottom:18px;">Pózovač</div>
       <h1 class="ob-title">Jak ti máme<br><em>říkat?</em></h1>
       <p class="ob-sub">Zadej své vlastní jméno, aby byl tvůj fotoplán osobní.</p>
       <div class="name-input-wrap">
@@ -812,9 +811,8 @@
       <button class="btn-link" onclick="skipOb()">Přeskočit</button>
     </div>
 
-    <!-- Step 2: Moment Selection -->
     <div class="ob-step" id="obStep2">
-      <div class="serif" style="font-size:22px; margin-bottom:12px;">Prima</div>
+      <div class="serif" style="font-size:25px; margin-bottom:12px;">Pózovač</div>
       <h1 class="ob-title" id="obMomentTitle">Co budeš fotit<br><em>nejčastěji?</em></h1>
       <p class="ob-sub">Připravíme ti pózy přesně na míru.</p>
       <div class="pill-grid">
@@ -835,7 +833,7 @@
         </div>
         <div class="choice-card" data-cat="Večer & Selfie" onclick="selectMoment(this)">
           <span class="emoji">✨</span>
-          <span class="c-title">Večer & Zrcadlo</span>
+          <span class="c-title">Večer & Selfie</span>
           <span class="c-desc">Selfie se světlem displeje</span>
         </div>
       </div>
@@ -845,18 +843,18 @@
 
   <!-- HEADER -->
   <header class="brand-header">
-    <span>Prima</span>
+    <span>Pózovač</span>
   </header>
 
   <!-- VIEW 1: IDEAS / POSES -->
   <section id="view-ideas" class="view active">
     <div style="margin-bottom: 10px;">
-      <h2 class="serif" style="font-size:28px; margin:0; line-height:1.1;" id="greetingHeader">Pózy, které ti <em>sednou.</em></h2>
+      <h2 class="serif" style="font-size:30px; margin:0; line-height:1.1;" id="greetingHeader">Pózy, které ti <em>sednou.</em></h2>
       <p style="font-size:12.5px; color:var(--text-muted); margin:4px 0 0;">Klepni na pózu pro návod i živé vedení v kameře.</p>
     </div>
 
     <div class="filter-row" id="categoryChips">
-      <button class="chip active" data-filter="all">Všechny (14)</button>
+      <button class="chip active" data-filter="all">Všechny (10)</button>
       <button class="chip" data-filter="Romantika & Pár">♥ Romantika & Pár</button>
       <button class="chip" data-filter="Město & Ulice">Město & Ulice</button>
       <button class="chip" data-filter="Dovolená & Výhledy">Výhledy</button>
@@ -874,12 +872,11 @@
       <button class="cam-pill" id="timerPill" onclick="toggleTimer()">⏱ 0s</button>
     </div>
 
-    <!-- Screen Ring Light Frame -->
     <div class="ring-light-wrapper" id="ringLightWrapper">
       <div class="viewfinder" id="viewfinder">
         <video id="camVideo" autoplay playsinline muted></video>
         <div id="lightTintOverlay"></div>
-        <canvas id="poseOverlayCanvas"></canvas>
+        <div id="poseGuideLayer"></div>
 
         <div class="cam-hud-top">
           <div class="coach-box">
@@ -891,14 +888,14 @@
 
         <div id="camFallback">
           <div style="font-size:34px; margin-bottom:10px;">📷</div>
-          <div class="serif" style="font-size:22px; margin-bottom:6px;">Zapni živý fotoaparát</div>
-          <p style="font-size:12.5px; color:#C4B9A8; max-width:250px; margin:0 0 16px;">Povol přístup ke kameře, aby se 3D figurína promítla přímo do reálného záběru.</p>
+          <div class="serif" style="font-size:24px; margin-bottom:6px;">Zapni živý fotoaparát</div>
+          <p style="font-size:12.5px; color:var(--text-muted); max-width:250px; margin:0 0 16px;">Povol přístup ke kameře, aby se 3D figurína promítla přímo do reálného záběru.</p>
           <button class="btn-primary" style="width:auto; padding:12px 22px;" onclick="startCamera()">Povolit fotoaparát</button>
         </div>
 
         <div class="cam-hud-bottom">
           <div class="mode-switch">
-            <button class="mode-btn active" data-guide="ghost" onclick="setGuideMode('ghost', this)">Figurína</button>
+            <button class="mode-btn active" data-guide="ghost" onclick="setGuideMode('ghost', this)">Postava</button>
             <button class="mode-btn" data-guide="outline" onclick="setGuideMode('outline', this)">Obrys</button>
             <button class="mode-btn" data-guide="off" onclick="setGuideMode('off', this)">Vypnout</button>
           </div>
@@ -906,17 +903,17 @@
       </div>
     </div>
 
-    <!-- Screen Light Color Selector (Lights up your face) -->
+    <!-- Screen Light Color Selector -->
     <div class="light-bar">
       <span class="light-label">Světlo:</span>
       <button class="color-dot off-dot active" title="Bez světla" onclick="setScreenLight('none', '', this)">✕</button>
-      <button class="color-dot" style="background:#FF3B5C;" title="Červené světlo" onclick="setScreenLight('#FF3B5C', 'rgba(255,59,92,0.55)', this)"></button>
-      <button class="color-dot" style="background:#FFD60A;" title="Žluté světlo" onclick="setScreenLight('#FFD60A', 'rgba(255,214,10,0.55)', this)"></button>
-      <button class="color-dot" style="background:#FF8533;" title="Golden Hour oranžová" onclick="setScreenLight('#FF8533', 'rgba(255,133,51,0.55)', this)"></button>
-      <button class="color-dot" style="background:#FF5EBA;" title="Růžové světlo" onclick="setScreenLight('#FF5EBA', 'rgba(255,94,186,0.55)', this)"></button>
-      <button class="color-dot" style="background:#9D6BFF;" title="Fialové světlo" onclick="setScreenLight('#9D6BFF', 'rgba(157,107,255,0.55)', this)"></button>
-      <button class="color-dot" style="background:#38D9F5;" title="Tyrkysové světlo" onclick="setScreenLight('#38D9F5', 'rgba(56,217,245,0.55)', this)"></button>
-      <button class="color-dot" style="background:#FFF6E5;" title="Teplá bílá" onclick="setScreenLight('#FFF6E5', 'rgba(255,246,229,0.7)', this)"></button>
+      <button class="color-dot" style="background:#FF3B5C;" title="Červené světlo" onclick="setScreenLight('#FF3B5C', 'rgba(255,59,92,0.6)', this)"></button>
+      <button class="color-dot" style="background:#FFD60A;" title="Žluté světlo" onclick="setScreenLight('#FFD60A', 'rgba(255,214,10,0.6)', this)"></button>
+      <button class="color-dot" style="background:#E8835C;" title="Golden Hour oranžová" onclick="setScreenLight('#E8835C', 'rgba(232,131,92,0.6)', this)"></button>
+      <button class="color-dot" style="background:#FF5EBA;" title="Růžové světlo" onclick="setScreenLight('#FF5EBA', 'rgba(255,94,186,0.6)', this)"></button>
+      <button class="color-dot" style="background:#9D6BFF;" title="Fialové světlo" onclick="setScreenLight('#9D6BFF', 'rgba(157,107,255,0.6)', this)"></button>
+      <button class="color-dot" style="background:#38D9F5;" title="Tyrkysové světlo" onclick="setScreenLight('#38D9F5', 'rgba(56,217,245,0.6)', this)"></button>
+      <button class="color-dot" style="background:#FFF6E5;" title="Teplá bílá" onclick="setScreenLight('#FFF6E5', 'rgba(255,246,229,0.75)', this)"></button>
     </div>
 
     <!-- Shutter & Flip Camera -->
@@ -941,8 +938,8 @@
       <div class="profile-top">
         <div class="avatar-circle" id="profileInitial">P</div>
         <div>
-          <div class="serif" style="font-size:24px; font-weight:700;" id="profileNameDisplay">Tvůj profil</div>
-          <div style="font-size:12px; color:var(--text-muted); margin-bottom:6px;">Collecting moments ✨ · Shot with Prima</div>
+          <div class="serif" style="font-size:26px;" id="profileNameDisplay">Tvůj profil</div>
+          <div style="font-size:12px; color:var(--text-muted); margin-bottom:6px;">Collecting moments ✨ · Shot with Pózovač</div>
           <div class="stats-row">
             <div><span class="stat-num" id="statShots">0</span><span class="stat-lbl">snímků</span></div>
             <div><span class="stat-num" id="statFavs">0</span><span class="stat-lbl">oblíbených</span></div>
@@ -952,7 +949,7 @@
       <button class="chip" style="font-size:11.5px; padding:6px 12px;" onclick="editNamePrompt()">✎ Změnit jméno</button>
     </div>
 
-    <h3 class="serif" style="font-size:21px; margin:4px 0 6px;">Tvůj feed (klepni pro otevření & stažení)</h3>
+    <h3 class="serif" style="font-size:23px; margin:4px 0 6px;">Tvůj feed (klepni pro otevření & stažení)</h3>
     <div class="feed-grid" id="feedGrid"></div>
     <p id="emptyFeedMsg" style="font-size:13px; color:var(--text-muted); text-align:center; padding:24px 0;">Zatím žádné vyfocené snímky. Otevři Kameru a vyfoť první pózu!</p>
   </section>
@@ -977,19 +974,19 @@
   <div id="poseModal" class="modal hidden">
     <div class="modal-head">
       <button class="icon-circle" onclick="closeModal('poseModal')">✕</button>
-      <span class="serif" style="font-size:19px;">Detail pózy</span>
+      <span class="serif" style="font-size:21px;">Detail pózy</span>
       <button class="icon-circle" id="modalFavBtn" onclick="toggleModalFav()">♡</button>
     </div>
 
-    <div id="modalPreviewBox" style="height:240px; background:var(--bg-soft); border-radius:22px; display:flex; align-items:center; justify-content:center; margin-bottom:14px;"></div>
+    <div id="modalPreviewBox" style="height:240px; background:linear-gradient(180deg, #2A2136 0%, #583546 58%, #C46F4E 100%); border-radius:22px; display:flex; align-items:center; justify-content:center; margin-bottom:14px; border:1px solid var(--border);"></div>
 
     <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:6px;" id="modalTags"></div>
-    <h2 class="serif" style="font-size:30px; margin:0 0 10px;" id="modalPoseTitle">Název pózy</h2>
+    <h2 class="serif" style="font-size:32px; margin:0 0 10px;" id="modalPoseTitle">Název pózy</h2>
 
     <div id="modalSteps" style="display:flex; flex-direction:column; gap:8px; font-size:13.5px;"></div>
 
     <div class="photographer-box">
-      <div class="serif" style="font-size:19px;">Pro <em>fotografa</em></div>
+      <div class="serif" style="font-size:21px;">Pro <em>fotografa</em></div>
       <div style="font-size:12px; color:var(--text-muted); margin-top:2px;" id="modalPgTip">Telefon drž ve výšce hrudníku, srovnej horizont.</div>
       <div class="pg-grid">
         <div><span style="color:var(--text-muted); display:block;">Objektiv</span><strong id="modalLens">1x</strong></div>
@@ -1005,15 +1002,15 @@
   <div id="photoModal" class="modal hidden">
     <div class="modal-head">
       <button class="icon-circle" onclick="closeModal('photoModal')">✕</button>
-      <span class="serif" style="font-size:19px;">Tvůj snímek</span>
-      <button class="icon-circle" style="color:#C93B3B;" onclick="deleteCurrentPhoto()">🗑</button>
+      <span class="serif" style="font-size:21px;">Tvůj snímek</span>
+      <button class="icon-circle" style="color:#FF5E5E;" onclick="deleteCurrentPhoto()">🗑</button>
     </div>
 
-    <h2 class="serif" style="font-size:28px; margin:0 0 4px; text-align:center;">Dolaď <em>atmosféru.</em></h2>
+    <h2 class="serif" style="font-size:30px; margin:0 0 4px; text-align:center;">Dolaď <em>atmosféru.</em></h2>
     <p style="font-size:12.5px; color:var(--text-muted); text-align:center; margin:0 0 12px;">Vyber filtr a ulož fotku přímo do telefonu.</p>
 
-    <div style="flex:1; min-height:260px; display:flex; align-items:center; justify-content:center; background:var(--bg-soft); border-radius:22px; overflow:hidden; padding:8px;">
-      <img id="previewShotImg" style="max-width:100%; max-height:100%; border-radius:16px; object-fit:contain; box-shadow:var(--shadow);" />
+    <div style="flex:1; min-height:260px; display:flex; align-items:center; justify-content:center; background:var(--bg-card); border-radius:22px; overflow:hidden; padding:8px; border:1px solid var(--border);">
+      <img id="previewShotImg" style="max-width:100%; max-height:100%; border-radius:16px; object-fit:contain;" />
     </div>
 
     <div class="look-strip" id="lookStrip">
@@ -1031,7 +1028,6 @@
 </div>
 
 <script>
-  // --- POSE DATABASE (Rich Romantic Couple Poses + Solo/Friends) ---
   const POSES = [
     {
       id: 'hug-back',
@@ -1067,7 +1063,7 @@
     },
     {
       id: 'street-lean',
-      title: 'Opření na ulici s pokrčeným kolenem',
+      title: 'Opření na ulici s kolenem',
       cat: 'Romantika & Pár',
       type: 'couple',
       lens: '1x',
@@ -1179,7 +1175,7 @@
     },
     {
       id: 'car-selfie',
-      title: 'Večerní selfie se světlem displeje',
+      title: 'Večerní selfie se světlem',
       cat: 'Večer & Selfie',
       type: 'solo',
       lens: '1x',
@@ -1195,13 +1191,12 @@
     }
   ];
 
-  // --- STATE ---
   let state = {
     userName: localStorage.getItem('prima_userName') || '',
     obDone: localStorage.getItem('prima_obDone') === '1',
     selectedPoseId: 'hug-back',
-    guideMode: 'ghost', // ghost | outline | off
-    facingMode: 'environment', // environment | user
+    guideMode: 'ghost',
+    facingMode: 'environment',
     timerSec: 0,
     lightColor: 'none',
     stream: null,
@@ -1211,79 +1206,62 @@
     activeFilter: 'none'
   };
 
-  // --- SCULPTED MANNEQUIN SVG GENERATOR (No stickmen!) ---
+  // --- RELIABLE SCULPTED MANNEQUIN SVG (Solid colors, zero duplicate IDs!) ---
   function getMannequinSVG(variant, mode = 'sculpture') {
     const isOutline = mode === 'outline';
     const isGhost = mode === 'ghost';
 
-    const fillMain = isOutline ? 'none' : (isGhost ? 'rgba(247, 241, 230, 0.56)' : 'url(#plasterGrad)');
-    const fillShade = isOutline ? 'none' : (isGhost ? 'rgba(220, 208, 188, 0.52)' : 'url(#plasterShade)');
-    const stroke = isOutline ? 'rgba(255,255,255,0.92)' : (isGhost ? 'rgba(255,255,255,0.65)' : '#D6CBB8');
-    const sw = isOutline ? '2.2' : '1.2';
+    // Warm ivory/sand plaster tones that pop against the dark slate & sunset card background
+    const bodyLight = isOutline ? 'none' : (isGhost ? 'rgba(245, 232, 218, 0.48)' : '#EFE2D2');
+    const bodyMid   = isOutline ? 'none' : (isGhost ? 'rgba(222, 198, 176, 0.46)' : '#DFCBB7');
+    const bodyDark  = isOutline ? 'none' : (isGhost ? 'rgba(196, 168, 146, 0.46)' : '#C8B09A');
+    const stroke    = isOutline ? '#E8835C' : (isGhost ? 'rgba(255, 245, 235, 0.8)' : 'rgba(255, 250, 244, 0.45)');
+    const sw        = isOutline ? '2.4' : '1.1';
 
-    const defs = `
-      <defs>
-        <linearGradient id="plasterGrad" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#FAF6EE"/>
-          <stop offset="55%" stop-color="#EAE1D0"/>
-          <stop offset="100%" stop-color="#D5C8B2"/>
-        </linearGradient>
-        <linearGradient id="plasterShade" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#EFE7D8"/>
-          <stop offset="100%" stop-color="#C9BBA3"/>
-        </linearGradient>
-        <filter id="softDrop" x="-10%" y="-10%" width="120%" height="120%">
-          <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#1E1A17" flood-opacity="0.14"/>
-        </filter>
-      </defs>
-    `;
-
-    // Sculpted anatomical female figure path
     const womanFigure = (tx, ty, scale = 1, tilt = 0, armPose = 'hip') => `
-      <g transform="translate(${tx},${ty}) scale(${scale}) rotate(${tilt})" filter="${isGhost || isOutline ? '' : 'url(#softDrop)'}">
-        <!-- Hair back -->
-        <path d="M-18,-72 C-24,-55 -25,-28 -20,-10 C-12,-6 12,-6 20,-10 C25,-28 24,-55 18,-72 Z" fill="${fillShade}" stroke="${stroke}" stroke-width="${sw}"/>
+      <g transform="translate(${tx},${ty}) scale(${scale}) rotate(${tilt})">
+        <!-- Back Hair -->
+        <path d="M-17,-72 C-23,-54 -24,-26 -19,-8 C-11,-4 11,-4 19,-8 C24,-26 23,-54 17,-72 Z" fill="${bodyDark}" stroke="${stroke}" stroke-width="${sw}"/>
         <!-- Legs -->
-        <path d="M-15,18 C-17,48 -16,78 -13,108 L-4,108 C-2,78 -1,48 0,24 C2,48 4,78 7,108 L16,108 C18,78 17,48 15,18 Z" fill="${fillMain}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round"/>
-        <!-- Torso & Waist -->
-        <path d="M-17,-46 C-19,-32 -13,-18 -12,-6 C-12,4 -17,12 -16,20 L16,20 C17,12 12,4 12,-6 C13,-18 19,-32 17,-46 C10,-50 -10,-50 -17,-46 Z" fill="${fillMain}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round"/>
+        <path d="M-15,18 C-17,48 -16,78 -13,108 L-4,108 C-2,78 -1,48 0,24 C2,48 4,78 7,108 L16,108 C18,78 17,48 15,18 Z" fill="${bodyLight}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round"/>
+        <!-- Sculpted Torso -->
+        <path d="M-17,-46 C-19,-32 -13,-18 -12,-6 C-12,4 -17,12 -16,20 L16,20 C17,12 12,4 12,-6 C13,-18 19,-32 17,-46 C10,-50 -10,-50 -17,-46 Z" fill="${bodyLight}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round"/>
         <!-- Arms -->
         ${armPose === 'hug'
-          ? `<path d="M-17,-45 C-28,-32 -26,-12 -10,-6 L-8,-13 C-18,-18 -19,-30 -12,-40 Z" fill="${fillMain}" stroke="${stroke}" stroke-width="${sw}"/>
-             <path d="M17,-45 C26,-34 24,-16 12,-8 L9,-15 C17,-21 18,-31 12,-40 Z" fill="${fillMain}" stroke="${stroke}" stroke-width="${sw}"/>`
+          ? `<path d="M-17,-45 C-28,-32 -26,-12 -10,-6 L-8,-13 C-18,-18 -19,-30 -12,-40 Z" fill="${bodyMid}" stroke="${stroke}" stroke-width="${sw}"/>
+             <path d="M17,-45 C26,-34 24,-16 12,-8 L9,-15 C17,-21 18,-31 12,-40 Z" fill="${bodyMid}" stroke="${stroke}" stroke-width="${sw}"/>`
           : armPose === 'reach'
-          ? `<path d="M-17,-45 C-32,-52 -42,-40 -48,-24 L-41,-21 C-36,-33 -28,-41 -14,-38 Z" fill="${fillMain}" stroke="${stroke}" stroke-width="${sw}"/>
-             <path d="M17,-45 C26,-62 18,-74 4,-74 L3,-67 C13,-67 18,-58 12,-42 Z" fill="${fillMain}" stroke="${stroke}" stroke-width="${sw}"/>`
-          : `<path d="M-17,-45 C-28,-30 -28,-14 -15,-4 L-12,-10 C-21,-17 -20,-29 -12,-40 Z" fill="${fillMain}" stroke="${stroke}" stroke-width="${sw}"/>
-             <path d="M17,-45 C26,-32 24,-14 14,-5 L11,-11 C18,-18 19,-29 12,-40 Z" fill="${fillMain}" stroke="${stroke}" stroke-width="${sw}"/>`
+          ? `<path d="M-17,-45 C-32,-52 -42,-40 -48,-24 L-41,-21 C-36,-33 -28,-41 -14,-38 Z" fill="${bodyMid}" stroke="${stroke}" stroke-width="${sw}"/>
+             <path d="M17,-45 C26,-62 18,-74 4,-74 L3,-67 C13,-67 18,-58 12,-42 Z" fill="${bodyMid}" stroke="${stroke}" stroke-width="${sw}"/>`
+          : `<path d="M-17,-45 C-28,-30 -28,-14 -15,-4 L-12,-10 C-21,-17 -20,-29 -12,-40 Z" fill="${bodyMid}" stroke="${stroke}" stroke-width="${sw}"/>
+             <path d="M17,-45 C26,-32 24,-14 14,-5 L11,-11 C18,-18 19,-29 12,-40 Z" fill="${bodyMid}" stroke="${stroke}" stroke-width="${sw}"/>`
         }
-        <!-- Neck & Sculpted Head -->
-        <rect x="-5" y="-56" width="10" height="11" rx="4" fill="${fillShade}" stroke="${stroke}" stroke-width="${sw}"/>
-        <ellipse cx="0" cy="-68" rx="13" ry="16" fill="${fillMain}" stroke="${stroke}" stroke-width="${sw}"/>
-        <!-- Hair front wave -->
-        <path d="M-13,-71 C-12,-85 12,-85 13,-71 C14,-60 17,-48 15,-36 C12,-46 11,-58 8,-66 C2,-70 -2,-70 -8,-66 C-11,-58 -12,-46 -15,-36 C-17,-48 -14,-60 -13,-71 Z" fill="${fillShade}" stroke="${stroke}" stroke-width="${sw}"/>
+        <!-- Neck & Head -->
+        <rect x="-5" y="-56" width="10" height="11" rx="4" fill="${bodyMid}" stroke="${stroke}" stroke-width="${sw}"/>
+        <ellipse cx="0" cy="-68" rx="13" ry="16" fill="${bodyLight}" stroke="${stroke}" stroke-width="${sw}"/>
+        <!-- Hair Frame -->
+        <path d="M-13,-71 C-12,-85 12,-85 13,-71 C14,-60 17,-48 15,-36 C12,-46 11,-58 8,-66 C2,-70 -2,-70 -8,-66 C-11,-58 -12,-46 -15,-36 C-17,-48 -14,-60 -13,-71 Z" fill="${bodyMid}" stroke="${stroke}" stroke-width="${sw}"/>
       </g>
     `;
 
-    // Sculpted anatomical male figure path
     const manFigure = (tx, ty, scale = 1, tilt = 0, armPose = 'wrap') => `
-      <g transform="translate(${tx},${ty}) scale(${scale}) rotate(${tilt})" filter="${isGhost || isOutline ? '' : 'url(#softDrop)'}">
+      <g transform="translate(${tx},${ty}) scale(${scale}) rotate(${tilt})">
         <!-- Legs -->
-        <path d="M-18,16 C-20,50 -19,84 -16,118 L-5,118 C-3,84 -2,50 0,24 C2,50 3,84 5,118 L16,118 C19,84 20,50 18,16 Z" fill="${fillShade}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round"/>
-        <!-- Broad Torso -->
-        <path d="M-23,-52 C-24,-32 -19,-12 -17,18 L17,18 C19,-12 24,-32 23,-52 C12,-57 -12,-57 -23,-52 Z" fill="${fillShade}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round"/>
+        <path d="M-18,16 C-20,50 -19,84 -16,118 L-5,118 C-3,84 -2,50 0,24 C2,50 3,84 5,118 L16,118 C19,84 20,50 18,16 Z" fill="${bodyMid}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round"/>
+        <!-- Torso -->
+        <path d="M-23,-52 C-24,-32 -19,-12 -17,18 L17,18 C19,-12 24,-32 23,-52 C12,-57 -12,-57 -23,-52 Z" fill="${bodyMid}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round"/>
         <!-- Arms -->
         ${armPose === 'wrap'
-          ? `<path d="M-23,-50 C-33,-30 -28,-8 -6,-2 L-4,-10 C-20,-15 -23,-30 -16,-45 Z" fill="${fillMain}" stroke="${stroke}" stroke-width="${sw}"/>
-             <path d="M23,-50 C31,-32 28,-12 14,-4 L11,-11 C21,-18 22,-31 16,-45 Z" fill="${fillMain}" stroke="${stroke}" stroke-width="${sw}"/>`
-          : `<path d="M-23,-50 C-32,-32 -30,-10 -22,6 L-15,3 C-21,-11 -22,-30 -16,-45 Z" fill="${fillMain}" stroke="${stroke}" stroke-width="${sw}"/>
-             <path d="M23,-50 C32,-32 30,-10 22,6 L15,3 C21,-11 22,-30 16,-45 Z" fill="${fillMain}" stroke="${stroke}" stroke-width="${sw}"/>`
+          ? `<path d="M-23,-50 C-33,-30 -28,-8 -6,-2 L-4,-10 C-20,-15 -23,-30 -16,-45 Z" fill="${bodyLight}" stroke="${stroke}" stroke-width="${sw}"/>
+             <path d="M23,-50 C31,-32 28,-12 14,-4 L11,-11 C21,-18 22,-31 16,-45 Z" fill="${bodyLight}" stroke="${stroke}" stroke-width="${sw}"/>`
+          : `<path d="M-23,-50 C-32,-32 -30,-10 -22,6 L-15,3 C-21,-11 -22,-30 -16,-45 Z" fill="${bodyLight}" stroke="${stroke}" stroke-width="${sw}"/>
+             <path d="M23,-50 C32,-32 30,-10 22,6 L15,3 C21,-11 22,-30 16,-45 Z" fill="${bodyLight}" stroke="${stroke}" stroke-width="${sw}"/>`
         }
         <!-- Neck & Head -->
-        <rect x="-6" y="-63" width="12" height="12" rx="4" fill="${fillShade}" stroke="${stroke}" stroke-width="${sw}"/>
-        <ellipse cx="0" cy="-76" rx="14" ry="17" fill="${fillMain}" stroke="${stroke}" stroke-width="${sw}"/>
-        <!-- Sculpted Hair -->
-        <path d="M-14,-79 C-15,-94 15,-94 14,-79 C12,-85 -12,-85 -14,-79 Z" fill="${fillShade}" stroke="${stroke}" stroke-width="${sw}"/>
+        <rect x="-6" y="-63" width="12" height="12" rx="4" fill="${bodyDark}" stroke="${stroke}" stroke-width="${sw}"/>
+        <ellipse cx="0" cy="-76" rx="14" ry="17" fill="${bodyLight}" stroke="${stroke}" stroke-width="${sw}"/>
+        <!-- Hair -->
+        <path d="M-14,-79 C-15,-94 15,-94 14,-79 C12,-85 -12,-85 -14,-79 Z" fill="${bodyDark}" stroke="${stroke}" stroke-width="${sw}"/>
       </g>
     `;
 
@@ -1306,10 +1284,9 @@
       inner = womanFigure(100, 134, 0.98, 2, 'hip');
     }
 
-    return `<svg viewBox="0 0 200 260" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">${defs}${inner}</svg>`;
+    return `<svg viewBox="0 0 200 260" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`;
   }
 
-  // --- INITIALIZATION ---
   function init() {
     document.getElementById('obHeroMannequin').innerHTML = getMannequinSVG('coupleHug', 'sculpture');
     applyUserNameUI();
@@ -1404,7 +1381,7 @@
 
     if (tab === 'camera') {
       startCamera();
-      drawCameraOverlay();
+      renderCameraGuide();
     } else {
       stopCamera();
     }
@@ -1474,8 +1451,8 @@
     `;
 
     document.getElementById('modalSteps').innerHTML = p.steps.map((s, i) => `
-      <div style="display:flex; gap:10px; align-items:flex-start; background:#FFF; padding:10px 12px; border-radius:14px; border:1px solid var(--border);">
-        <span style="background:var(--dark); color:#FFF; width:20px; height:20px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:700; flex-shrink:0;">${i + 1}</span>
+      <div style="display:flex; gap:10px; align-items:flex-start; background:var(--bg-card); padding:10px 12px; border-radius:14px; border:1px solid var(--border);">
+        <span style="background:var(--accent); color:#121116; width:20px; height:20px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:700; flex-shrink:0;">${i + 1}</span>
         <span>${s}</span>
       </div>
     `).join('');
@@ -1505,6 +1482,7 @@
     const video = document.getElementById('camVideo');
     const fallback = document.getElementById('camFallback');
     updateActivePoseHUD();
+    renderCameraGuide();
 
     try {
       if (state.stream) {
@@ -1526,7 +1504,6 @@
       fallback.classList.add('hidden');
     } catch (err) {
       fallback.classList.remove('hidden');
-      showToast('Povol přístup ke kameře v prohlížeči');
     }
   }
 
@@ -1548,12 +1525,12 @@
     const next = POSES[(idx + 1) % POSES.length];
     state.selectedPoseId = next.id;
     updateActivePoseHUD();
-    drawCameraOverlay();
+    renderCameraGuide();
   }
 
   function updateActivePoseHUD() {
     const p = POSES.find(x => x.id === state.selectedPoseId) || POSES[0];
-    document.getElementById('activePosePill').textContent = `Pose: ${p.title.slice(0, 16)}… ▾`;
+    document.getElementById('activePosePill').textContent = `Pose: ${p.title.slice(0, 15)}… ▾`;
     document.getElementById('hudTitle').textContent = p.title;
     document.getElementById('hudTip').textContent = p.tip;
     document.getElementById('matchScore').textContent = 88 + (POSES.indexOf(p) % 10);
@@ -1563,34 +1540,19 @@
     state.guideMode = mode;
     document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
-    drawCameraOverlay();
+    renderCameraGuide();
   }
 
-  function drawCameraOverlay() {
-    const canvas = document.getElementById('poseOverlayCanvas');
-    const vf = document.getElementById('viewfinder');
-    canvas.width = vf.clientWidth || 340;
-    canvas.height = vf.clientHeight || 460;
-    const ctx = canvas.getContext('2d');
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-    if (state.guideMode === 'off') return;
-
+  function renderCameraGuide() {
+    const layer = document.getElementById('poseGuideLayer');
+    if (state.guideMode === 'off') {
+      layer.innerHTML = '';
+      return;
+    }
     const p = POSES.find(x => x.id === state.selectedPoseId) || POSES[0];
-    const svgStr = getMannequinSVG(p.mannequin, state.guideMode);
-    const img = new Image();
-    const blob = new Blob([svgStr], { type: 'image/svg+xml;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    img.onload = () => {
-      const h = canvas.height * 0.78;
-      const w = h * (200 / 260);
-      ctx.drawImage(img, (canvas.width - w) / 2, canvas.height - h - 28, w, h);
-      URL.revokeObjectURL(url);
-    };
-    img.src = url;
+    layer.innerHTML = getMannequinSVG(p.mannequin, state.guideMode);
   }
 
-  // Screen Light (Ring light border + subtle colored light glow on face)
   function setScreenLight(hex, glow, dotEl) {
     state.lightColor = hex;
     document.querySelectorAll('.color-dot').forEach(d => d.classList.remove('active'));
@@ -1656,15 +1618,13 @@
       ctx.drawImage(video, 0, 0, w, h);
       ctx.restore();
     } else {
-      // Fallback gradient if camera wasn't allowed
       const g = ctx.createLinearGradient(0, 0, 0, h);
-      g.addColorStop(0, '#E8DFD1');
-      g.addColorStop(1, '#C5B69E');
+      g.addColorStop(0, '#2A2136');
+      g.addColorStop(1, '#C46F4E');
       ctx.fillStyle = g;
       ctx.fillRect(0, 0, w, h);
     }
 
-    // Apply natural colored screen light cast onto the photo if active
     if (state.lightColor && state.lightColor !== 'none') {
       ctx.save();
       const grad = ctx.createRadialGradient(w * 0.5, h * 0.42, w * 0.08, w * 0.5, h * 0.5, w * 0.78);
@@ -1675,7 +1635,6 @@
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, w, h);
 
-      // Subtle rim glow from screen edge
       ctx.globalCompositeOperation = 'screen';
       ctx.globalAlpha = 0.16;
       ctx.fillStyle = state.lightColor;
@@ -1700,7 +1659,6 @@
     showToast('Snímek vyfocen!');
   }
 
-  // --- PHOTO VIEW, FILTER & REAL iOS DOWNLOAD/SHARE ---
   function openLastPhoto() {
     if (!state.photos.length) {
       showToast('Zatím nemáš žádnou vyfocenou fotku');
@@ -1742,7 +1700,6 @@
     const item = state.photos[state.activePhotoIdx];
     if (!item) return;
 
-    // Render filtered image onto canvas for export
     const img = new Image();
     img.src = item.dataUrl;
     await new Promise(r => img.onload = r);
@@ -1756,14 +1713,13 @@
 
     canvas.toBlob(async (blob) => {
       if (!blob) return;
-      const file = new File([blob], `prima-${Date.now()}.jpg`, { type: 'image/jpeg' });
+      const file = new File([blob], `pozovac-${Date.now()}.jpg`, { type: 'image/jpeg' });
 
-      // 1. Native iOS Share Sheet ("Uložit obrázek" přímo do Fotek na iPhonu)
       if (navigator.canShare && navigator.canShare({ files: [file] })) {
         try {
           await navigator.share({
             files: [file],
-            title: 'Fotka z Prima'
+            title: 'Fotka z Pózovače'
           });
           showToast('Hotovo!');
           return;
@@ -1772,11 +1728,10 @@
         }
       }
 
-      // 2. Fallback direct download link
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `prima-${Date.now()}.jpg`;
+      a.download = `pozovac-${Date.now()}.jpg`;
       document.body.appendChild(a);
       a.click();
       a.remove();
@@ -1794,7 +1749,6 @@
     showToast('Snímek smazán');
   }
 
-  // --- FEED & STATS ---
   function updateStats() {
     document.getElementById('statShots').textContent = state.photos.length;
     document.getElementById('statFavs').textContent = state.favs.length;
@@ -1822,12 +1776,6 @@
       </div>
     `).join('');
   }
-
-  window.addEventListener('resize', () => {
-    if (document.getElementById('view-camera').classList.contains('active')) {
-      drawCameraOverlay();
-    }
-  });
 
   init();
 </script>
