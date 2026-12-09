@@ -120,6 +120,12 @@
     }
     .notif-badge.show { display: flex; }
 
+    .pose-of-day {
+      background: linear-gradient(135deg, rgba(232,131,92,0.18) 0%, rgba(42,33,54,0.92) 100%);
+      border: 1px solid rgba(232,131,92,0.35); border-radius: 18px; padding: 11px 14px;
+      margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; gap: 10px; cursor: pointer;
+    }
+
     .search-wrap { position: relative; margin-bottom: 10px; }
     .search-input {
       width: 100%; background: var(--bg-card); border: 1px solid var(--border); border-radius: 99px;
@@ -164,7 +170,7 @@
     #ringLightWrapper {
       position: relative; width: 100%; height: 100%; padding: 0;
       transition: padding 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
-      background: #000;
+      background: #000; display: flex; align-items: center; justify-content: center;
     }
     #ringLightWrapper.lit {
       padding: calc(10px + env(safe-area-inset-top)) 10px calc(76px + env(safe-area-inset-bottom));
@@ -173,8 +179,10 @@
 
     #viewfinder {
       position: relative; width: 100%; height: 100%; border-radius: 0; overflow: hidden;
-      background: #0A090D; transition: border-radius 0.25s ease; touch-action: none;
+      background: #0A090D; transition: border-radius 0.25s ease, width 0.2s ease, height 0.2s ease; touch-action: none;
     }
+    #viewfinder.ratio-45 { height: 78%; max-height: 540px; border-radius: 22px; }
+    #viewfinder.ratio-11 { width: 92%; height: 62%; max-height: 430px; border-radius: 22px; }
     #ringLightWrapper.lit #viewfinder { border-radius: 26px; }
 
     #camVideo {
@@ -212,10 +220,10 @@
 
     #poseGuideLayer {
       position: absolute; inset: 0; pointer-events: none; display: flex; align-items: center; justify-content: center;
-      padding: 86px 24px 205px; z-index: 4; transition: transform 0.2s ease;
+      padding: 86px 24px 215px; z-index: 4; transition: transform 0.2s ease, opacity 0.2s ease;
     }
     #poseGuideLayer img.custom-ref {
-      max-width: 82%; max-height: 82%; object-fit: contain; opacity: 0.48;
+      max-width: 82%; max-height: 82%; object-fit: contain;
       filter: drop-shadow(0 0 10px rgba(0,0,0,0.6)); border-radius: 16px;
     }
 
@@ -226,7 +234,7 @@
     .glass-pill {
       background: rgba(18, 17, 22, 0.72); backdrop-filter: blur(12px);
       border: 1px solid rgba(255,255,255,0.16); color: #fff; border-radius: 99px;
-      padding: 6px 10px; font-size: 11px; font-weight: 600; display: flex; align-items: center; gap: 4px; cursor: pointer;
+      padding: 6px 9px; font-size: 11px; font-weight: 600; display: flex; align-items: center; gap: 4px; cursor: pointer;
     }
     .glass-pill.active { border-color: var(--accent); color: var(--accent); }
 
@@ -241,36 +249,52 @@
 
     .cam-controls {
       position: absolute; bottom: calc(74px + env(safe-area-inset-bottom)); left: 0; right: 0; z-index: 15;
-      display: flex; flex-direction: column; align-items: center; gap: 7px; padding: 0 14px;
+      display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 0 12px;
       pointer-events: auto;
     }
+
+    .cam-mini-slider {
+      display: inline-flex; align-items: center; gap: 7px;
+      background: rgba(18, 17, 22, 0.72); backdrop-filter: blur(10px);
+      padding: 3px 10px; border-radius: 99px; border: 1px solid rgba(255,255,255,0.14);
+      font-size: 10px; font-weight: 600; color: rgba(255,255,255,0.85);
+    }
+    .cam-mini-slider input[type="range"] { width: 88px; accent-color: var(--accent); height: 14px; cursor: pointer; }
 
     .zoom-bar {
       display: inline-flex; align-items: center; gap: 4px;
       background: rgba(18, 17, 22, 0.78); backdrop-filter: blur(12px);
-      padding: 4px 6px; border-radius: 99px; border: 1px solid rgba(255,255,255,0.18);
+      padding: 3px 6px; border-radius: 99px; border: 1px solid rgba(255,255,255,0.18);
       box-shadow: 0 4px 16px rgba(0,0,0,0.45);
     }
     .zoom-btn {
-      min-width: 40px; height: 28px; border-radius: 99px; border: none; background: transparent;
-      color: #fff; font-size: 11.5px; font-weight: 700; cursor: pointer; padding: 0 8px;
+      min-width: 38px; height: 26px; border-radius: 99px; border: none; background: transparent;
+      color: #fff; font-size: 11px; font-weight: 700; cursor: pointer; padding: 0 7px;
       display: flex; align-items: center; justify-content: center;
     }
     .zoom-btn.active { background: var(--accent); color: #121116; }
 
     .light-strip {
-      display: inline-flex; align-items: center; gap: 7px; background: rgba(18, 17, 22, 0.72);
-      backdrop-filter: blur(12px); padding: 4px 10px; border-radius: 99px; border: 1px solid rgba(255,255,255,0.14);
+      display: inline-flex; align-items: center; gap: 6px; background: rgba(18, 17, 22, 0.75);
+      backdrop-filter: blur(12px); padding: 4px 9px; border-radius: 99px; border: 1px solid rgba(255,255,255,0.15);
+      max-width: 100%; overflow-x: auto;
     }
+    .light-strip::-webkit-scrollbar { display: none; }
     .color-dot {
       width: 18px; height: 18px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.35);
-      cursor: pointer; transition: transform 0.15s;
+      cursor: pointer; transition: transform 0.15s; flex-shrink: 0;
     }
     .color-dot.active { transform: scale(1.22); border-color: #fff; }
+    .more-colors-btn {
+      border: 1px solid rgba(255,255,255,0.25); background: rgba(255,255,255,0.12);
+      color: #fff; border-radius: 99px; padding: 2px 8px; font-size: 10.5px; font-weight: 700;
+      cursor: pointer; white-space: nowrap; flex-shrink: 0;
+    }
+    .more-colors-btn.active { border-color: var(--accent); color: var(--accent); }
 
     .shutter-row { width: 100%; display: flex; align-items: center; justify-content: space-around; margin: 1px 0; }
     .shutter-btn {
-      width: 62px; height: 62px; border-radius: 50%; background: transparent;
+      width: 60px; height: 60px; border-radius: 50%; background: transparent;
       border: 3.5px solid #fff; padding: 4px; cursor: pointer; transition: transform 0.12s;
     }
     .shutter-btn:active { transform: scale(0.92); }
@@ -285,6 +309,18 @@
       padding: 4px 10px; border-radius: 99px; cursor: pointer;
     }
     .mode-btn.active { background: var(--accent); color: #121116; }
+
+    /* --- COLOR PICKER GRID --- */
+    .color-palette-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 12px 0 18px;
+    }
+    .palette-swatch {
+      background: var(--bg-card); border: 1.5px solid var(--border); border-radius: 16px;
+      padding: 12px 8px; display: flex; flex-direction: column; align-items: center; gap: 6px;
+      cursor: pointer; color: var(--text-primary); font-size: 11px; font-weight: 600;
+    }
+    .palette-swatch.active { border-color: var(--accent); background: var(--accent-soft); }
+    .palette-circle { width: 28px; height: 28px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.3); }
 
     /* --- FRIENDS & CHAT --- */
     .id-banner {
@@ -308,6 +344,12 @@
     .friend-avatar img { width: 100%; height: 100%; object-fit: cover; }
     .online-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--green); display: inline-block; margin-right: 5px; }
 
+    .reaction-row { display: flex; gap: 6px; margin-top: 5px; }
+    .react-mini {
+      background: rgba(255,255,255,0.08); border: none; border-radius: 99px;
+      padding: 2px 7px; font-size: 11px; cursor: pointer; color: var(--text-primary);
+    }
+
     /* --- OWN IG PROFILE & GALLERY --- */
     .profile-card {
       background: var(--bg-card); border: 1px solid var(--border); border-radius: 22px;
@@ -327,6 +369,14 @@
     .stats-row { display: flex; gap: 18px; }
     .stat-num { font-size: 16px; font-weight: 700; display: block; }
     .stat-lbl { font-size: 11px; color: var(--text-muted); }
+
+    .badges-strip { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 10px; }
+    .badges-strip::-webkit-scrollbar { display: none; }
+    .badge-pill {
+      background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 99px;
+      padding: 5px 10px; font-size: 11px; font-weight: 600; white-space: nowrap; color: var(--text-muted);
+    }
+    .badge-pill.unlocked { border-color: var(--accent); color: var(--text-primary); background: var(--accent-soft); }
 
     .feed-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .feed-item {
@@ -362,15 +412,22 @@
       overflow-y: auto;
     }
     .modal.hidden { display: none; }
-    .modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; gap: 8px; }
+    .modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; gap: 8px; }
 
-    .look-strip { display: flex; gap: 8px; overflow-x: auto; padding: 10px 0; }
+    .look-strip { display: flex; gap: 7px; overflow-x: auto; padding: 8px 0; }
     .look-strip::-webkit-scrollbar { display: none; }
     .look-chip {
-      padding: 7px 13px; border-radius: 99px; background: var(--bg-card); border: 1px solid var(--border);
-      color: var(--text-primary); font-size: 12px; font-weight: 600; white-space: nowrap; cursor: pointer;
+      padding: 6px 12px; border-radius: 99px; background: var(--bg-card); border: 1px solid var(--border);
+      color: var(--text-primary); font-size: 11.5px; font-weight: 600; white-space: nowrap; cursor: pointer;
     }
     .look-chip.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+
+    .adjust-box {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 10px 12px; margin-bottom: 10px; display: flex; flex-direction: column; gap: 6px;
+    }
+    .adj-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 11.5px; color: var(--text-muted); }
+    .adj-row input[type="range"] { flex: 1; accent-color: var(--accent); cursor: pointer; }
 
     .chat-messages {
       flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 8px;
@@ -480,6 +537,14 @@
       </div>
     </div>
 
+    <div class="pose-of-day" id="poseOfDayBanner" onclick="openPoseOfDay()">
+      <div>
+        <div style="font-size:10px; font-weight:700; color:var(--accent); text-transform:uppercase; letter-spacing:0.6px;">✨ Póza dne</div>
+        <div style="font-size:13px; font-weight:700;" id="podTitle">Načítání...</div>
+      </div>
+      <span class="btn-secondary" style="padding:6px 11px; font-size:11px;">Vyfotit →</span>
+    </div>
+
     <div class="search-wrap">
       <span class="search-icon">🔍</span>
       <input type="text" id="poseSearchInput" class="search-input" placeholder="Hledej pózu (např. auto, zrcadlo, západ, kavárna)..." oninput="filterPoses()" />
@@ -487,6 +552,7 @@
 
     <div class="chips-row" id="categoryChips">
       <button type="button" class="chip active" data-filter="all">Vše (100)</button>
+      <button type="button" class="chip" data-filter="favs">❤️ Oblíbené</button>
       <button type="button" class="chip" data-filter="Pár">Pár (25)</button>
       <button type="button" class="chip" data-filter="Kluk">Kluk (25)</button>
       <button type="button" class="chip" data-filter="Holka">Holka (25)</button>
@@ -523,10 +589,11 @@
 
         <div class="cam-top-bar">
           <button type="button" class="glass-pill" id="activePosePill" onclick="cyclePose()">#1 Póza ▾</button>
-          <div style="display:flex; gap:5px;">
+          <div style="display:flex; gap:4px;">
+            <button type="button" class="glass-pill" id="ratioPill" onclick="cycleAspectRatio()" title="Poměr stran">9:16</button>
             <button type="button" class="glass-pill" id="gridPill" onclick="toggleGrid()" title="Mřížka a vodováha">⊞</button>
             <button type="button" class="glass-pill active" id="voicePill" onclick="toggleVoiceCoach()" title="Hlasový kouč">🔊</button>
-            <button type="button" class="glass-pill" id="burstPill" onclick="toggleBurst()" title="3 snímky za sebou">⚡ 1x</button>
+            <button type="button" class="glass-pill" id="burstPill" onclick="toggleBurst()" title="Série nebo interval">⚡ 1x</button>
             <button type="button" class="glass-pill" id="timerPill" onclick="toggleTimer()">⏱ 0s</button>
           </div>
         </div>
@@ -540,19 +607,26 @@
         </div>
 
         <div class="cam-controls">
+          <div class="cam-mini-slider">
+            <span>Šablona</span>
+            <input type="range" id="guideOpacitySlider" min="15" max="100" value="75" oninput="setGuideOpacity(this.value)" />
+            <span id="guideOpacityVal">75%</span>
+          </div>
+
           <div class="zoom-bar" id="zoomBar">
             <button type="button" class="zoom-btn" data-zoom="0.5" onclick="setZoomLevel(0.5)">0.5x</button>
             <button type="button" class="zoom-btn active" data-zoom="1" onclick="setZoomLevel(1)">1x</button>
             <button type="button" class="zoom-btn" data-zoom="2" onclick="setZoomLevel(2)">2x</button>
           </div>
 
-          <div class="light-strip">
-            <span style="font-size:10px; font-weight:700; color:var(--text-muted); margin-right:2px;">SVĚTLO</span>
-            <div class="color-dot active" style="background:#2A2832;" onclick="setScreenLight('none', '', this)" title="Vypnuto"></div>
-            <div class="color-dot" style="background:#FFF4E4;" onclick="setScreenLight('#FFF4E4', 'rgba(255,244,228,0.9)', this)" title="Teplá bílá"></div>
-            <div class="color-dot" style="background:#FFAD7A;" onclick="setScreenLight('#FFAD7A', 'rgba(255,173,122,0.9)', this)" title="Golden Hour"></div>
-            <div class="color-dot" style="background:#FF94C2;" onclick="setScreenLight('#FF94C2', 'rgba(255,148,194,0.9)', this)" title="Růžová"></div>
-            <div class="color-dot" style="background:#8AE2FF;" onclick="setScreenLight('#8AE2FF', 'rgba(138,226,255,0.9)', this)" title="Studená"></div>
+          <div class="light-strip" id="quickLightStrip">
+            <span style="font-size:10px; font-weight:700; color:var(--text-muted);">SVĚTLO</span>
+            <div class="color-dot active" data-color="none" style="background:#2A2832;" onclick="setScreenLight('none', '', 'Vypnuto', this)" title="Vypnuto"></div>
+            <div class="color-dot" data-color="#FFF4E4" style="background:#FFF4E4;" onclick="setScreenLight('#FFF4E4', 'rgba(255,244,228,0.9)', 'Teplá bílá', this)" title="Teplá bílá"></div>
+            <div class="color-dot" data-color="#FFAD7A" style="background:#FFAD7A;" onclick="setScreenLight('#FFAD7A', 'rgba(255,173,122,0.9)', 'Golden Hour', this)" title="Golden Hour"></div>
+            <div class="color-dot" data-color="#FF94C2" style="background:#FF94C2;" onclick="setScreenLight('#FF94C2', 'rgba(255,148,194,0.9)', 'Růžová', this)" title="Růžová"></div>
+            <div class="color-dot" data-color="#8AE2FF" style="background:#8AE2FF;" onclick="setScreenLight('#8AE2FF', 'rgba(138,226,255,0.9)', 'Studená', this)" title="Studená"></div>
+            <button type="button" class="more-colors-btn" id="moreColorsBtn" onclick="openColorPaletteModal()">••• Více</button>
           </div>
 
           <div class="shutter-row">
@@ -633,6 +707,8 @@
       </div>
     </div>
 
+    <div class="badges-strip" id="badgesStrip"></div>
+
     <h3 class="serif" style="font-size:22px; margin:4px 0 6px;">Tvůj feed (klepni nebo podrž pro uložení)</h3>
     <div class="feed-grid" id="feedGrid"></div>
     <p id="emptyFeedMsg" style="font-size:13px; color:var(--text-muted); text-align:center; padding:24px 0;">Zatím žádné vyfocené snímky. Otevři Kameru a vyfoť první pózu!</p>
@@ -667,33 +743,63 @@
       <button type="button" class="icon-circle" id="modalFavBtn" onclick="toggleModalFav()">♡</button>
     </div>
 
-    <div id="modalPreviewBox" style="height:230px; background:linear-gradient(180deg, #2A2136 0%, #583546 58%, #C46F4E 100%); border-radius:22px; display:flex; align-items:center; justify-content:center; margin-bottom:14px; border:1px solid var(--border);"></div>
+    <div id="modalPreviewBox" style="height:220px; background:linear-gradient(180deg, #2A2136 0%, #583546 58%, #C46F4E 100%); border-radius:22px; display:flex; align-items:center; justify-content:center; margin-bottom:12px; border:1px solid var(--border);"></div>
 
     <div style="display:flex; gap:6px; margin-bottom:6px;" id="modalMetaTags"></div>
-    <h2 class="serif" style="font-size:30px; margin:0 0 10px;" id="modalPoseTitle">Název pózy</h2>
+    <h2 class="serif" style="font-size:29px; margin:0 0 10px;" id="modalPoseTitle">Název pózy</h2>
     <div id="modalSteps" style="display:flex; flex-direction:column; gap:8px; font-size:13.5px;"></div>
 
     <button type="button" class="btn-primary" style="margin-top:16px;" onclick="tryPoseInCamera()">Vyzkoušet v kameře →</button>
   </div>
 
-  <!-- MODAL 2: PHOTO EDITOR & ADD TO GALLERY -->
+  <!-- MODAL 2: PHOTO EDITOR & FILTERS -->
   <div id="photoModal" class="modal hidden">
     <div class="modal-head">
       <button type="button" class="icon-circle" onclick="closeModal('photoModal')">✕</button>
-      <span class="serif" style="font-size:21px;">Tvůj snímek</span>
+      <span class="serif" style="font-size:21px;">Úprava & Filtry</span>
       <button type="button" class="icon-circle" style="color:#FF5E5E;" onclick="deleteCurrentPhoto()">🗑</button>
     </div>
 
-    <div style="flex:1; min-height:250px; display:flex; align-items:center; justify-content:center; background:var(--bg-card); border-radius:22px; overflow:hidden; padding:8px; border:1px solid var(--border);">
-      <img id="previewShotImg" style="max-width:100%; max-height:100%; border-radius:16px; object-fit:contain;" />
+    <div id="previewFrameBox" style="flex:1; min-height:210px; display:flex; align-items:center; justify-content:center; background:var(--bg-card); border-radius:20px; overflow:hidden; padding:8px; border:1px solid var(--border); transition: all 0.2s;">
+      <img id="previewShotImg" style="max-width:100%; max-height:100%; border-radius:14px; object-fit:contain; transition: filter 0.15s;" />
     </div>
 
     <div class="look-strip" id="lookStrip">
-      <button type="button" class="look-chip active" data-filter="none" onclick="applyLook('none', this)">Original</button>
-      <button type="button" class="look-chip" data-filter="sepia(0.22) saturate(1.3) brightness(1.04)" onclick="applyLook('sepia(0.22) saturate(1.3) brightness(1.04)', this)">Golden Hour</button>
-      <button type="button" class="look-chip" data-filter="contrast(1.06) brightness(1.06) saturate(1.1)" onclick="applyLook('contrast(1.06) brightness(1.06) saturate(1.1)', this)">Clean Glow</button>
-      <button type="button" class="look-chip" data-filter="contrast(1.14) saturate(0.88) sepia(0.12)" onclick="applyLook('contrast(1.14) saturate(0.88) sepia(0.12)', this)">Kodak Portra</button>
-      <button type="button" class="look-chip" data-filter="grayscale(1) contrast(1.18)" onclick="applyLook('grayscale(1) contrast(1.18)', this)">Noir</button>
+      <button type="button" class="look-chip active" data-preset="none" onclick="selectFilterPreset('none', this)">Original</button>
+      <button type="button" class="look-chip" data-preset="golden" onclick="selectFilterPreset('golden', this)">Golden Hour</button>
+      <button type="button" class="look-chip" data-preset="glow" onclick="selectFilterPreset('glow', this)">Clean Glow</button>
+      <button type="button" class="look-chip" data-preset="portra" onclick="selectFilterPreset('portra', this)">Kodak Portra</button>
+      <button type="button" class="look-chip" data-preset="cyber" onclick="selectFilterPreset('cyber', this)">Neon Vibe</button>
+      <button type="button" class="look-chip" data-preset="cool" onclick="selectFilterPreset('cool', this)">Nordic Ice</button>
+      <button type="button" class="look-chip" data-preset="retro" onclick="selectFilterPreset('retro', this)">VHS 90s</button>
+      <button type="button" class="look-chip" data-preset="noir" onclick="selectFilterPreset('noir', this)">Noir B&W</button>
+      <button type="button" class="look-chip" data-preset="dramatic" onclick="selectFilterPreset('dramatic', this)">Cinema Contrast</button>
+      <button type="button" class="look-chip" data-preset="pastel" onclick="selectFilterPreset('pastel', this)">Soft Pastel</button>
+      <button type="button" class="look-chip" data-preset="vivid" onclick="selectFilterPreset('vivid', this)">Vivid Pop</button>
+      <button type="button" class="look-chip" data-preset="fade" onclick="selectFilterPreset('fade', this)">Matte Fade</button>
+    </div>
+
+    <div class="adjust-box">
+      <div class="adj-row">
+        <span>☀️ Jas</span>
+        <input type="range" id="adjBrightness" min="70" max="135" value="100" oninput="updateCustomAdjustments()" />
+        <span id="valBrightness">100%</span>
+      </div>
+      <div class="adj-row">
+        <span>🌓 Kontrast</span>
+        <input type="range" id="adjContrast" min="75" max="140" value="100" oninput="updateCustomAdjustments()" />
+        <span id="valContrast">100%</span>
+      </div>
+      <div class="adj-row">
+        <span>🎨 Sytost</span>
+        <input type="range" id="adjSaturate" min="0" max="160" value="100" oninput="updateCustomAdjustments()" />
+        <span id="valSaturate">100%</span>
+      </div>
+      <div class="adj-row">
+        <span>🖼️ Rámeček</span>
+        <button type="button" class="look-chip" style="padding:3px 10px;" id="frameCycleBtn" onclick="cyclePhotoFrame()">Žádný</button>
+        <button type="button" class="look-chip" style="padding:3px 10px;" onclick="resetPhotoAdjustments()">↺ Reset</button>
+      </div>
     </div>
 
     <div style="display:flex; gap:8px; margin-bottom:8px;">
@@ -783,6 +889,20 @@
     <input type="text" id="editProfileBioInput" class="dark-input" placeholder="Napiš krátké bio o sobě..." maxlength="80" style="margin-bottom:20px;" />
 
     <button type="button" class="btn-primary" onclick="saveProfileChanges()">✓ Uložit změny profilu</button>
+  </div>
+
+  <!-- MODAL 7: MORE CAMERA COLORS PALETTE -->
+  <div id="colorPaletteModal" class="modal hidden">
+    <div class="modal-head">
+      <button type="button" class="icon-circle" onclick="closeModal('colorPaletteModal')">✕</button>
+      <span class="serif" style="font-size:22px;">Světlo kamery & Rámeček</span>
+      <div style="width:38px;"></div>
+    </div>
+    <p style="font-size:12.5px; color:var(--text-muted); margin:0 0 4px;">
+      Vyber odstín podsvícení displeje a jemného rámečku kolem obrazu při focení:
+    </p>
+    <div class="color-palette-grid" id="colorPaletteGrid"></div>
+    <button type="button" class="btn-primary" onclick="closeModal('colorPaletteModal')">Hotovo</button>
   </div>
 </div>
 
@@ -904,6 +1024,46 @@
     scene: item[7]
   }));
 
+  const CAMERA_COLORS = [
+    { name: 'Vypnuto', hex: 'none', glow: '' },
+    { name: 'Teplá bílá', hex: '#FFF4E4', glow: 'rgba(255,244,228,0.9)' },
+    { name: 'Golden Hour', hex: '#FFAD7A', glow: 'rgba(255,173,122,0.9)' },
+    { name: 'Růžová', hex: '#FF94C2', glow: 'rgba(255,148,194,0.9)' },
+    { name: 'Studená', hex: '#8AE2FF', glow: 'rgba(138,226,255,0.9)' },
+    { name: 'Fialová Neon', hex: '#C084FC', glow: 'rgba(192,132,252,0.9)' },
+    { name: 'Korálová', hex: '#FF6B6B', glow: 'rgba(255,107,107,0.9)' },
+    { name: 'Mintová', hex: '#5EEAD4', glow: 'rgba(94,234,212,0.9)' },
+    { name: 'Levandule', hex: '#A5B4FC', glow: 'rgba(165,180,252,0.9)' },
+    { name: 'Broskvová', hex: '#FDBA74', glow: 'rgba(253,186,116,0.9)' },
+    { name: 'Magenta', hex: '#F472B6', glow: 'rgba(244,114,182,0.9)' },
+    { name: 'Ledová modrá', hex: '#7DD3FC', glow: 'rgba(125,211,252,0.9)' },
+    { name: 'Zlatá', hex: '#FACC15', glow: 'rgba(250,204,21,0.9)' },
+    { name: 'Svíčka', hex: '#FB923C', glow: 'rgba(251,146,60,0.9)' }
+  ];
+
+  const FILTER_PRESETS = {
+    none: { b: 100, c: 100, s: 100, extra: '' },
+    golden: { b: 104, c: 105, s: 130, extra: 'sepia(0.24)' },
+    glow: { b: 108, c: 106, s: 112, extra: '' },
+    portra: { b: 103, c: 112, s: 88, extra: 'sepia(0.14)' },
+    cyber: { b: 102, c: 118, s: 145, extra: 'hue-rotate(15deg)' },
+    cool: { b: 103, c: 106, s: 82, extra: 'hue-rotate(-18deg)' },
+    retro: { b: 96, c: 115, s: 120, extra: 'sepia(0.32) hue-rotate(-10deg)' },
+    noir: { b: 102, c: 122, s: 0, extra: 'grayscale(1)' },
+    dramatic: { b: 95, c: 132, s: 110, extra: '' },
+    pastel: { b: 110, c: 88, s: 95, extra: 'sepia(0.08)' },
+    vivid: { b: 105, c: 114, s: 150, extra: '' },
+    fade: { b: 108, c: 84, s: 85, extra: 'sepia(0.1)' }
+  };
+
+  const PHOTO_FRAMES = [
+    { label: 'Žádný', style: 'padding:8px; background:var(--bg-card);' },
+    { label: 'Bílý okraj', style: 'padding:16px; background:#F7F4EF;' },
+    { label: 'Polaroid', style: 'padding:14px 14px 36px; background:#F7F4EF;' },
+    { label: 'Černý rám', style: 'padding:14px; background:#09080B;' },
+    { label: 'Sunset rám', style: 'padding:12px; background:linear-gradient(135deg,#E8835C,#9B4D6A);' }
+  ];
+
   function generate8DigitId() {
     const a = Math.floor(1000 + Math.random() * 9000);
     const b = Math.floor(1000 + Math.random() * 9000);
@@ -923,6 +1083,8 @@
     customPoseImg: null,
     poseMirrored: false,
     guideMode: 'ghost',
+    guideOpacity: 75,
+    aspectRatio: '9:16',
     facingMode: 'environment',
     zoomLevel: 1,
     useUltraWideDevice: false,
@@ -939,11 +1101,179 @@
     chats: JSON.parse(localStorage.getItem('prima_chats') || '{}'),
     notifications: JSON.parse(localStorage.getItem('prima_notifs') || '[]'),
     activePhotoIdx: -1,
+    activePhotoPreset: 'none',
     activePhotoFilter: 'none',
+    activePhotoFrameIdx: 0,
     activeChatFriendId: null,
     activeProfileFriendId: null
   };
   localStorage.setItem('prima_myId', state.myId);
+
+  function getPoseOfDay() {
+    const dayKey = Math.floor(Date.now() / 86400000);
+    return POSES[dayKey % POSES.length];
+  }
+
+  function openPoseOfDay() {
+    const pod = getPoseOfDay();
+    state.customPoseImg = null;
+    state.selectedPoseId = pod.id;
+    switchTab('camera');
+    showToast(`✨ Póza dne: #${pod.num} ${pod.title}`);
+  }
+
+  function buildFilterString(presetKey, b, c, s) {
+    const p = FILTER_PRESETS[presetKey] || FILTER_PRESETS.none;
+    const parts = [
+      `brightness(${b}%)`,
+      `contrast(${c}%)`,
+      `saturate(${s}%)`
+    ];
+    if (p.extra) parts.push(p.extra);
+    return parts.join(' ');
+  }
+
+  function selectFilterPreset(presetKey, btnEl) {
+    state.activePhotoPreset = presetKey;
+    const p = FILTER_PRESETS[presetKey] || FILTER_PRESETS.none;
+    document.getElementById('adjBrightness').value = p.b;
+    document.getElementById('adjContrast').value = p.c;
+    document.getElementById('adjSaturate').value = p.s;
+    document.querySelectorAll('#lookStrip .look-chip').forEach(c => c.classList.remove('active'));
+    if (btnEl) btnEl.classList.add('active');
+    updateCustomAdjustments();
+  }
+
+  function updateCustomAdjustments() {
+    const b = Number(document.getElementById('adjBrightness').value);
+    const c = Number(document.getElementById('adjContrast').value);
+    const s = Number(document.getElementById('adjSaturate').value);
+
+    document.getElementById('valBrightness').textContent = `${b}%`;
+    document.getElementById('valContrast').textContent = `${c}%`;
+    document.getElementById('valSaturate').textContent = `${s}%`;
+
+    const filterCss = buildFilterString(state.activePhotoPreset, b, c, s);
+    state.activePhotoFilter = filterCss;
+    document.getElementById('previewShotImg').style.filter = filterCss;
+
+    if (state.activePhotoIdx >= 0 && state.photos[state.activePhotoIdx]) {
+      state.photos[state.activePhotoIdx].filter = filterCss;
+      state.photos[state.activePhotoIdx].preset = state.activePhotoPreset;
+      state.photos[state.activePhotoIdx].adj = { b, c, s };
+      localStorage.setItem('prima_photos', JSON.stringify(state.photos));
+    }
+  }
+
+  function cyclePhotoFrame() {
+    state.activePhotoFrameIdx = (state.activePhotoFrameIdx + 1) % PHOTO_FRAMES.length;
+    applyPhotoFrameUI();
+    if (state.activePhotoIdx >= 0 && state.photos[state.activePhotoIdx]) {
+      state.photos[state.activePhotoIdx].frameIdx = state.activePhotoFrameIdx;
+      localStorage.setItem('prima_photos', JSON.stringify(state.photos));
+    }
+  }
+
+  function applyPhotoFrameUI() {
+    const frame = PHOTO_FRAMES[state.activePhotoFrameIdx] || PHOTO_FRAMES[0];
+    document.getElementById('frameCycleBtn').textContent = frame.label;
+    const box = document.getElementById('previewFrameBox');
+    box.style.cssText = `flex:1; min-height:210px; display:flex; align-items:center; justify-content:center; border-radius:20px; overflow:hidden; border:1px solid var(--border); transition: all 0.2s; ${frame.style}`;
+  }
+
+  function resetPhotoAdjustments() {
+    state.activePhotoFrameIdx = 0;
+    applyPhotoFrameUI();
+    const firstChip = document.querySelector('#lookStrip .look-chip[data-preset="none"]');
+    selectFilterPreset('none', firstChip);
+    showToast('Úpravy obnoveny na originál');
+  }
+
+  function openColorPaletteModal() {
+    const grid = document.getElementById('colorPaletteGrid');
+    grid.innerHTML = CAMERA_COLORS.map(c => {
+      const isAct = state.lightColor === c.hex;
+      const dotBg = c.hex === 'none' ? '#2A2832' : c.hex;
+      return `
+        <button type="button" class="palette-swatch ${isAct ? 'active' : ''}" onclick="pickPaletteColor('${c.hex}', '${c.glow}', '${c.name}')">
+          <span class="palette-circle" style="background:${dotBg};"></span>
+          <span>${c.name}</span>
+        </button>
+      `;
+    }).join('');
+    document.getElementById('colorPaletteModal').classList.remove('hidden');
+  }
+
+  function pickPaletteColor(hex, glow, name) {
+    setScreenLight(hex, glow, name, null);
+    openColorPaletteModal();
+  }
+
+  function setScreenLight(hex, glow, labelName, dotEl) {
+    state.lightColor = hex;
+    document.querySelectorAll('#quickLightStrip .color-dot').forEach(d => {
+      d.classList.toggle('active', d.dataset.color === hex);
+    });
+    const moreBtn = document.getElementById('moreColorsBtn');
+    const quickHexes = ['none', '#FFF4E4', '#FFAD7A', '#FF94C2', '#8AE2FF'];
+    if (!quickHexes.includes(hex)) {
+      moreBtn.classList.add('active');
+      moreBtn.textContent = `••• ${labelName || 'Barva'}`;
+    } else {
+      moreBtn.classList.remove('active');
+      moreBtn.textContent = '••• Více';
+    }
+
+    const wrapper = document.getElementById('ringLightWrapper');
+    const tint = document.getElementById('lightTintOverlay');
+
+    if (hex === 'none') {
+      wrapper.classList.remove('lit');
+      wrapper.style.backgroundColor = 'transparent';
+      tint.style.opacity = '0';
+    } else {
+      wrapper.classList.add('lit');
+      wrapper.style.backgroundColor = hex;
+      wrapper.style.setProperty('--ring-glow', glow || 'rgba(255,228,196,0.9)');
+      tint.style.backgroundColor = hex;
+      tint.style.opacity = '0.28';
+    }
+    if (labelName) showToast(`Světlo: ${labelName}`);
+  }
+
+  function setGuideOpacity(val) {
+    state.guideOpacity = Number(val);
+    document.getElementById('guideOpacityVal').textContent = `${state.guideOpacity}%`;
+    document.getElementById('poseGuideLayer').style.opacity = (state.guideOpacity / 100).toFixed(2);
+  }
+
+  function cycleAspectRatio() {
+    const order = ['9:16', '4:5', '1:1'];
+    state.aspectRatio = order[(order.indexOf(state.aspectRatio) + 1) % order.length];
+    const vf = document.getElementById('viewfinder');
+    vf.classList.remove('ratio-45', 'ratio-11');
+    if (state.aspectRatio === '4:5') vf.classList.add('ratio-45');
+    if (state.aspectRatio === '1:1') vf.classList.add('ratio-11');
+    document.getElementById('ratioPill').textContent = state.aspectRatio;
+    showToast(`Formát ${state.aspectRatio}`);
+  }
+
+  function renderBadges() {
+    const strip = document.getElementById('badgesStrip');
+    if (!strip) return;
+    const totalShots = state.photos.length;
+    const hasFriends = state.friends.length > 0;
+    const hasFavs = state.favs.length >= 5;
+    const badges = [
+      { icon: '📸', label: 'První snímek', ok: totalShots >= 1 },
+      { icon: '🔥', label: '5 snímků', ok: totalShots >= 5 },
+      { icon: '🤍', label: 'Parťák v síti', ok: hasFriends },
+      { icon: '❤️', label: '5 oblíbených póz', ok: hasFavs }
+    ];
+    strip.innerHTML = badges.map(b => `
+      <span class="badge-pill ${b.ok ? 'unlocked' : ''}">${b.icon} ${b.label}</span>
+    `).join('');
+  }
 
   function getMannequinSVG(scene, mode = 'sculpture') {
     const isOutline = mode === 'outline';
@@ -1356,6 +1686,7 @@
     if (idx >= 0) state.friends[idx] = { ...state.friends[idx], ...friendObj };
     else state.friends.push(friendObj);
     localStorage.setItem('prima_friends', JSON.stringify(state.friends));
+    renderBadges();
   }
 
   function copyInviteLink() {
@@ -1433,13 +1764,27 @@
       box.innerHTML = `<div style="text-align:center; color:var(--text-muted); font-size:12.5px; margin-top:40px;">Zatím žádné zprávy. Všechny zprávy i fotky jsou šifrované (AES-GCM).</div>`;
       return;
     }
-    box.innerHTML = msgs.map(m => `
+    box.innerHTML = msgs.map((m, idx) => `
       <div class="msg-bubble ${m.fromMe ? 'me' : 'them'}">
         ${m.text ? `<div>${escapeHtml(m.text)}</div>` : ''}
         ${m.image ? `<img src="${m.image}" class="msg-img" />` : ''}
+        <div class="reaction-row">
+          <button type="button" class="react-mini" onclick="reactMessage(${idx}, '🔥')">🔥${m.reacts && m.reacts['🔥'] ? ' ' + m.reacts['🔥'] : ''}</button>
+          <button type="button" class="react-mini" onclick="reactMessage(${idx}, '😂')">😂${m.reacts && m.reacts['😂'] ? ' ' + m.reacts['😂'] : ''}</button>
+          <button type="button" class="react-mini" onclick="reactMessage(${idx}, '😍')">😍${m.reacts && m.reacts['😍'] ? ' ' + m.reacts['😍'] : ''}</button>
+        </div>
       </div>
     `).join('');
     box.scrollTop = box.scrollHeight;
+  }
+
+  function reactMessage(msgIdx, emoji) {
+    const msgs = state.chats[state.activeChatFriendId];
+    if (!msgs || !msgs[msgIdx]) return;
+    if (!msgs[msgIdx].reacts) msgs[msgIdx].reacts = {};
+    msgs[msgIdx].reacts[emoji] = (msgs[msgIdx].reacts[emoji] || 0) + 1;
+    localStorage.setItem('prima_chats', JSON.stringify(state.chats));
+    renderChatMessages();
   }
 
   async function sendChatMessage(imageDataUrl = null) {
@@ -1451,7 +1796,7 @@
 
     input.value = '';
     if (!state.chats[friendId]) state.chats[friendId] = [];
-    state.chats[friendId].push({ fromMe: true, text, image: imageDataUrl, ts: Date.now() });
+    state.chats[friendId].push({ fromMe: true, text, image: imageDataUrl, ts: Date.now(), reacts: {} });
     localStorage.setItem('prima_chats', JSON.stringify(state.chats));
     renderChatMessages();
 
@@ -1475,7 +1820,7 @@
   function saveIncomingChatMessage(fromId, fromName, text, image) {
     addOrUpdateFriend({ id: fromId, name: fromName || fromId });
     if (!state.chats[fromId]) state.chats[fromId] = [];
-    state.chats[fromId].push({ fromMe: false, text, image, ts: Date.now() });
+    state.chats[fromId].push({ fromMe: false, text, image, ts: Date.now(), reacts: {} });
     localStorage.setItem('prima_chats', JSON.stringify(state.chats));
 
     if (state.activeChatFriendId === fromId && !document.getElementById('chatModal').classList.contains('hidden')) {
@@ -1682,7 +2027,10 @@
     state.searchQuery = q;
 
     const filtered = POSES.filter(p => {
-      const catMatch = state.activeFilter === 'all' || p.cat === state.activeFilter;
+      const catMatch =
+        state.activeFilter === 'all' ||
+        (state.activeFilter === 'favs' && state.favs.includes(p.id)) ||
+        p.cat === state.activeFilter;
       const textMatch = !q ||
         p.title.toLowerCase().includes(q) ||
         p.cat.toLowerCase().includes(q) ||
@@ -1725,6 +2073,7 @@
     else state.favs.push(id);
     localStorage.setItem('prima_favs', JSON.stringify(state.favs));
     filterPoses();
+    renderBadges();
   }
 
   function randomPoseRoulette() {
@@ -2027,6 +2376,7 @@
 
   function renderCameraGuide() {
     const layer = document.getElementById('poseGuideLayer');
+    layer.style.opacity = (state.guideOpacity / 100).toFixed(2);
     if (state.guideMode === 'off') {
       layer.innerHTML = '';
       return;
@@ -2037,27 +2387,6 @@
     }
     const p = POSES.find(x => x.id === state.selectedPoseId) || POSES[0];
     layer.innerHTML = getMannequinSVG(p.scene, state.guideMode);
-  }
-
-  function setScreenLight(hex, glow, dotEl) {
-    state.lightColor = hex;
-    document.querySelectorAll('.color-dot').forEach(d => d.classList.remove('active'));
-    dotEl.classList.add('active');
-
-    const wrapper = document.getElementById('ringLightWrapper');
-    const tint = document.getElementById('lightTintOverlay');
-
-    if (hex === 'none') {
-      wrapper.classList.remove('lit');
-      wrapper.style.backgroundColor = 'transparent';
-      tint.style.opacity = '0';
-    } else {
-      wrapper.classList.add('lit');
-      wrapper.style.backgroundColor = hex;
-      wrapper.style.setProperty('--ring-glow', glow);
-      tint.style.backgroundColor = hex;
-      tint.style.opacity = '0.28';
-    }
   }
 
   function toggleTimer() {
@@ -2152,7 +2481,10 @@
       id: Date.now() + Math.floor(Math.random() * 100),
       dataUrl,
       title: state.customPoseImg ? 'Vlastní póza' : p.title,
+      preset: 'none',
       filter: 'none',
+      adj: { b: 100, c: 100, s: 100 },
+      frameIdx: 0,
       isPublic: state.publicProfile,
       likes: 0
     });
@@ -2161,6 +2493,7 @@
 
     Object.values(activeConns).forEach(c => sendProfileSync(c));
     updateStats();
+    renderBadges();
     if (openPreviewAfter) {
       openPhotoModal(0);
       showToast(state.burstMode ? '3 snímky vyfoceny!' : 'Snímek v plné kvalitě!');
@@ -2179,16 +2512,27 @@
     const item = state.photos[idx];
     if (!item) return;
     state.activePhotoIdx = idx;
+    state.activePhotoPreset = item.preset || 'none';
     state.activePhotoFilter = item.filter || 'none';
+    state.activePhotoFrameIdx = item.frameIdx || 0;
+
+    const adj = item.adj || { b: 100, c: 100, s: 100 };
+    document.getElementById('adjBrightness').value = adj.b;
+    document.getElementById('adjContrast').value = adj.c;
+    document.getElementById('adjSaturate').value = adj.s;
+    document.getElementById('valBrightness').textContent = `${adj.b}%`;
+    document.getElementById('valContrast').textContent = `${adj.c}%`;
+    document.getElementById('valSaturate').textContent = `${adj.s}%`;
 
     const img = document.getElementById('previewShotImg');
     img.src = item.dataUrl;
     img.style.filter = state.activePhotoFilter;
 
+    applyPhotoFrameUI();
     document.getElementById('togglePublicShotBtn').textContent = item.isPublic ? '🌐 Veřejná na profilu' : '🔒 Jen soukromá';
 
     document.querySelectorAll('#lookStrip .look-chip').forEach(c => {
-      c.classList.toggle('active', c.dataset.filter === state.activePhotoFilter);
+      c.classList.toggle('active', c.dataset.preset === state.activePhotoPreset);
     });
 
     document.getElementById('photoModal').classList.remove('hidden');
@@ -2216,18 +2560,6 @@
     openChatModal(target.id);
     sendChatMessage(item.dataUrl);
     showToast(`Fotka odeslána uživateli ${target.name}`);
-  }
-
-  function applyLook(filterStr, btn) {
-    state.activePhotoFilter = filterStr;
-    document.querySelectorAll('#lookStrip .look-chip').forEach(c => c.classList.remove('active'));
-    btn.classList.add('active');
-    document.getElementById('previewShotImg').style.filter = filterStr;
-
-    if (state.activePhotoIdx >= 0 && state.photos[state.activePhotoIdx]) {
-      state.photos[state.activePhotoIdx].filter = filterStr;
-      localStorage.setItem('prima_photos', JSON.stringify(state.photos));
-    }
   }
 
   async function addToGalleryNow() {
@@ -2280,6 +2612,7 @@
     localStorage.setItem('prima_photos', JSON.stringify(state.photos));
     closeModal('photoModal');
     renderFeed();
+    renderBadges();
     showToast('Snímek smazán');
   }
 
@@ -2297,6 +2630,7 @@
 
   function renderFeed() {
     updateStats();
+    renderBadges();
     const grid = document.getElementById('feedGrid');
     const empty = document.getElementById('emptyFeedMsg');
     if (!state.photos.length) {
@@ -2329,6 +2663,10 @@
     bindOnboardingButtons();
     const heroEl = document.getElementById('obHeroMannequin');
     if (heroEl) heroEl.innerHTML = getMannequinSVG('couple_hug_back', 'sculpture');
+
+    const pod = getPoseOfDay();
+    const podTitle = document.getElementById('podTitle');
+    if (podTitle) podTitle.textContent = `#${pod.num} · ${pod.title}`;
 
     applyUserNameUI();
 
