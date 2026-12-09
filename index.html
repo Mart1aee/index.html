@@ -239,7 +239,6 @@
     .coach-hud h4 { margin: 0; font-size: 11.5px; font-weight: 700; color: var(--accent); }
     .coach-hud p { margin: 1px 0 0; font-size: 10px; color: rgba(255,255,255,0.88); line-height: 1.25; }
 
-    /* FIXED: Clean stacked bottom controls so Zoom, Light, Shutter & Mode never overlap */
     .cam-controls {
       position: absolute; bottom: calc(74px + env(safe-area-inset-bottom)); left: 0; right: 0; z-index: 15;
       display: flex; flex-direction: column; align-items: center; gap: 7px; padding: 0 14px;
@@ -787,9 +786,7 @@
   </div>
 </div>
 <script>
-  // --- 100 REAL-LIFE POSES DATABASE (25 PÁR, 25 KLUK, 25 HOLKA, 25 MÍSTA/AUTO/SELFIE/FITKO) ---
   const RAW_POSES = [
-    // === 1–25: PÁR ===
     ["Objetí zezadu u výhledu", "Pár", "Romantika", "Postav se za ni, obejmi ji kolem pasu a opřete si hlavy o sebe.", "Partnerka stojí vpředu a dívá se mírně do strany.", "Objímáš ji zezadu kolem pasu a položíš bradu k rameni.", "Jeden se usměje do objektivu, druhý na partnera.", "couple_hug_back"],
     ["Čelo na čelo těsně před polibkem", "Pár", "Romantika", "Stůjte naproti sobě bokem ke kameře, opřete se čely a zavřete oči.", "Postavte se těsně k sobě bokem ke kameře.", "Polož jí dlaň jemně na tvář nebo za krk.", "Opřete se čely a lehce se usmějte.", "couple_forehead"],
     ["Chůze za ruku s ohlédnutím", "Pár", "Ulice", "Partnerka jde o půl kroku napřed a ohlédne se přes rameno.", "Držíte se za ruku a jdete pomalu vpřed.", "Dívka se v kroku ohlédne do foťáku.", "Ty se díváš na ni, ne do kamery.", "couple_walk"],
@@ -816,7 +813,6 @@
     ["Ona sedí na vysoké zídce, ty stojíš", "Pár", "Město", "Ona sedí ve výšce tvého hrudníku, ty stojíš mezi jejími koleny.", "Partnerka sedí na zídce nebo stole.", "Postavíš se těsně k ní, ruce na jejích bocích.", "Ona má ruce na tvých ramenou.", "couple_wall"],
     ["Společný smích v autě na předních sedadlech", "Pár", "Auto", "Foťte ze zadního sedadla nebo přes stažené okénko.", "Sedíte na místě řidiče a spolujezdce.", "Otočte se hlavami k sobě.", "Zapni teplé světlo displeje, pokud je večer.", "couple_car"],
 
-    // === 26–50: KLUK ===
     ["Chůze po ulici s rukama v kapsách", "Kluk", "Street", "Vykroč přirozeně vpřed, ruce v kapsách bundy, pohled mimo kameru.", "Vykroč jednou nohou dopředu v přirozeném kroku.", "Dej ruce do kapes kalhot nebo bundy.", "Podívej se mírně do strany, ne přímo do objektivu.", "boy_walk"],
     ["Sed na schodech s lokty na kolenou", "Kluk", "Město", "Sedni si na schody, rozkroč nohy, opři předloktí o kolena.", "Sedni si na schod, jednu nohu dej o stupeň níž.", "Opři předloktí o stehna a spoj ruce.", "Narovnej záda a podívej se sebevědomě do kamery.", "boy_stairs"],
     ["Opření zády o zeď s pokrčenou nohou", "Kluk", "Street", "Opři se lopatkami o zeď a jednu nohu opři chodidlem o zeď za sebou.", "Postav se zády ke cihlové nebo betonové zdi.", "Pokrč pravou nohu a opři podrážku o zeď.", "Ruce dej do kapes nebo založ na hrudi.", "boy_wall_lean"],
@@ -843,7 +839,6 @@
     ["Opření o sloup / lampu na ulici", "Kluk", "Street", "Opři se jedním ramenem o sloup, ruce v kapsách.", "Opři se pravým ramenem o pouliční sloup.", "Levou nohu překřiž přes pravou.", "Podívej se do kamery s lehkým úsměvem.", "boy_wall_lean"],
     ["Sed na střeše / vysoké zídce nad městem", "Kluk", "Výhledy", "Sedíš na okraji zídky, nohy spuštěné dolů, pohled z profilu.", "Sedni si bezpečně na širokou kamennou zídku.", "Opři se dlaněmi vedle boků.", "Foťte z boku proti západu slunce.", "boy_stairs"],
 
-    // === 51–75: HOLKA ===
     ["Ruka ve vlasech & lehký úsměv", "Holka", "Portrét", "Zvedni jednu ruku k vlasům u spánku, nakloň hlavu o 10°.", "Postav se mírně bokem ke světlu.", "Prsty jedné ruky uvolněně prohrábni vlasy.", "Druhou ruku nech podél těla nebo na kabelce.", "girl_hair"],
     ["Ohlédnutí přes rameno v chůzi", "Holka", "Street", "Jdeš od kamery a v kroku se ohlédneš s úsměvem.", "Vykroč směrem od fotografa.", "Otoč hlavu přes rameno a usměj se.", "Vlasy nech přirozeně v pohybu.", "girl_lookback"],
     ["Ruka v bok & pokrčené jedno koleno", "Holka", "Postava", "Váha na zadní noze, přední noha pokrčená dopředu, ruka v bok.", "Postav se pod úhlem 45° ke kameře.", "Přední nohu vysuň dopředu na špičku (prodlouží nohy).", "Jednu ruku polož jemně na bok.", "girl_hip"],
@@ -853,7 +848,7 @@
     ["Sed na schodech s jednou nohou nataženou", "Holka", "Město", "Jednu nohu natáhni dolů po schodech, druhou pokrč.", "Sedni si na schody, natoč boky mírně ke kameře.", "Spodní nohu natáhni ke spodnímu okraji fotky.", "Ruce opři za sebe nebo o koleno.", "girl_stairs"],
     ["Držení kabelky přes rameno v kroku", "Holka", "Street", "Jednou rukou držíš popruh kabelky, druhou máváš v chůzi.", "Vykroč přirozeně po chodníku.", "Uchop popruh kabelky na rameni.", "Podívej se mimo objektiv jako na momentce.", "girl_walk"],
     ["Golden Hour paprsky na obličeji", "Holka", "Západ", "Zavři oči nebo se usměj přímo do teplého podvečerního slunce.", "Natoč obličej přímo k zapadajícímu slunci.", "Zvedni jednu ruku, aby stínila část obličeje.", "Foťte zblízka na portrét.", "girl_hair"],
-    ["Sed na trávě / dece s pokrčenými koleny", "Holka", "Příroda", "Sedíš na trávě z profilu, objímáš si kolena a usmíváš se.", "Sedni si bokem na trávu nebo deku.", "Přitáhni kolena k sobě a obejmi je rukama.", "Otoč hlavu směrem ke kameře.", "girl_sit"],
+    ["Sed na trávě / dece s pokrčenými koleny", "Holka", "Příroda", "Sedíš na trávě z profilu, objímáš si kolena a usmíváš se.", "Sedni si bokem na trávě nebo deku.", "Přitáhni kolena k sobě a obejmi je rukama.", "Otoč hlavu směrem ke kameře.", "girl_sit"],
     ["Opření zády o zábradlí s pohledem dolů", "Holka", "Výhledy", "Opři se zády o zábradlí, sklop pohled a usměj se.", "Opři se bedry o zábradlí vyhlídky.", "Ruce polož na zábradlí vedle sebe.", "Sklop bradu lehce dolů k rameni.", "girl_rail"],
     ["Večerní selfie s barevným světlem displeje", "Holka", "Selfie", "Zapni růžové nebo teplé světlo displeje v appce a foť v autě/pokoji.", "Dole v kameře klepni na růžovou nebo oranžovou tečku.", "Přepni na přední kameru a drž mobil trochu výš.", "Jednu ruku polož ke klíční kosti.", "girl_selfie05"],
     ["Chůze přes přechod s úsměvem", "Holka", "Město", "Vykroč po přechodu, sukně nebo kabát v pohybu.", "Jdi svižným krokem přes přechod.", "Podívej se přes rameno směrem k fotografovi.", "Foťte sériově (Burst), ať chytíš nejlepší krok.", "girl_walk"],
@@ -870,7 +865,6 @@
     ["Kytice květin držená u hrudníku", "Holka", "Romantika", "Držíš kytici v náručí, skloníš k ní hlavu.", "Uchop kytici oběma rukama.", "Přivoň ke květinám nebo se usměj.", "Foťte zblízka na portrét.", "girl_cafe"],
     ["Výskok / radostný krok na pláži nebo louce", "Holka", "Dovolená", "Běžíš nebo poskočíš naboso, roztažené ruce.", "Rozběhni se pomalu po trávě nebo písku.", "Roztáhni ruce do stran a usměj se.", "Použij 3x Burst režim v kameře.", "girl_walk"],
 
-    // === 76–100: MÍSTA, AUTO, ZRCADLO & FITKO ===
     ["0.5x široká fotka party / dvojice shora", "Selfie & Zrcadlo", "0.5x Trend", "Telefon vysoko nad hlavou na 0.5x, všichni koukají nahoru.", "Zapni v kameře 0.5x a zvedni ruku co nejvýš.", "Stůjte těsně pod telefonem.", "Všichni se podívají nahoru do objektivu.", "couple_selfie05"],
     ["Zrcadlovka v posilovně po tréninku", "Auto & Fitko", "Fitko", "Zrcadlo ve fitku, telefon u hrudníku, zpevněný postoj.", "Postav se pod světla u zrcadla.", "Přepni na 1x, aby zrcadlo nezkreslovalo.", "Zpevni postoj a vyfoť.", "boy_gym"],
     ["Přední kapota auta – nízký úhel (0.5x)", "Auto & Fitko", "Auto", "Opření o přední masku auta, foťte z podhledu na 0.5x.", "Opři se bokem o přední nárazník nebo blatník.", "Fotograf podřepne ke kolu auta a zapne 0.5x.", "Vynikne celé auto i postava.", "boy_car"],
@@ -950,7 +944,6 @@
   };
   localStorage.setItem('prima_myId', state.myId);
 
-  // --- SVG MANNEQUINS & SCENE PROPS ---
   function getMannequinSVG(scene, mode = 'sculpture') {
     const isOutline = mode === 'outline';
     const isGhost = mode === 'ghost';
@@ -960,7 +953,7 @@
     const bodyDark  = isOutline ? 'none' : (isGhost ? 'rgba(196, 168, 146, 0.46)' : '#C8B09A');
     const propFill  = isOutline ? 'none' : 'rgba(255, 255, 255, 0.14)';
     const stroke    = isOutline ? '#E8835C' : (isGhost ? 'rgba(255, 245, 235, 0.82)' : 'rgba(255, 250, 244, 0.48)');
-    const propStroke= isOutline ? 'rgba(232, 131, 92, 0.65)' : 'rgba(255, 245, 235, 0.45)';
+    const propStroke= isOutline ? 'rgba(232, 131, 92, 0.65)' : 'rgba(255, 245, 235, 0.45)');
     const sw        = isOutline ? '2.3' : '1.1';
 
     const girl = (tx, ty, sc = 1, tilt = 0, pose = 'hip') => `
@@ -1098,7 +1091,6 @@
     return `<svg viewBox="0 0 200 260" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">${content}</svg>`;
   }
 
-  // --- PROFILE AVATAR, NAME & BIO EDITOR ---
   function handleAvatarUpload(e) {
     const file = e.target.files[0];
     if (!file) return;
@@ -1162,7 +1154,6 @@
     }
   }
 
-  // --- END-TO-END AES-GCM ENCRYPTION FOR MESSAGES ---
   async function deriveSharedKey(idA, idB) {
     const pairSecret = [idA, idB].sort().join('::pozovac-e2ee-v1');
     const enc = new TextEncoder().encode(pairSecret);
@@ -1190,7 +1181,6 @@
     }
   }
 
-  // --- REAL-TIME P2P NETWORK ---
   let peer = null;
   const activeConns = {};
 
@@ -1577,7 +1567,6 @@
     `).join('');
   }
 
-  // --- INIT & ONBOARDING ---
   function init() {
     document.getElementById('obHeroMannequin').innerHTML = getMannequinSVG('couple_hug_back', 'sculpture');
     applyUserNameUI();
@@ -1668,7 +1657,6 @@
     return String(str).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
   }
 
-  // --- NAVIGATION ---
   function switchTab(tab) {
     document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
     document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
@@ -1686,7 +1674,6 @@
     if (tab === 'friends') renderFriendsView();
   }
 
-  // --- 100 POSES CATALOG, SEARCH & CUSTOM UPLOAD ---
   function setupFilterChips() {
     document.querySelectorAll('#categoryChips .chip').forEach(chip => {
       if (!chip.dataset.filter) return;
@@ -1769,7 +1756,6 @@
     reader.readAsDataURL(file);
   }
 
-  // --- POSE DETAIL MODAL ---
   let modalPoseId = null;
   function openPoseDetail(id) {
     const p = POSES.find(x => x.id === id);
@@ -1813,7 +1799,6 @@
     document.getElementById(id).classList.add('hidden');
   }
 
-  // --- CAMERA ---
   async function findUltraWideDeviceId() {
     try {
       const devices = await navigator.mediaDevices.enumerateDevices();
