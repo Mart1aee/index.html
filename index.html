@@ -149,7 +149,7 @@
     }
     .pose-card:active { transform: scale(0.97); }
     .pose-preview {
-      height: 184px; position: relative; display: flex; align-items: center; justify-content: center;
+      height: 192px; position: relative; display: flex; align-items: center; justify-content: center;
       overflow: hidden;
     }
     .pose-badge {
@@ -500,7 +500,7 @@
         <div class="hero-illustration" id="obHeroMannequin"></div>
         <h1 class="serif" style="font-size:38px; margin:0 0 10px;">100 póz<br><em>přímo do kamery.</em></h1>
         <p style="font-size:14.5px; line-height:1.5; color:var(--text-muted); margin:0;">
-          Pískové 3D figuríny s objemem, stíny a přesnými scénami: přední kapota, selfie v autě se sluncem, motorka s řídítky, deka i zrcadlo.
+          Celé stínované pískové figuríny bez obrysových čar: přední kapota, selfie v autě se sluncem, motorka, deka i zrcadlo.
         </p>
       </div>
       <button type="button" class="btn-primary" id="btnObNext1">Začít →</button>
@@ -668,7 +668,7 @@
               <button type="button" class="scale-mini-btn" onclick="resetPoseTransform()" title="Vycentrovat a resetovat velikost">↺</button>
             </span>
             <span class="opacity-inline">
-              <input type="range" id="guideOpacitySlider" min="15" max="100" value="85" oninput="setGuideOpacity(this.value)" title="Průhlednost postavy" />
+              <input type="range" id="guideOpacitySlider" min="15" max="100" value="88" oninput="setGuideOpacity(this.value)" title="Průhlednost postavy" />
             </span>
           </div>
         </div>
@@ -775,7 +775,7 @@
       <button type="button" class="icon-circle" id="modalFavBtn" onclick="toggleModalFav()">♡</button>
     </div>
 
-    <div id="modalPreviewBox" style="height:236px; border-radius:22px; display:flex; align-items:center; justify-content:center; margin-bottom:12px; border:1px solid var(--border); overflow:hidden;"></div>
+    <div id="modalPreviewBox" style="height:244px; border-radius:22px; display:flex; align-items:center; justify-content:center; margin-bottom:12px; border:1px solid var(--border); overflow:hidden;"></div>
 
     <div style="display:flex; gap:6px; margin-bottom:6px;" id="modalMetaTags"></div>
     <h2 class="serif" style="font-size:29px; margin:0 0 10px;" id="modalPoseTitle">Název pózy</h2>
@@ -959,7 +959,7 @@
     ["Piknik na dece v parku", "Pár", "Příroda", "Sedíte na kostkované dece v parku, foťte mírně shora.", "Rozložte deku v trávě a sedněte si na ni.", "Ona natáhne nohy přes deku, ty se opřeš o ruku.", "Přirozený smích při pikniku.", "p17_picnic_blanket"],
     ["Oba v kapucích / bundách zády k sobě", "Pár", "Street", "Opřete se o sebe zády, ruce v kapsách, pohled do strany.", "Postavte se zády k sobě, ramena se dotýkají.", "Založte ruce nebo je dejte do kapes.", "Jeden kouká doleva, druhý doprava.", "p18_back_to_back"],
     ["Tanec na prázdné ulici večer", "Pár", "Večer", "Chytni ji za ruku a zatoč ji pod paží.", "Zvedni levou ruku a nech ji pod ní protočit.", "Druhou rukou ji chytni za pas.", "Foťte pod večerním světlem.", "p19_street_dance"],
-    ["Sedení na kapotě auta při západu", "Pár", "Auto", "Sedíte vedle sebe přímo na přední kapotě auta, nohy přes hranu.", "Sedněte si přímo na přední kapotu auta.", "Ty máš ruku kolem jejích ramen.", "Díváte se na sebe nebo do dálky.", "p20_car_hood_couple"],
+    ["Sedení na kapotě auta při západu", "Pár", "Auto", "Sedíte vedle sebe přímo na přední kapotě auta, nohy dolů.", "Sedněte si přímo na přední kapotu auta.", "Ty máš ruku kolem jejích ramen.", "Díváte se na sebe nebo do dálky.", "p20_car_hood_couple"],
     ["Detail spojených rukou v chůzi", "Pár", "Detail", "Zaostři jen na vaše propletené prsty při chůzi.", "Jděte vedle sebe, ruce volně u těla.", "Propleťte prsty a vyfoťte detail od pasu dolů.", "Skvělé jako doplňková fotka na IG.", "p21_joined_hands"],
     ["Opření o zábradlí na mostě", "Pár", "Město", "Opřete se lokty o zábradlí vedle sebe, hlavy u sebe.", "Postavte se vedle sebe k zábradlí.", "Opřete se předloktím a nakloňte se k sobě.", "Foťte z boku s rozmazaným pozadím.", "p22_bridge_rail"],
     ["Silueta proti západu slunce", "Pár", "Západ", "Stůjte z profilu proti zapadajícímu slunci v polibku.", "Postavte se na vyvýšené místo proti slunci.", "V hledáčku stáhni jas (expozici) dolů.", "Vznikne čistá silueta na teplém nebi.", "p23_silhouette_pair"],
@@ -988,7 +988,6 @@
     ["Úprava slunečních brýlí jednou rukou", "Kluk", "Dovolená", "Jednou rukou si lehce stáhni nebo nasaď sluneční brýle.", "Uchop stranici brýlí dvěma prsty.", "Mírně nakloň hlavu a usměj se.", "Druhá ruka v kapse šortek.", "p45_boy_sunglasses"],
     ["Zády u výhledu s rukama v kapsách", "Kluk", "Výhledy", "Stojíš zády ke kameře před výhledem, ruce v kapsách.", "Postav se na kraj vyhlídky zády k foťáku.", "Nohy na šířku ramen, ruce v kapsách.", "Dívej se na horizont.", "p46_boy_back_view"],
     ["Večerní portrét pod pouliční lampou", "Kluk", "Večer", "Postav se přímo pod teplé světlo lampy, obličej mírně nahoru.", "Najdi teplou pouliční lampu.", "Zvedni mírně bradu, aby světlo dopadlo na obličej.", "Foťte na portrétní režim / 2x.", "p47_boy_night_lamp"],
-    // Selfie uvnitř v autě (interiér auta + slunce přes obličej)
     ["Selfie v autě se sluncem přes obličej", "Kluk", "Selfie", "Sedíš uvnitř v autě, sluneční paprsky ti svítí přes tvář a fotíš selfie.", "Sedni si uvnitř do auta a natoč se ke slunci.", "Drž telefon na selfie v úrovni očí.", "Nech pruh slunce dopadnout přes obličej.", "p48_boy_car_sun"],
     ["Opření o sloup / lampu na ulici", "Kluk", "Street", "Opři se jedním ramenem o sloup, ruce v kapsách.", "Opři se pravým ramenem o sloup.", "Levou nohu překřiž přes pravou.", "Podívej se do kamery s lehkým úsměvem.", "p49_boy_pole"],
     ["Sed na širokém kameni / zídce", "Kluk", "Výhledy", "Sedíš na okraji zídky, nohy spuštěné dolů, pohled z profilu.", "Sedni si bezpečně na širokou zídku.", "Opři se dlaněmi vedle boků.", "Foťte z boku proti západu slunce.", "p50_boy_wall_sit"],
@@ -1021,7 +1020,7 @@
 
     ["0.5x široká fotka party / dvojice shora", "Selfie & Zrcadlo", "0.5x Trend", "Telefon vysoko nad hlavou na 0.5x, všichni koukají nahoru.", "Zapni v kameře 0.5x a zvedni ruku co nejvýš.", "Stůjte těsně pod telefonem.", "Všichni se podívají nahoru do objektivu.", "p76_wide05_group"],
     ["Zrcadlovka v posilovně po tréninku", "Auto & Fitko", "Fitko", "Zrcadlo ve fitku, telefon u hrudníku, zpevněný postoj.", "Postav se pod světla u zrcadla.", "Přepni na 1x, aby zrcadlo nezkreslovalo.", "Zpevni postoj a vyfoť.", "p77_gym_mirror_boy"],
-    ["Přední kapota auta – nízký úhel (0.5x)", "Auto & Fitko", "Auto", "Sedíš přímo na nízké přední kapotě auta, nohy dolů, záběr z podhledu.", "Sedni si přímo na přední kapotu auta.", "Fotograf podřepne a zapne 0.5x.", "Vynikne nízká přední kapota i postava.", "p78_car_front_low"],
+    ["Přední kapota auta – nízký úhel (0.5x)", "Auto & Fitko", "Auto", "Sedíš přímo na nízké přední kapotě auta, nohy dolů, záběr z podhledu.", "Sedni si přímo na přední kapotu auta.", "Fotograf podřepne a zapne 0.5x.", "Vynikne nízká přední kapota i celá postava.", "p78_car_front_low"],
     ["Pohled z otevřeného kufru auta", "Auto & Fitko", "Auto", "Sedíš v otevřeném kufru auta s nohama ven.", "Otevři kufr auta na vyhlídce.", "Sedni si na hranu kufru, nohy ven.", "Drž kávu nebo se opři o bok kufru.", "p79_car_trunk"],
     ["Noční fotka u rozsvícených světel auta", "Auto & Fitko", "Večer", "Stojíš před rozsvícenými světlomety auta ve tmě.", "Rozsviť světla auta.", "Postav se kousek před auto mírně bokem.", "Vznikne dramatické podsvícení.", "p80_car_lights"],
     ["Selfie v odrazu zpětného zrcátka auta", "Auto & Fitko", "Auto", "Zaostři na svůj obličej v zrcátku auta.", "Natoč zrcátko tak, aby v něm byl tvůj obličej.", "Foť na 2x zoom přímo na zrcátko.", "V zrcátku bude i okolí za autem.", "p81_car_mirror_selfie"],
@@ -1119,7 +1118,7 @@
     posePosX: 0,
     posePosY: 0,
     guideMode: 'ghost',
-    guideOpacity: 85,
+    guideOpacity: 88,
     aspectRatio: '9:16',
     facingMode: 'environment',
     zoomLevel: 1,
@@ -1418,322 +1417,301 @@
 
   function getSceneBackdropStyle(scene) {
     if (scene.includes('sunset') || scene.includes('Západ') || scene.includes('hour') || scene.includes('car_sun')) {
-      return 'linear-gradient(170deg, #54362C 0%, #8A4F38 55%, #C97A4B 100%)';
+      return 'linear-gradient(175deg, #6A493A 0%, #9E6346 58%, #CFA072 100%)';
     }
     if (scene.includes('night') || scene.includes('Večer') || scene.includes('neon') || scene.includes('candle')) {
-      return 'linear-gradient(170deg, #272038 0%, #443054 58%, #754656 100%)';
+      return 'linear-gradient(175deg, #342B47 0%, #523C63 58%, #855A66 100%)';
     }
     if (scene.includes('picnic') || scene.includes('tree') || scene.includes('path')) {
-      return 'linear-gradient(170deg, #24332C 0%, #375243 60%, #5B7E66 100%)';
+      return 'linear-gradient(175deg, #2F4238 0%, #466353 60%, #6D8E77 100%)';
     }
-    return 'linear-gradient(170deg, #3B302B 0%, #4E3E35 58%, #6B5546 100%)';
+    return 'linear-gradient(175deg, #57483F 0%, #6E5B4F 58%, #8D7665 100%)';
   }
 
-  // Plně stínované pískové 3D figuríny ve stylu referenční fotky
+  // Plně stínované 3D figuríny bez obrysových čar a se všemi končetinami včetně nohou
   function getMannequinSVG(scene, mode = 'ghost', includeBackdrop = true) {
     const isOutline = mode === 'outline';
-    const sw = isOutline ? '2.1' : '1.4';
-    const stroke = isOutline ? '#E8835C' : '#3E2F26';
-    const propStroke = isOutline ? 'rgba(232,131,92,0.82)' : 'rgba(248,238,223,0.75)';
+    const outlineStroke = isOutline ? '#F5C7A8' : 'none';
+    const outlineWidth = isOutline ? '1.6' : '0';
 
     const defs = `
       <defs>
-        <radialGradient id="warmRoomGlow" cx="50%" cy="24%" r="65%">
-          <stop offset="0%" stop-color="#FFF2DF" stop-opacity="${isOutline ? '0.08' : '0.32'}"/>
-          <stop offset="65%" stop-color="#D8BA96" stop-opacity="${isOutline ? '0.02' : '0.10'}"/>
-          <stop offset="100%" stop-color="#1C1A22" stop-opacity="0"/>
+        <radialGradient id="studioWarmGlow" cx="50%" cy="22%" r="68%">
+          <stop offset="0%" stop-color="#FFF5E6" stop-opacity="${isOutline ? '0.10' : '0.38'}"/>
+          <stop offset="65%" stop-color="#E4C6A0" stop-opacity="${isOutline ? '0.03' : '0.12'}"/>
+          <stop offset="100%" stop-color="#2A221E" stop-opacity="0"/>
         </radialGradient>
-        <linearGradient id="sandSculpt" x1="15%" y1="0%" x2="85%" y2="100%">
-          <stop offset="0%" stop-color="${isOutline ? 'rgba(232,131,92,0.18)' : '#FBF2E4'}"/>
-          <stop offset="48%" stop-color="${isOutline ? 'rgba(232,131,92,0.10)' : '#E5CCA9'}"/>
-          <stop offset="100%" stop-color="${isOutline ? 'rgba(232,131,92,0.05)' : '#BA9772'}"/>
+        <linearGradient id="mannequinBody" x1="12%" y1="0%" x2="88%" y2="100%">
+          <stop offset="0%" stop-color="${isOutline ? 'rgba(252,235,212,0.22)' : '#FDF4E7'}"/>
+          <stop offset="45%" stop-color="${isOutline ? 'rgba(232,198,158,0.12)' : '#E8CFAF'}"/>
+          <stop offset="100%" stop-color="${isOutline ? 'rgba(186,144,104,0.06)' : '#B8936D'}"/>
         </linearGradient>
-        <linearGradient id="sandShadow" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="${isOutline ? 'rgba(232,131,92,0.14)' : '#DFC39E'}"/>
-          <stop offset="100%" stop-color="${isOutline ? 'rgba(232,131,92,0.06)' : '#A4825E'}"/>
+        <linearGradient id="mannequinShade" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="${isOutline ? 'rgba(220,180,140,0.14)' : '#DFC19B'}"/>
+          <stop offset="100%" stop-color="${isOutline ? 'rgba(150,112,76,0.06)' : '#9E7B58'}"/>
         </linearGradient>
-        <linearGradient id="outfitDark" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="${isOutline ? 'rgba(232,131,92,0.22)' : '#63534A'}"/>
-          <stop offset="100%" stop-color="${isOutline ? 'rgba(232,131,92,0.10)' : '#382E29'}"/>
+        <linearGradient id="mannequinDarkCloth" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="${isOutline ? 'rgba(240,210,180,0.20)' : '#7D6A5E'}"/>
+          <stop offset="100%" stop-color="${isOutline ? 'rgba(160,130,100,0.08)' : '#4A3D36'}"/>
         </linearGradient>
-        <linearGradient id="outfitLight" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="${isOutline ? 'rgba(245,236,224,0.16)' : '#FFF8EE'}"/>
-          <stop offset="100%" stop-color="${isOutline ? 'rgba(245,236,224,0.06)' : '#DEC6A6'}"/>
+        <linearGradient id="mannequinLightCloth" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="${isOutline ? 'rgba(255,248,238,0.22)' : '#FFF9F0'}"/>
+          <stop offset="100%" stop-color="${isOutline ? 'rgba(225,198,165,0.08)' : '#E2C9A8'}"/>
         </linearGradient>
-        <linearGradient id="propSand" x1="0%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stop-color="${isOutline ? 'rgba(232,131,92,0.18)' : '#EFE0C9'}"/>
-          <stop offset="100%" stop-color="${isOutline ? 'rgba(232,131,92,0.07)' : '#B2916E'}"/>
+        <linearGradient id="scenePropGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="${isOutline ? 'rgba(245,225,198,0.18)' : '#F2E3CE'}"/>
+          <stop offset="100%" stop-color="${isOutline ? 'rgba(180,148,115,0.08)' : '#B5936F'}"/>
         </linearGradient>
       </defs>
     `;
 
     const backdrop = includeBackdrop ? `
-      <rect x="0" y="0" width="200" height="260" fill="url(#warmRoomGlow)"/>
-      <ellipse cx="100" cy="245" rx="84" ry="8" fill="rgba(18,12,10,0.48)"/>
+      <rect x="0" y="0" width="200" height="270" fill="url(#studioWarmGlow)"/>
+      <ellipse cx="100" cy="252" rx="82" ry="8" fill="rgba(18,12,10,0.45)"/>
     ` : '';
 
     const props = {
       blanket: `
-        <path d="M16,220 L184,220 L196,245 L4,245 Z" fill="url(#propSand)" stroke="${propStroke}" stroke-width="1.6"/>
-        <ellipse cx="100" cy="233" rx="76" ry="4.5" fill="none" stroke="${propStroke}" stroke-width="1.1" stroke-dasharray="5 4"/>
+        <path d="M18,224 L182,224 L195,250 L5,250 Z" fill="url(#scenePropGrad)"/>
+        <path d="M24,236 L176,236" stroke="rgba(255,250,242,0.55)" stroke-width="1.4" stroke-dasharray="6 5"/>
       `,
       hood: `
-        <path d="M12,198 L65,148 C72,142 80,140 92,140 L180,140 C188,140 192,146 192,155 L192,216 L12,216 Z" fill="url(#propSand)" stroke="${propStroke}" stroke-width="1.8"/>
-        <path d="M68,150 L178,150" stroke="${propStroke}" stroke-width="1.3" opacity="0.75"/>
-        <ellipse cx="32" cy="196" rx="11" ry="6" transform="rotate(-24 32 196)" fill="rgba(255,246,224,0.38)" stroke="${propStroke}" stroke-width="1.3"/>
-        <circle cx="156" cy="216" r="15" fill="#211B19" stroke="${propStroke}" stroke-width="2.1"/>
-        <circle cx="156" cy="216" r="6.5" fill="${propStroke}"/>
+        <path d="M14,202 L68,154 C75,148 84,146 96,146 L182,146 C189,146 193,152 193,160 L193,222 L14,222 Z" fill="url(#scenePropGrad)"/>
+        <path d="M72,155 L180,155" stroke="rgba(255,252,246,0.65)" stroke-width="1.5"/>
+        <ellipse cx="34" cy="200" rx="11" ry="6" transform="rotate(-24 34 200)" fill="#FFF4D8"/>
+        <circle cx="52" cy="222" r="14" fill="#362C28"/>
+        <circle cx="52" cy="222" r="6" fill="#C9AA88"/>
+        <circle cx="158" cy="222" r="14" fill="#362C28"/>
+        <circle cx="158" cy="222" r="6" fill="#C9AA88"/>
       `,
       car: `
-        <path d="M18,214 L18,184 C18,176 24,171 34,170 L56,168 L74,142 C80,135 88,132 100,132 L126,132 C136,132 144,136 150,145 L166,168 L182,172 C188,174 190,180 190,188 L190,214 Z" fill="url(#propSand)" stroke="${propStroke}" stroke-width="1.8"/>
-        <path d="M78,138 L96,138 L96,167 L62,167 Z" fill="rgba(24,19,18,0.45)" stroke="${propStroke}" stroke-width="1.2"/>
-        <path d="M102,138 L124,138 C131,138 137,141 141,148 L154,167 L102,167 Z" fill="rgba(24,19,18,0.45)" stroke="${propStroke}" stroke-width="1.2"/>
-        <circle cx="52" cy="215" r="14" fill="#211B19" stroke="${propStroke}" stroke-width="2"/>
-        <circle cx="52" cy="215" r="6" fill="${propStroke}"/>
-        <circle cx="156" cy="215" r="14" fill="#211B19" stroke="${propStroke}" stroke-width="2"/>
-        <circle cx="156" cy="215" r="6" fill="${propStroke}"/>
+        <path d="M18,220 L18,190 C18,182 24,177 34,176 L56,174 L74,148 C80,141 88,138 100,138 L126,138 C136,138 144,142 150,151 L166,174 L182,178 C188,180 190,186 190,194 L190,220 Z" fill="url(#scenePropGrad)"/>
+        <path d="M78,144 L96,144 L96,173 L62,173 Z" fill="rgba(42,33,30,0.45)"/>
+        <path d="M102,144 L124,144 C131,144 137,147 141,154 L154,173 L102,173 Z" fill="rgba(42,33,30,0.45)"/>
+        <circle cx="52" cy="221" r="14" fill="#362C28"/>
+        <circle cx="52" cy="221" r="6" fill="#C9AA88"/>
+        <circle cx="156" cy="221" r="14" fill="#362C28"/>
+        <circle cx="156" cy="221" r="6" fill="#C9AA88"/>
       `,
       carInterior: `
-        <!-- Interiér auta: opěrka hlavy, boční okno a sluneční paprsky přes obličej -->
-        <path d="M14,246 L14,158 C14,132 34,118 60,118 L76,118 L76,246 Z" fill="url(#propSand)" stroke="${propStroke}" stroke-width="1.6"/>
-        <path d="M124,18 L194,18 L194,180 L124,180 Z" fill="rgba(255,235,195,0.12)" stroke="${propStroke}" stroke-width="1.5"/>
-        <line x1="194" y1="22" x2="64" y2="114" stroke="rgba(255,244,210,0.52)" stroke-width="8" stroke-linecap="round"/>
-        <line x1="194" y1="54" x2="72" y2="132" stroke="rgba(255,236,195,0.34)" stroke-width="6" stroke-linecap="round"/>
+        <path d="M12,254 L12,162 C12,135 32,120 60,120 L76,120 L76,254 Z" fill="url(#scenePropGrad)"/>
+        <rect x="126" y="18" width="66" height="160" rx="10" fill="rgba(255,240,205,0.16)"/>
+        <polygon points="194,20 194,68 62,126 62,102" fill="rgba(255,244,210,0.34)"/>
       `,
       bike: `
-        <circle cx="52" cy="214" r="22" fill="none" stroke="${propStroke}" stroke-width="2.4"/>
-        <circle cx="52" cy="214" r="5" fill="${propStroke}"/>
-        <circle cx="152" cy="214" r="22" fill="none" stroke="${propStroke}" stroke-width="2.4"/>
-        <circle cx="152" cy="214" r="5" fill="${propStroke}"/>
-        <path d="M52,214 L88,184 L132,184 L152,214 M88,184 L124,154 L132,184" fill="none" stroke="${propStroke}" stroke-width="2.2" stroke-linejoin="round"/>
-        <path d="M76,174 L104,174" stroke="url(#outfitDark)" stroke-width="5" stroke-linecap="round"/>
-        <path d="M124,154 L116,134 L104,132" fill="none" stroke="${propStroke}" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="52" cy="220" r="22" fill="none" stroke="url(#scenePropGrad)" stroke-width="5"/>
+        <circle cx="52" cy="220" r="5" fill="#E8CFAF"/>
+        <circle cx="152" cy="220" r="22" fill="none" stroke="url(#scenePropGrad)" stroke-width="5"/>
+        <circle cx="152" cy="220" r="5" fill="#E8CFAF"/>
+        <path d="M52,220 L88,190 L132,190 L152,220 M88,190 L124,160 L132,190" fill="none" stroke="url(#scenePropGrad)" stroke-width="4.5" stroke-linejoin="round"/>
+        <rect x="74" y="176" width="32" height="7" rx="3.5" fill="url(#mannequinDarkCloth)"/>
+        <path d="M124,160 L116,138 L102,136" fill="none" stroke="url(#scenePropGrad)" stroke-width="4.5" stroke-linecap="round"/>
       `,
       mirror: `
-        <rect x="28" y="14" width="144" height="228" rx="18" fill="rgba(255,248,236,0.05)" stroke="${propStroke}" stroke-width="2.1"/>
-        <line x1="44" y1="34" x2="72" y2="68" stroke="rgba(255,248,236,0.22)" stroke-width="2" stroke-linecap="round"/>
-        <line x1="44" y1="52" x2="62" y2="74" stroke="rgba(255,248,236,0.14)" stroke-width="1.5" stroke-linecap="round"/>
+        <rect x="26" y="14" width="148" height="236" rx="18" fill="rgba(255,248,236,0.06)"/>
+        <polygon points="40,26 84,26 46,96 40,96" fill="rgba(255,252,245,0.12)"/>
       `,
       stairs: `
-        <path d="M12,240 L54,240 L54,212 L96,212 L96,184 L138,184 L138,156 L188,156 L188,242 L12,242 Z" fill="url(#propSand)" stroke="${propStroke}" stroke-width="1.7"/>
+        <path d="M10,248 L52,248 L52,220 L96,220 L96,192 L140,192 L140,164 L190,164 L190,250 L10,250 Z" fill="url(#scenePropGrad)"/>
       `,
       rail: `
-        <line x1="12" y1="166" x2="188" y2="166" stroke="${propStroke}" stroke-width="3.2" stroke-linecap="round"/>
-        <line x1="28" y1="166" x2="28" y2="238" stroke="${propStroke}" stroke-width="2.2"/>
-        <line x1="76" y1="166" x2="76" y2="238" stroke="${propStroke}" stroke-width="2"/>
-        <line x1="124" y1="166" x2="124" y2="238" stroke="${propStroke}" stroke-width="2"/>
-        <line x1="172" y1="166" x2="172" y2="238" stroke="${propStroke}" stroke-width="2.2"/>
+        <rect x="10" y="168" width="180" height="6" rx="3" fill="url(#scenePropGrad)"/>
+        <rect x="26" y="174" width="4" height="74" fill="url(#scenePropGrad)"/>
+        <rect x="74" y="174" width="4" height="74" fill="url(#scenePropGrad)"/>
+        <rect x="122" y="174" width="4" height="74" fill="url(#scenePropGrad)"/>
+        <rect x="170" y="174" width="4" height="74" fill="url(#scenePropGrad)"/>
       `,
       cafe: `
-        <ellipse cx="100" cy="186" rx="64" ry="7" fill="url(#propSand)" stroke="${propStroke}" stroke-width="1.7"/>
-        <rect x="95" y="193" width="10" height="47" rx="3" fill="url(#propSand)" stroke="${propStroke}" stroke-width="1.4"/>
-        <ellipse cx="100" cy="240" rx="26" ry="5" fill="url(#propSand)" stroke="${propStroke}" stroke-width="1.4"/>
+        <ellipse cx="100" cy="190" rx="66" ry="8" fill="url(#scenePropGrad)"/>
+        <rect x="95" y="198" width="10" height="50" rx="3" fill="url(#mannequinShade)"/>
+        <ellipse cx="100" cy="248" rx="28" ry="5" fill="url(#mannequinShade)"/>
       `,
       sun: `
-        <circle cx="154" cy="46" r="24" fill="rgba(255,244,220,0.22)" stroke="${propStroke}" stroke-width="1.2"/>
+        <circle cx="156" cy="44" r="24" fill="rgba(255,244,218,0.28)"/>
       `
     };
 
     const drawGirl = (tx, ty, sc = 1, tilt = 0, opts = {}) => {
       const legs = opts.legs || 'stand';
       const arms = opts.arms || 'hip';
+      const legPath = legs === 'sit'
+        ? `<path d="M-11,4 L-26,46 L-18,96 L-9,96 L-18,48 L-2,14 L7,48 L15,96 L24,96 L16,44 L11,4 Z" fill="url(#mannequinDarkCloth)"/>`
+        : legs === 'knees'
+        ? `<path d="M-11,4 L-28,44 L-12,56 L-18,96 L-9,96 L-3,54 L2,54 L8,96 L17,96 L11,56 L24,44 L11,4 Z" fill="url(#mannequinDarkCloth)"/>`
+        : legs === 'step'
+        ? `<path d="M-11,4 L-20,58 L-26,112 L-16,112 L-10,58 L0,18 L9,58 L19,112 L29,112 L19,56 L11,4 Z" fill="url(#mannequinDarkCloth)"/>`
+        : `<path d="M-11,4 L-13,112 L-4,112 L-2,20 L2,20 L4,112 L13,112 L11,4 Z" fill="url(#mannequinDarkCloth)"/>`;
+
+      const armPath = arms === 'phone'
+        ? `<path d="M15,-40 L22,-22 L12,-58" fill="none" stroke="url(#mannequinBody)" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+           <rect x="8" y="-73" width="12" height="21" rx="2.5" fill="url(#mannequinLightCloth)"/>
+           <path d="M-15,-40 L-25,-20 L-12,-10" fill="none" stroke="url(#mannequinBody)" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>`
+        : arms === 'hair'
+        ? `<path d="M15,-40 L22,-56 L11,-70" fill="none" stroke="url(#mannequinBody)" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+           <path d="M-15,-40 L-24,-20 L-12,-10" fill="none" stroke="url(#mannequinBody)" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>`
+        : arms === 'up'
+        ? `<path d="M-15,-40 L-26,-66 L-18,-92" fill="none" stroke="url(#mannequinBody)" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+           <path d="M15,-40 L26,-66 L18,-92" fill="none" stroke="url(#mannequinBody)" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>`
+        : `<path d="M-15,-40 L-25,-20 L-12,-10" fill="none" stroke="url(#mannequinBody)" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+           <path d="M15,-40 L22,-16 L16,8" fill="none" stroke="url(#mannequinBody)" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>`;
+
       return `
-      <g transform="translate(${tx},${ty}) scale(${sc}) rotate(${tilt})" stroke="${stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round">
-        <!-- Jemné stíny a objem -->
-        <path d="M-13,-66 C-23,-54 -25,-30 -20,-6 C-18,4 -14,8 -10,8 L10,8 C14,8 18,4 20,-6 C25,-30 23,-54 13,-66 Z" fill="url(#outfitDark)"/>
-        ${legs === 'sit'
-          ? `<path d="M-11,4 L-26,44 L-16,86 L-8,86 L-17,46 L-2,12 L7,46 L16,86 L24,86 L16,42 L11,4 Z" fill="url(#outfitDark)"/>`
-          : legs === 'knees'
-          ? `<path d="M-11,4 L-26,40 L-10,50 L-4,20 L6,50 L21,40 L11,4 Z" fill="url(#outfitDark)"/>`
-          : legs === 'step'
-          ? `<path d="M-11,4 L-19,56 L-24,104 L-15,104 L-9,56 L0,16 L9,56 L18,104 L27,104 L18,54 L11,4 Z" fill="url(#outfitDark)"/>`
-          : `<path d="M-11,4 L-13,104 L-4,104 L-2,18 L2,18 L4,104 L13,104 L11,4 Z" fill="url(#outfitDark)"/>`
-        }
-        <rect x="-10" y="-12" width="20" height="17" rx="3" fill="url(#sandSculpt)"/>
-        <path d="M-21,-36 C-23,-44 -13,-48 -9,-48 L9,-48 C13,-48 23,-44 21,-36 L13,-11 L-13,-11 Z" fill="url(#outfitLight)"/>
-        <ellipse cx="0" cy="-65" rx="10.8" ry="13.2" fill="url(#sandSculpt)"/>
-        <!-- Výraz obličeje a účes jako na předloze -->
-        <path d="M-5,-65 Q-2,-67 1,-65 M4,-65 Q7,-67 9,-65" fill="none" stroke="${stroke}" stroke-width="1.15"/>
-        <path d="M-2,-58 Q2,-56 5,-58" fill="none" stroke="${stroke}" stroke-width="1.1"/>
-        <path d="M-11,-70 C-8,-78 6,-78 10,-70 C14,-62 15,-34 13,-12" fill="none" stroke="url(#sandShadow)" stroke-width="4.5"/>
-        <path d="M-12,-60 C-18,-46 -17,-26 -14,-12" fill="none" stroke="${stroke}" stroke-width="${sw}"/>
-        <path d="M12,-60 C18,-46 17,-26 14,-12" fill="none" stroke="${stroke}" stroke-width="${sw}"/>
-        ${arms === 'phone'
-          ? `<path d="M15,-40 L21,-22 L12,-58" fill="none" stroke="url(#sandSculpt)" stroke-width="7"/>
-             <path d="M15,-40 L21,-22 L12,-58" fill="none" stroke="${stroke}" stroke-width="${sw}"/>
-             <rect x="8" y="-73" width="12" height="21" rx="2.5" fill="url(#outfitLight)" stroke="${stroke}" stroke-width="1.35"/>
-             <path d="M-15,-40 L-25,-20 L-12,-10" fill="none" stroke="url(#sandSculpt)" stroke-width="7"/>
-             <path d="M-15,-40 L-25,-20 L-12,-10" fill="none" stroke="${stroke}" stroke-width="${sw}"/>`
-          : arms === 'hair'
-          ? `<path d="M15,-40 L22,-56 L11,-70" fill="none" stroke="url(#sandSculpt)" stroke-width="7"/>
-             <path d="M15,-40 L22,-56 L11,-70" fill="none" stroke="${stroke}" stroke-width="${sw}"/>
-             <path d="M-15,-40 L-24,-20 L-12,-10" fill="none" stroke="url(#sandSculpt)" stroke-width="7"/>
-             <path d="M-15,-40 L-24,-20 L-12,-10" fill="none" stroke="${stroke}" stroke-width="${sw}"/>`
-          : arms === 'up'
-          ? `<path d="M-15,-40 L-26,-66 L-18,-92" fill="none" stroke="url(#sandSculpt)" stroke-width="7"/>
-             <path d="M-15,-40 L-26,-66 L-18,-92" fill="none" stroke="${stroke}" stroke-width="${sw}"/>
-             <path d="M15,-40 L26,-66 L18,-92" fill="none" stroke="url(#sandSculpt)" stroke-width="7"/>
-             <path d="M15,-40 L26,-66 L18,-92" fill="none" stroke="${stroke}" stroke-width="${sw}"/>`
-          : `<path d="M-15,-40 L-25,-20 L-12,-10" fill="none" stroke="url(#sandSculpt)" stroke-width="7"/>
-             <path d="M-15,-40 L-25,-20 L-12,-10" fill="none" stroke="${stroke}" stroke-width="${sw}"/>
-             <path d="M15,-40 L22,-16 L16,8" fill="none" stroke="url(#sandSculpt)" stroke-width="7"/>
-             <path d="M15,-40 L22,-16 L16,8" fill="none" stroke="${stroke}" stroke-width="${sw}"/>`
-        }
+      <g transform="translate(${tx},${ty}) scale(${sc}) rotate(${tilt})" stroke="${outlineStroke}" stroke-width="${outlineWidth}">
+        <path d="M-13,-66 C-23,-54 -25,-30 -20,-6 C-18,4 -14,8 -10,8 L10,8 C14,8 18,4 20,-6 C25,-30 23,-54 13,-66 Z" fill="url(#mannequinDarkCloth)"/>
+        ${legPath}
+        <rect x="-10" y="-12" width="20" height="17" rx="3" fill="url(#mannequinBody)"/>
+        <path d="M-21,-36 C-23,-44 -13,-48 -9,-48 L9,-48 C13,-48 23,-44 21,-36 L13,-11 L-13,-11 Z" fill="url(#mannequinLightCloth)"/>
+        <ellipse cx="0" cy="-65" rx="10.8" ry="13.2" fill="url(#mannequinBody)"/>
+        <path d="M-5,-65 Q-2,-67 1,-65 M4,-65 Q7,-67 9,-65" fill="none" stroke="#5C4738" stroke-width="1.2" stroke-linecap="round"/>
+        <path d="M-2,-58 Q2,-56 5,-58" fill="none" stroke="#5C4738" stroke-width="1.1" stroke-linecap="round"/>
+        <path d="M-11,-70 C-8,-78 6,-78 10,-70 C14,-62 15,-34 13,-12" fill="none" stroke="url(#mannequinShade)" stroke-width="5" stroke-linecap="round"/>
+        ${armPath}
       </g>`;
     };
 
     const drawBoy = (tx, ty, sc = 1, tilt = 0, opts = {}) => {
       const legs = opts.legs || 'stand';
       const arms = opts.arms || 'sides';
+      const legPath = legs === 'sit'
+        ? `<path d="M-13,10 L-27,48 L-17,96 L-8,96 L-17,48 L-2,16 L8,50 L17,96 L26,96 L18,46 L13,10 Z" fill="url(#mannequinDarkCloth)"/>`
+        : legs === 'knees'
+        ? `<path d="M-13,10 L-29,44 L-13,56 L-19,96 L-10,96 L-4,54 L2,54 L8,96 L17,96 L11,56 L24,44 L13,10 Z" fill="url(#mannequinDarkCloth)"/>`
+        : legs === 'walk'
+        ? `<path d="M-13,10 L-24,60 L-30,116 L-19,116 L-11,60 L0,20 L10,60 L22,116 L32,116 L20,58 L13,10 Z" fill="url(#mannequinDarkCloth)"/>`
+        : `<path d="M-13,10 L-15,116 L-5,116 L-2,22 L2,22 L5,116 L15,116 L13,10 Z" fill="url(#mannequinDarkCloth)"/>`;
+
+      const armPath = arms === 'crossed'
+        ? `<path d="M-18,-42 L-24,-22 L10,-22" fill="none" stroke="url(#mannequinBody)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+           <path d="M18,-42 L24,-20 L-8,-18" fill="none" stroke="url(#mannequinBody)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>`
+        : arms === 'hug'
+        ? `<path d="M-18,-42 L-26,-20 L-6,-6" fill="none" stroke="url(#mannequinBody)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+           <path d="M18,-42 L25,-18 L11,-4" fill="none" stroke="url(#mannequinBody)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>`
+        : arms === 'handlebars'
+        ? `<path d="M-18,-42 L-24,-22 L-14,-10" fill="none" stroke="url(#mannequinBody)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+           <path d="M18,-42 L22,-22 L8,-10" fill="none" stroke="url(#mannequinBody)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>`
+        : `<path d="M-18,-42 L-24,-16 L-16,10" fill="none" stroke="url(#mannequinBody)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+           <path d="M18,-42 L24,-16 L16,10" fill="none" stroke="url(#mannequinBody)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>`;
+
       return `
-      <g transform="translate(${tx},${ty}) scale(${sc}) rotate(${tilt})" stroke="${stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round">
-        ${legs === 'sit'
-          ? `<path d="M-13,10 L-27,46 L-15,86 L-7,86 L-16,46 L-2,16 L8,48 L17,86 L25,86 L17,44 L13,10 Z" fill="url(#outfitDark)"/>`
-          : legs === 'knees'
-          ? `<path d="M-13,10 L-27,42 L-11,52 L-4,24 L6,52 L21,42 L13,10 Z" fill="url(#outfitDark)"/>`
-          : legs === 'walk'
-          ? `<path d="M-13,10 L-23,58 L-28,110 L-18,110 L-11,58 L0,18 L10,58 L21,110 L30,110 L19,56 L13,10 Z" fill="url(#outfitDark)"/>`
-          : `<path d="M-13,10 L-15,112 L-5,112 L-2,20 L2,20 L5,112 L15,112 L13,10 Z" fill="url(#outfitDark)"/>`
-        }
-        <path d="M-19,-46 C-21,-30 -17,-10 -14,12 L14,12 C17,-10 21,-30 19,-46 Z" fill="url(#sandSculpt)"/>
-        <!-- Stín pod krkem a bradou -->
-        <path d="M-10,-46 L0,-34 L10,-46 Z" fill="url(#sandShadow)" stroke="none"/>
-        <ellipse cx="0" cy="-66" rx="11.2" ry="13.8" fill="url(#sandSculpt)"/>
-        <path d="M-5,-66 Q-2,-68 1,-66 M4,-66 Q7,-68 9,-66" fill="none" stroke="${stroke}" stroke-width="1.15"/>
-        <!-- Kudrnaté / texturované vlasy jako na figuríně -->
-        <path d="M-11,-69 C-13,-78 -8,-85 -2,-83 C3,-86 9,-83 11,-76 C14,-72 13,-67 11,-66 C7,-70 3,-68 0,-70 C-4,-68 -8,-70 -11,-69 Z" fill="url(#sandShadow)"/>
-        ${arms === 'crossed'
-          ? `<path d="M-18,-42 L-24,-22 L10,-22" fill="none" stroke="url(#sandSculpt)" stroke-width="7.5"/>
-             <path d="M-18,-42 L-24,-22 L10,-22" fill="none" stroke="${stroke}" stroke-width="${sw}"/>
-             <path d="M18,-42 L24,-20 L-8,-18" fill="none" stroke="url(#sandSculpt)" stroke-width="7.5"/>
-             <path d="M18,-42 L24,-20 L-8,-18" fill="none" stroke="${stroke}" stroke-width="${sw}"/>`
-          : arms === 'hug'
-          ? `<path d="M-18,-42 L-26,-20 L-6,-6" fill="none" stroke="url(#sandSculpt)" stroke-width="7.5"/>
-             <path d="M-18,-42 L-26,-20 L-6,-6" fill="none" stroke="${stroke}" stroke-width="${sw}"/>
-             <path d="M18,-42 L25,-18 L11,-4" fill="none" stroke="url(#sandSculpt)" stroke-width="7.5"/>
-             <path d="M18,-42 L25,-18 L11,-4" fill="none" stroke="${stroke}" stroke-width="${sw}"/>`
-          : arms === 'handlebars'
-          ? `<path d="M-18,-42 L-24,-22 L-14,-10" fill="none" stroke="url(#sandSculpt)" stroke-width="7.5"/>
-             <path d="M-18,-42 L-24,-22 L-14,-10" fill="none" stroke="${stroke}" stroke-width="${sw}"/>
-             <path d="M18,-42 L22,-22 L8,-10" fill="none" stroke="url(#sandSculpt)" stroke-width="7.5"/>
-             <path d="M18,-42 L22,-22 L8,-10" fill="none" stroke="${stroke}" stroke-width="${sw}"/>`
-          : `<path d="M-18,-42 L-24,-16 L-16,10" fill="none" stroke="url(#sandSculpt)" stroke-width="7.5"/>
-             <path d="M-18,-42 L-24,-16 L-16,10" fill="none" stroke="${stroke}" stroke-width="${sw}"/>
-             <path d="M18,-42 L24,-16 L16,10" fill="none" stroke="url(#sandSculpt)" stroke-width="7.5"/>
-             <path d="M18,-42 L24,-16 L16,10" fill="none" stroke="${stroke}" stroke-width="${sw}"/>`
-        }
+      <g transform="translate(${tx},${ty}) scale(${sc}) rotate(${tilt})" stroke="${outlineStroke}" stroke-width="${outlineWidth}">
+        ${legPath}
+        <path d="M-19,-46 C-21,-30 -17,-10 -14,12 L14,12 C17,-10 21,-30 19,-46 Z" fill="url(#mannequinBody)"/>
+        <path d="M-10,-46 L0,-34 L10,-46 Z" fill="url(#mannequinShade)" stroke="none"/>
+        <ellipse cx="0" cy="-66" rx="11.2" ry="13.8" fill="url(#mannequinBody)"/>
+        <path d="M-5,-66 Q-2,-68 1,-66 M4,-66 Q7,-68 9,-66" fill="none" stroke="#5C4738" stroke-width="1.2" stroke-linecap="round"/>
+        <path d="M-11,-69 C-13,-78 -8,-85 -2,-83 C3,-86 9,-83 11,-76 C14,-72 13,-67 11,-66 C7,-70 3,-68 0,-70 C-4,-68 -8,-70 -11,-69 Z" fill="url(#mannequinShade)"/>
+        ${armPath}
       </g>`;
     };
 
     const map = {
-      p01_hug_back: props.sun + drawBoy(118, 126, 0.95, -2, { arms: 'hug' }) + drawGirl(86, 134, 0.92, 2, { legs: 'stand', arms: 'hip' }),
-      p02_forehead: props.sun + drawBoy(120, 126, 0.95, -5, { arms: 'hug' }) + drawGirl(84, 134, 0.92, 5, { arms: 'hair' }),
-      p03_walk_lookback: drawBoy(122, 128, 0.94, 0, { legs: 'walk', arms: 'sides' }) + drawGirl(80, 134, 0.92, -3, { legs: 'step', arms: 'hip' }),
-      p04_street_knee: drawBoy(122, 126, 0.95, -2, { arms: 'sides' }) + drawGirl(82, 134, 0.92, 3, { legs: 'step', arms: 'hip' }),
-      p05_neck_close: drawBoy(118, 130, 1.02, -3, { arms: 'hug' }) + drawGirl(84, 136, 0.98, 4, { arms: 'hair' }),
-      p06_dip_sunset: props.sun + drawBoy(122, 126, 0.95, -6, { arms: 'hug' }) + drawGirl(82, 138, 0.92, -18, { legs: 'step', arms: 'hip' }),
-      p07_cheek_kiss: drawBoy(118, 128, 0.98, -7, { arms: 'hug' }) + drawGirl(84, 135, 0.95, 2, { arms: 'hip' }),
-      p08_sit_stairs: props.stairs + drawBoy(118, 128, 0.94, -2, { legs: 'sit', arms: 'sides' }) + drawGirl(84, 134, 0.9, 4, { legs: 'sit', arms: 'hip' }),
-      p09_forehead_kiss: drawBoy(116, 128, 0.98, -3, { arms: 'hug' }) + drawGirl(85, 136, 0.95, 2, { arms: 'hip' }),
-      p10_cafe_table: props.cafe + drawBoy(126, 130, 0.94, -3, { legs: 'sit', arms: 'sides' }) + drawGirl(76, 134, 0.92, 4, { legs: 'sit', arms: 'hip' }),
-      p11_walk_laugh: drawBoy(122, 128, 0.95, 2, { legs: 'walk', arms: 'sides' }) + drawGirl(82, 134, 0.92, -2, { legs: 'step', arms: 'hip' }),
-      p12_back_view: props.sun + drawBoy(116, 126, 0.95, 1, { arms: 'hug' }) + drawGirl(88, 134, 0.92, -1, { arms: 'hip' }),
-      p13_lift_joy: drawBoy(114, 126, 0.95, -2, { arms: 'hug' }) + drawGirl(88, 112, 0.92, 4, { legs: 'step', arms: 'up' }),
-      p14_back_pockets: drawBoy(120, 128, 0.95, -2, { legs: 'walk', arms: 'sides' }) + drawGirl(84, 134, 0.92, 2, { legs: 'step', arms: 'hip' }),
-      p15_mirror_couple: props.mirror + drawBoy(118, 128, 0.94, -2, { arms: 'sides' }) + drawGirl(84, 134, 0.9, 3, { arms: 'phone' }),
-      p16_selfie05_couple: drawBoy(120, 148, 1.12, -5, { arms: 'sides' }) + drawGirl(80, 152, 1.1, 6, { arms: 'phone' }),
-      p17_picnic_blanket: props.blanket + drawBoy(122, 142, 0.92, -2, { legs: 'knees', arms: 'sides' }) + drawGirl(82, 146, 0.9, 3, { legs: 'sit', arms: 'hip' }),
-      p18_back_to_back: drawBoy(122, 128, 0.95, -2, { arms: 'crossed' }) + drawGirl(82, 134, 0.92, 3, { arms: 'hip' }),
-      p19_street_dance: drawBoy(120, 128, 0.95, -4, { legs: 'walk', arms: 'sides' }) + drawGirl(84, 134, 0.92, 8, { legs: 'step', arms: 'up' }),
-      p20_car_hood_couple: props.hood + drawBoy(124, 116, 0.86, -2, { legs: 'sit', arms: 'hug' }) + drawGirl(94, 122, 0.84, 3, { legs: 'sit', arms: 'hip' }),
-      p21_joined_hands: drawBoy(118, 132, 0.98, 0, { legs: 'walk', arms: 'hug' }) + drawGirl(85, 136, 0.95, 0, { legs: 'step', arms: 'hip' }),
-      p22_bridge_rail: props.rail + drawBoy(118, 126, 0.95, -2, { arms: 'sides' }) + drawGirl(84, 132, 0.92, 3, { arms: 'hip' }),
-      p23_silhouette_pair: props.sun + drawBoy(118, 128, 0.95, -4, { arms: 'hug' }) + drawGirl(85, 135, 0.92, 4, { arms: 'hair' }),
-      p24_low_wall_couple: drawBoy(120, 128, 0.95, -2, { arms: 'sides' }) + drawGirl(85, 134, 0.92, 2, { legs: 'sit', arms: 'hip' }),
-      p25_car_seats: props.car + drawBoy(120, 122, 0.88, -2, { legs: 'sit', arms: 'sides' }) + drawGirl(86, 126, 0.86, 3, { legs: 'sit', arms: 'hip' }),
+      p01_hug_back: props.sun + drawBoy(118, 124, 0.92, -2, { arms: 'hug' }) + drawGirl(86, 130, 0.9, 2, { legs: 'stand', arms: 'hip' }),
+      p02_forehead: props.sun + drawBoy(120, 124, 0.92, -5, { arms: 'hug' }) + drawGirl(84, 130, 0.9, 5, { arms: 'hair' }),
+      p03_walk_lookback: drawBoy(122, 124, 0.92, 0, { legs: 'walk', arms: 'sides' }) + drawGirl(80, 130, 0.9, -3, { legs: 'step', arms: 'hip' }),
+      p04_street_knee: drawBoy(122, 124, 0.92, -2, { arms: 'sides' }) + drawGirl(82, 130, 0.9, 3, { legs: 'step', arms: 'hip' }),
+      p05_neck_close: drawBoy(118, 126, 0.96, -3, { arms: 'hug' }) + drawGirl(84, 132, 0.94, 4, { arms: 'hair' }),
+      p06_dip_sunset: props.sun + drawBoy(122, 124, 0.92, -6, { arms: 'hug' }) + drawGirl(82, 134, 0.9, -18, { legs: 'step', arms: 'hip' }),
+      p07_cheek_kiss: drawBoy(118, 126, 0.94, -7, { arms: 'hug' }) + drawGirl(84, 132, 0.92, 2, { arms: 'hip' }),
+      p08_sit_stairs: props.stairs + drawBoy(118, 126, 0.92, -2, { legs: 'sit', arms: 'sides' }) + drawGirl(84, 132, 0.88, 4, { legs: 'sit', arms: 'hip' }),
+      p09_forehead_kiss: drawBoy(116, 126, 0.94, -3, { arms: 'hug' }) + drawGirl(85, 132, 0.92, 2, { arms: 'hip' }),
+      p10_cafe_table: props.cafe + drawBoy(126, 128, 0.92, -3, { legs: 'sit', arms: 'sides' }) + drawGirl(76, 132, 0.9, 4, { legs: 'sit', arms: 'hip' }),
+      p11_walk_laugh: drawBoy(122, 124, 0.92, 2, { legs: 'walk', arms: 'sides' }) + drawGirl(82, 130, 0.9, -2, { legs: 'step', arms: 'hip' }),
+      p12_back_view: props.sun + drawBoy(116, 124, 0.92, 1, { arms: 'hug' }) + drawGirl(88, 130, 0.9, -1, { arms: 'hip' }),
+      p13_lift_joy: drawBoy(114, 124, 0.92, -2, { arms: 'hug' }) + drawGirl(88, 110, 0.9, 4, { legs: 'step', arms: 'up' }),
+      p14_back_pockets: drawBoy(120, 124, 0.92, -2, { legs: 'walk', arms: 'sides' }) + drawGirl(84, 130, 0.9, 2, { legs: 'step', arms: 'hip' }),
+      p15_mirror_couple: props.mirror + drawBoy(118, 124, 0.92, -2, { arms: 'sides' }) + drawGirl(84, 130, 0.88, 3, { arms: 'phone' }),
+      p16_selfie05_couple: drawBoy(120, 138, 1.02, -5, { arms: 'sides' }) + drawGirl(80, 142, 1.0, 6, { arms: 'phone' }),
+      p17_picnic_blanket: props.blanket + drawBoy(122, 134, 0.9, -2, { legs: 'knees', arms: 'sides' }) + drawGirl(82, 138, 0.88, 3, { legs: 'sit', arms: 'hip' }),
+      p18_back_to_back: drawBoy(122, 124, 0.92, -2, { arms: 'crossed' }) + drawGirl(82, 130, 0.9, 3, { arms: 'hip' }),
+      p19_street_dance: drawBoy(120, 124, 0.92, -4, { legs: 'walk', arms: 'sides' }) + drawGirl(84, 130, 0.9, 8, { legs: 'step', arms: 'up' }),
+      p20_car_hood_couple: props.hood + drawBoy(124, 114, 0.84, -2, { legs: 'sit', arms: 'hug' }) + drawGirl(94, 120, 0.82, 3, { legs: 'sit', arms: 'hip' }),
+      p21_joined_hands: drawBoy(118, 126, 0.94, 0, { legs: 'walk', arms: 'hug' }) + drawGirl(85, 130, 0.92, 0, { legs: 'step', arms: 'hip' }),
+      p22_bridge_rail: props.rail + drawBoy(118, 124, 0.92, -2, { arms: 'sides' }) + drawGirl(84, 130, 0.9, 3, { arms: 'hip' }),
+      p23_silhouette_pair: props.sun + drawBoy(118, 124, 0.92, -4, { arms: 'hug' }) + drawGirl(85, 130, 0.9, 4, { arms: 'hair' }),
+      p24_low_wall_couple: drawBoy(120, 124, 0.92, -2, { arms: 'sides' }) + drawGirl(85, 130, 0.9, 2, { legs: 'sit', arms: 'hip' }),
+      p25_car_seats: props.car + drawBoy(120, 120, 0.86, -2, { legs: 'sit', arms: 'sides' }) + drawGirl(86, 124, 0.84, 3, { legs: 'sit', arms: 'hip' }),
 
-      p26_boy_walk: drawBoy(100, 128, 0.98, 1, { legs: 'walk', arms: 'sides' }),
-      p27_boy_stairs: props.stairs + drawBoy(100, 126, 0.96, 1, { legs: 'sit', arms: 'sides' }),
-      p28_boy_wall: drawBoy(102, 128, 0.98, -3, { arms: 'crossed' }),
-      p29_boy_watch: drawBoy(100, 128, 1.0, 1, { arms: 'sides' }),
-      p30_boy_cap: drawBoy(100, 128, 1.0, -2, { arms: 'sides' }),
-      p31_boy_lookback: drawBoy(100, 128, 0.98, 3, { legs: 'walk', arms: 'sides' }),
-      p32_boy_arms: drawBoy(100, 128, 1.0, 0, { arms: 'crossed' }),
-      p33_boy_rail: props.rail + drawBoy(100, 128, 0.98, -2, { arms: 'sides' }),
-      p34_boy_cafe: props.cafe + drawBoy(100, 128, 0.98, 1, { legs: 'sit', arms: 'sides' }),
-      p35_boy_mirror: props.mirror + drawBoy(100, 128, 0.96, -2, { arms: 'sides' }),
-      p36_boy_low: drawBoy(100, 124, 1.06, 0, { arms: 'crossed' }),
-      p37_boy_jacket: drawBoy(100, 128, 1.0, -2, { arms: 'sides' }),
-      p38_boy_curb: drawBoy(100, 144, 0.96, 2, { legs: 'knees', arms: 'sides' }),
-      p39_boy_car_door: props.car + drawBoy(92, 120, 0.92, -2, { arms: 'crossed' }),
-      p40_boy_driver: props.car + drawBoy(104, 122, 0.9, 2, { legs: 'sit', arms: 'sides' }),
-      p41_boy_gym: props.mirror + drawBoy(100, 128, 1.02, 0, { arms: 'crossed' }),
-      p42_boy_bench: props.rail + drawBoy(100, 128, 0.96, -2, { legs: 'sit', arms: 'crossed' }),
-      p43_boy_crosswalk: drawBoy(100, 128, 0.98, 2, { legs: 'walk', arms: 'sides' }),
-      p44_boy_selfie05: drawBoy(100, 148, 1.14, -4, { arms: 'sides' }),
-      p45_boy_sunglasses: drawBoy(100, 128, 1.0, 1, { arms: 'sides' }),
-      p46_boy_back_view: props.sun + drawBoy(100, 128, 0.98, 0, { arms: 'sides' }),
-      p47_boy_night_lamp: props.sun + drawBoy(100, 128, 1.0, -2, { arms: 'sides' }),
-      // Uvnitř v autě se sluncem přes obličej
-      p48_boy_car_sun: props.carInterior + drawBoy(108, 152, 1.12, 3, { legs: 'sit', arms: 'sides' }),
-      p49_boy_pole: drawBoy(102, 128, 0.98, -3, { arms: 'sides' }),
-      p50_boy_wall_sit: drawBoy(100, 138, 0.96, -2, { legs: 'sit', arms: 'sides' }),
+      p26_boy_walk: drawBoy(100, 124, 0.94, 1, { legs: 'walk', arms: 'sides' }),
+      p27_boy_stairs: props.stairs + drawBoy(100, 124, 0.92, 1, { legs: 'sit', arms: 'sides' }),
+      p28_boy_wall: drawBoy(102, 124, 0.94, -3, { arms: 'crossed' }),
+      p29_boy_watch: drawBoy(100, 124, 0.94, 1, { arms: 'sides' }),
+      p30_boy_cap: drawBoy(100, 124, 0.94, -2, { arms: 'sides' }),
+      p31_boy_lookback: drawBoy(100, 124, 0.94, 3, { legs: 'walk', arms: 'sides' }),
+      p32_boy_arms: drawBoy(100, 124, 0.94, 0, { arms: 'crossed' }),
+      p33_boy_rail: props.rail + drawBoy(100, 124, 0.94, -2, { arms: 'sides' }),
+      p34_boy_cafe: props.cafe + drawBoy(100, 124, 0.94, 1, { legs: 'sit', arms: 'sides' }),
+      p35_boy_mirror: props.mirror + drawBoy(100, 124, 0.92, -2, { arms: 'sides' }),
+      p36_boy_low: drawBoy(100, 122, 0.98, 0, { arms: 'crossed' }),
+      p37_boy_jacket: drawBoy(100, 124, 0.94, -2, { arms: 'sides' }),
+      p38_boy_curb: drawBoy(100, 134, 0.92, 2, { legs: 'knees', arms: 'sides' }),
+      p39_boy_car_door: props.car + drawBoy(92, 118, 0.88, -2, { arms: 'crossed' }),
+      p40_boy_driver: props.car + drawBoy(104, 120, 0.86, 2, { legs: 'sit', arms: 'sides' }),
+      p41_boy_gym: props.mirror + drawBoy(100, 124, 0.96, 0, { arms: 'crossed' }),
+      p42_boy_bench: props.rail + drawBoy(100, 124, 0.92, -2, { legs: 'sit', arms: 'crossed' }),
+      p43_boy_crosswalk: drawBoy(100, 124, 0.94, 2, { legs: 'walk', arms: 'sides' }),
+      p44_boy_selfie05: drawBoy(100, 138, 1.04, -4, { arms: 'sides' }),
+      p45_boy_sunglasses: drawBoy(100, 124, 0.94, 1, { arms: 'sides' }),
+      p46_boy_back_view: props.sun + drawBoy(100, 124, 0.94, 0, { arms: 'sides' }),
+      p47_boy_night_lamp: props.sun + drawBoy(100, 124, 0.94, -2, { arms: 'sides' }),
+      p48_boy_car_sun: props.carInterior + drawBoy(108, 138, 1.02, 3, { legs: 'sit', arms: 'sides' }),
+      p49_boy_pole: drawBoy(102, 124, 0.94, -3, { arms: 'sides' }),
+      p50_boy_wall_sit: drawBoy(100, 130, 0.92, -2, { legs: 'sit', arms: 'sides' }),
 
-      p51_girl_hair: drawGirl(100, 134, 1.0, 2, { arms: 'hair' }),
-      p52_girl_lookback: drawGirl(100, 134, 0.98, -4, { legs: 'step', arms: 'hip' }),
-      p53_girl_hip: drawGirl(100, 134, 0.98, 2, { legs: 'step', arms: 'hip' }),
-      p54_girl_cafe: props.cafe + drawGirl(100, 134, 1.0, 2, { legs: 'sit', arms: 'hair' }),
-      p55_girl_selfie05: drawGirl(100, 152, 1.16, 4, { arms: 'phone' }),
-      p56_girl_mirror: props.mirror + drawGirl(100, 134, 0.98, 2, { arms: 'phone' }),
-      p57_girl_stairs: props.stairs + drawGirl(100, 130, 0.96, 2, { legs: 'sit', arms: 'hip' }),
-      p58_girl_bag: drawGirl(100, 134, 0.98, -2, { legs: 'step', arms: 'hip' }),
-      p59_girl_sun: props.sun + drawGirl(100, 134, 1.0, 3, { arms: 'hair' }),
-      p60_girl_blanket_sit: props.blanket + drawGirl(100, 144, 0.96, 2, { legs: 'knees', arms: 'hip' }),
-      p61_girl_rail: props.rail + drawGirl(100, 134, 0.98, -2, { arms: 'hair' }),
-      p62_girl_light_selfie: drawGirl(100, 148, 1.14, 3, { arms: 'phone' }),
-      p63_girl_walk: drawGirl(100, 134, 0.98, -2, { legs: 'step', arms: 'hip' }),
-      p64_girl_coffee_walk: drawGirl(100, 134, 0.98, 2, { legs: 'step', arms: 'hair' }),
-      p65_girl_high_seat: drawGirl(100, 136, 0.96, 2, { legs: 'sit', arms: 'hip' }),
-      p66_girl_silhouette: props.sun + drawGirl(100, 134, 1.0, 2, { arms: 'hair' }),
-      p67_girl_profile: drawGirl(100, 134, 1.0, 4, { arms: 'hip' }),
-      p68_girl_coat: drawGirl(100, 134, 0.98, -2, { legs: 'step', arms: 'hip' }),
-      p69_girl_car_passenger: props.carInterior + drawGirl(106, 152, 1.1, 2, { legs: 'sit', arms: 'phone' }),
-      p70_girl_hands_cup: props.cafe + drawGirl(100, 136, 1.02, 2, { legs: 'sit', arms: 'hip' }),
-      p71_girl_gym_mirror: props.mirror + drawGirl(100, 134, 0.98, 2, { arms: 'phone' }),
-      p72_girl_tree: drawGirl(102, 134, 0.98, -2, { arms: 'hair' }),
-      p73_girl_chin_hands: props.stairs + drawGirl(100, 134, 0.98, 2, { legs: 'knees', arms: 'hip' }),
-      p74_girl_flowers: drawGirl(100, 134, 1.0, 2, { arms: 'hip' }),
-      p75_girl_jump: drawGirl(100, 120, 0.98, 4, { legs: 'step', arms: 'up' }),
+      p51_girl_hair: drawGirl(100, 130, 0.94, 2, { arms: 'hair' }),
+      p52_girl_lookback: drawGirl(100, 130, 0.94, -4, { legs: 'step', arms: 'hip' }),
+      p53_girl_hip: drawGirl(100, 130, 0.94, 2, { legs: 'step', arms: 'hip' }),
+      p54_girl_cafe: props.cafe + drawGirl(100, 130, 0.94, 2, { legs: 'sit', arms: 'hair' }),
+      p55_girl_selfie05: drawGirl(100, 140, 1.04, 4, { arms: 'phone' }),
+      p56_girl_mirror: props.mirror + drawGirl(100, 130, 0.94, 2, { arms: 'phone' }),
+      p57_girl_stairs: props.stairs + drawGirl(100, 128, 0.92, 2, { legs: 'sit', arms: 'hip' }),
+      p58_girl_bag: drawGirl(100, 130, 0.94, -2, { legs: 'step', arms: 'hip' }),
+      p59_girl_sun: props.sun + drawGirl(100, 130, 0.94, 3, { arms: 'hair' }),
+      p60_girl_blanket_sit: props.blanket + drawGirl(100, 136, 0.92, 2, { legs: 'knees', arms: 'hip' }),
+      p61_girl_rail: props.rail + drawGirl(100, 130, 0.94, -2, { arms: 'hair' }),
+      p62_girl_light_selfie: drawGirl(100, 138, 1.04, 3, { arms: 'phone' }),
+      p63_girl_walk: drawGirl(100, 130, 0.94, -2, { legs: 'step', arms: 'hip' }),
+      p64_girl_coffee_walk: drawGirl(100, 130, 0.94, 2, { legs: 'step', arms: 'hair' }),
+      p65_girl_high_seat: drawGirl(100, 130, 0.92, 2, { legs: 'sit', arms: 'hip' }),
+      p66_girl_silhouette: props.sun + drawGirl(100, 130, 0.94, 2, { arms: 'hair' }),
+      p67_girl_profile: drawGirl(100, 130, 0.94, 4, { arms: 'hip' }),
+      p68_girl_coat: drawGirl(100, 130, 0.94, -2, { legs: 'step', arms: 'hip' }),
+      p69_girl_car_passenger: props.carInterior + drawGirl(106, 138, 1.02, 2, { legs: 'sit', arms: 'phone' }),
+      p70_girl_hands_cup: props.cafe + drawGirl(100, 130, 0.94, 2, { legs: 'sit', arms: 'hip' }),
+      p71_girl_gym_mirror: props.mirror + drawGirl(100, 130, 0.94, 2, { arms: 'phone' }),
+      p72_girl_tree: drawGirl(102, 130, 0.94, -2, { arms: 'hair' }),
+      p73_girl_chin_hands: props.stairs + drawGirl(100, 130, 0.94, 2, { legs: 'knees', arms: 'hip' }),
+      p74_girl_flowers: drawGirl(100, 130, 0.94, 2, { arms: 'hip' }),
+      p75_girl_jump: drawGirl(100, 118, 0.94, 4, { legs: 'step', arms: 'up' }),
 
-      p76_wide05_group: drawBoy(120, 148, 1.12, -5, { arms: 'sides' }) + drawGirl(80, 152, 1.1, 6, { arms: 'phone' }),
-      p77_gym_mirror_boy: props.mirror + drawBoy(100, 128, 1.02, 0, { arms: 'crossed' }),
-      p78_car_front_low: props.hood + drawBoy(112, 114, 0.88, -2, { legs: 'sit', arms: 'crossed' }),
-      p79_car_trunk: props.car + drawBoy(104, 118, 0.9, -2, { legs: 'sit', arms: 'sides' }),
-      p80_car_lights: props.car + drawBoy(96, 120, 0.92, 0, { arms: 'sides' }),
-      p81_car_mirror_selfie: props.car + drawGirl(104, 122, 0.92, 2, { legs: 'sit', arms: 'phone' }),
-      p82_elevator_mirror: props.mirror + drawBoy(100, 128, 0.94, -2, { arms: 'sides' }),
-      p83_cafe_window: props.cafe + drawGirl(100, 134, 0.98, 2, { legs: 'sit', arms: 'hip' }),
-      p84_center_stairs: props.stairs + drawBoy(100, 128, 0.98, 0, { legs: 'walk', arms: 'sides' }),
-      p85_blue_hour: props.rail + drawGirl(100, 134, 0.98, -2, { arms: 'hair' }),
-      p86_water_rail: props.rail + drawBoy(100, 128, 0.98, -2, { arms: 'sides' }),
-      p87_neon_window: drawGirl(100, 134, 1.0, 2, { arms: 'hair' }),
-      p88_bike_handlebar: props.bike + drawBoy(104, 122, 0.88, 2, { legs: 'sit', arms: 'handlebars' }),
-      p89_flash_selfie05: drawGirl(100, 150, 1.16, 3, { arms: 'phone' }),
-      p90_pier_walk: drawGirl(100, 134, 0.98, -2, { legs: 'step', arms: 'hip' }),
-      p91_path_trees: drawBoy(100, 128, 0.98, 1, { legs: 'walk', arms: 'sides' }),
-      p92_topdown_blanket: props.blanket + drawGirl(100, 144, 0.96, 3, { legs: 'knees', arms: 'hip' }),
-      p93_candle_table: props.cafe + drawBoy(100, 130, 1.0, -2, { legs: 'sit', arms: 'sides' }),
-      p94_fitting_mirror: props.mirror + drawBoy(100, 128, 0.96, -2, { arms: 'sides' }),
-      p95_sneakers_detail: drawBoy(100, 136, 1.02, 0, { legs: 'walk', arms: 'sides' }),
-      p96_park_bench: props.rail + drawBoy(100, 128, 0.96, -2, { legs: 'sit', arms: 'sides' }),
-      p97_color_wall: drawBoy(100, 128, 0.98, -2, { arms: 'sides' }),
-      p98_window_selfie: drawGirl(100, 148, 1.14, 3, { arms: 'phone' }),
-      p99_train_window: props.cafe + drawGirl(100, 134, 0.98, 2, { legs: 'sit', arms: 'hair' }),
-      p100_summit_arms: props.sun + drawGirl(100, 132, 0.98, 0, { arms: 'up' })
+      p76_wide05_group: drawBoy(120, 138, 1.02, -5, { arms: 'sides' }) + drawGirl(80, 142, 1.0, 6, { arms: 'phone' }),
+      p77_gym_mirror_boy: props.mirror + drawBoy(100, 124, 0.96, 0, { arms: 'crossed' }),
+      p78_car_front_low: props.hood + drawBoy(112, 112, 0.84, -2, { legs: 'sit', arms: 'crossed' }),
+      p79_car_trunk: props.car + drawBoy(104, 116, 0.86, -2, { legs: 'sit', arms: 'sides' }),
+      p80_car_lights: props.car + drawBoy(96, 118, 0.88, 0, { arms: 'sides' }),
+      p81_car_mirror_selfie: props.car + drawGirl(104, 120, 0.88, 2, { legs: 'sit', arms: 'phone' }),
+      p82_elevator_mirror: props.mirror + drawBoy(100, 124, 0.9, -2, { arms: 'sides' }),
+      p83_cafe_window: props.cafe + drawGirl(100, 130, 0.94, 2, { legs: 'sit', arms: 'hip' }),
+      p84_center_stairs: props.stairs + drawBoy(100, 124, 0.94, 0, { legs: 'walk', arms: 'sides' }),
+      p85_blue_hour: props.rail + drawGirl(100, 130, 0.94, -2, { arms: 'hair' }),
+      p86_water_rail: props.rail + drawBoy(100, 124, 0.94, -2, { arms: 'sides' }),
+      p87_neon_window: drawGirl(100, 130, 0.94, 2, { arms: 'hair' }),
+      p88_bike_handlebar: props.bike + drawBoy(104, 120, 0.84, 2, { legs: 'sit', arms: 'handlebars' }),
+      p89_flash_selfie05: drawGirl(100, 140, 1.04, 3, { arms: 'phone' }),
+      p90_pier_walk: drawGirl(100, 130, 0.94, -2, { legs: 'step', arms: 'hip' }),
+      p91_path_trees: drawBoy(100, 124, 0.94, 1, { legs: 'walk', arms: 'sides' }),
+      p92_topdown_blanket: props.blanket + drawGirl(100, 136, 0.92, 3, { legs: 'knees', arms: 'hip' }),
+      p93_candle_table: props.cafe + drawBoy(100, 124, 0.94, -2, { legs: 'sit', arms: 'sides' }),
+      p94_fitting_mirror: props.mirror + drawBoy(100, 124, 0.92, -2, { arms: 'sides' }),
+      p95_sneakers_detail: drawBoy(100, 128, 0.94, 0, { legs: 'walk', arms: 'sides' }),
+      p96_park_bench: props.rail + drawBoy(100, 124, 0.92, -2, { legs: 'sit', arms: 'sides' }),
+      p97_color_wall: drawBoy(100, 124, 0.94, -2, { arms: 'sides' }),
+      p98_window_selfie: drawGirl(100, 138, 1.04, 3, { arms: 'phone' }),
+      p99_train_window: props.cafe + drawGirl(100, 130, 0.94, 2, { legs: 'sit', arms: 'hair' }),
+      p100_summit_arms: props.sun + drawGirl(100, 128, 0.94, 0, { arms: 'up' })
     };
 
-    const content = map[scene] || drawBoy(100, 128, 0.98, 0, { arms: 'sides' });
-    return `<svg viewBox="0 0 200 260" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">${defs}${backdrop}${content}</svg>`;
+    const content = map[scene] || drawBoy(100, 124, 0.94, 0, { arms: 'sides' });
+    return `<svg viewBox="0 0 200 270" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">${defs}${backdrop}${content}</svg>`;
   }
 
   function handleAvatarUpload(e) {
