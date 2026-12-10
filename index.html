@@ -1557,7 +1557,7 @@
       <div class="card mt-12">
         <strong>Odeslat žádost o přátelství / kód</strong>
         <p class="muted mt-8" style="font-size:0.8rem;">
-          Zadej jméno nebo ID. Žádost se okamžitě doručí do seznamu žádostí (a při stažení stránky dolů nebo kliknutí na ↻ se znova načte).
+          Zadej jméno nebo ID. Žádost se okamžitě doručí do seznamu žádostí.
         </p>
         <div class="search-row mt-8" style="margin-bottom:0;">
           <input class="search-input" id="friendNameInput" type="text" placeholder="Jméno nebo 8místné ID..." />
@@ -1611,17 +1611,6 @@
 
         <div class="mt-12 stack-8">
           <input class="ctrl-input" id="editProfileName" type="text" placeholder="Tvoje jméno / přezdívka" />
-          <div class="row-gap">
-            <select class="ctrl-select" id="editProfileGender" style="flex:1;">
-              <option value="">Pohlaví: neuvedeno</option>
-              <option value="muž">Muž</option>
-              <option value="žena">Žena</option>
-              <option value="jiné">Jiné</option>
-            </select>
-            <input class="ctrl-input" id="editProfileAge" type="number" min="10" max="120" placeholder="Věk" style="width:120px;" />
-          </div>
-          <input class="ctrl-input" id="editProfilePhone" type="tel" placeholder="Telefonní číslo" />
-          <input class="ctrl-input" id="editProfileEmail" type="email" placeholder="E-mail" />
           <textarea class="ctrl-input" id="editProfileBio" rows="2" placeholder="Tvoje bio..."></textarea>
           <button class="btn-primary" id="btnSaveProfile" type="button">Uložit profil</button>
         </div>
@@ -1646,7 +1635,7 @@
       <div id="settingsMainMenu">
         <div class="settings-section">
           <button type="button" class="setting-link-item" data-subpage="account">
-            <div><div class="setting-title">1. Účet, údaje profilu a heslo</div><div class="setting-desc">Jméno, pohlaví, věk, telefon, e-mail, heslo, registrace a přihlášení</div></div>
+            <div><div class="setting-title">1. Účet, údaje profilu a heslo</div><div class="setting-desc">Jméno, registrace a přihlášení</div></div>
             <span>›</span>
           </button>
           <button type="button" class="setting-link-item" data-subpage="appearance">
@@ -1654,61 +1643,20 @@
             <span>›</span>
           </button>
           <button type="button" class="setting-link-item" data-subpage="camera">
-            <div><div class="setting-title">3. Kamera, šablony a úpravy</div><div class="setting-desc">Poměr stran, samospoušť, průhlednost, mřížka, zvuky a kvalita</div></div>
-            <span>›</span>
-          </button>
-          <button type="button" class="setting-link-item" data-subpage="privacy">
-            <div><div class="setting-title">4. Soukromí a bezpečnost</div><div class="setting-desc">Veřejný profil, potvrzení mazání a hashování hesel</div></div>
+            <div><div class="setting-title">3. Kamera, šablony a úpravy</div><div class="setting-desc">Editor po focení, kvalita a předvolby</div></div>
             <span>›</span>
           </button>
           <button type="button" class="setting-link-item" data-subpage="backup">
-            <div><div class="setting-title">5. Záloha, obnovení a data</div><div class="setting-desc">Export/import JSON, využití úložiště, odznaky a reset</div></div>
-            <span>›</span>
-          </button>
-          <button type="button" class="setting-link-item" data-subpage="friends_cfg">
-            <div><div class="setting-title">6. Přátelé, sdílení a ID</div><div class="setting-desc">ID přítele, nové ID, příjem tipů a výchozí štítek kontaktu</div></div>
-            <span>›</span>
-          </button>
-          <button type="button" class="setting-link-item" data-subpage="poses_cfg">
-            <div><div class="setting-title">7. Pózy, filtry a nápady</div><div class="setting-desc">Výchozí kategorie, odpočet pózy dne a tipy</div></div>
-            <span>›</span>
-          </button>
-          <button type="button" class="setting-link-item" data-subpage="gallery_cfg">
-            <div><div class="setting-title">8. Galerie, snímky a editor</div><div class="setting-desc">Datum pod fotkou a předvolby úprav po focení</div></div>
-            <span>›</span>
-          </button>
-          <button type="button" class="setting-link-item" data-subpage="audio_cfg">
-            <div><div class="setting-title">9. Zvuky a zpětná vazba</div><div class="setting-desc">Pípnutí při odpočtu, upozornění (toast) a tichý režim</div></div>
-            <span>›</span>
-          </button>
-          <button type="button" class="setting-link-item" data-subpage="controls_cfg">
-            <div><div class="setting-title">10. Ovládání, zkratky a gesta</div><div class="setting-desc">Klávesové zkratky na PC a chování tlačítka Zpět</div></div>
-            <span>›</span>
-          </button>
-          <button type="button" class="setting-link-item" data-subpage="planner_cfg">
-            <div><div class="setting-title">11. Plánovač focení a podmínky</div><div class="setting-desc">Tipy pro horší světlo, počasí a rychlý plán</div></div>
-            <span>›</span>
-          </button>
-          <button type="button" class="setting-link-item" data-subpage="reminders_cfg">
-            <div><div class="setting-title">12. Připomínky a upozornění v appce</div><div class="setting-desc">Hlídání místa v lokální paměti prohlížeče</div></div>
-            <span>›</span>
-          </button>
-          <button type="button" class="setting-link-item" data-subpage="access_cfg">
-            <div><div class="setting-title">13. Přístupnost a čitelnost</div><div class="setting-desc">Vyšší kontrast okrajů a čitelnost</div></div>
-            <span>›</span>
-          </button>
-          <button type="button" class="setting-link-item" data-subpage="db_cfg">
-            <div><div class="setting-title">14. Databáze, API a synchronizace</div><div class="setting-desc">Stav lokální databáze, URL backendu a test spojení</div></div>
+            <div><div class="setting-title">4. Záloha, paměť a odznaky</div><div class="setting-desc">Export/import, využití úložiště a reset</div></div>
             <span>›</span>
           </button>
           <button type="button" class="setting-link-item" data-subpage="about_cfg">
-            <div><div class="setting-title">15. O aplikaci, nápověda a diagnostika</div><div class="setting-desc">20 póz, průvodce, kontrola dat a diagnostika kamery</div></div>
+            <div><div class="setting-title">5. O aplikaci, nápověda a diagnostika</div><div class="setting-desc">20 póz, průvodce a diagnostika</div></div>
             <span>›</span>
           </button>
 
           <div class="card mt-8 stack-8" id="settingsAccountQuickActions">
             <div class="setting-title">Správa účtu</div>
-            <div class="setting-desc">Rychlé akce pro aktuálně přihlášený nebo uložený účet</div>
             <div class="row-gap mt-8">
               <button type="button" class="pill-btn" id="btnQuickSwitchAccount">🔄 Přepnout účet</button>
               <button type="button" class="pill-btn btn-ghost" id="btnQuickLogoutAccount">↪ Odhlásit se</button>
@@ -1724,28 +1672,8 @@
           <strong>Účet a údaje</strong>
         </div>
         <div class="card mt-12 stack-8">
-          <div class="muted" style="font-size:0.78rem;" id="accountStatusLine">Stav účtu: nepřihlášen / lokální</div>
-          <input class="ctrl-input" id="subEditName" type="text" placeholder="Jméno / přezdívka" />
-          <div class="row-gap">
-            <select class="ctrl-select" id="subEditGender" style="flex:1;">
-              <option value="">Pohlaví: neuvedeno</option>
-              <option value="muž">Muž</option>
-              <option value="žena">Žena</option>
-              <option value="jiné">Jiné</option>
-            </select>
-            <input class="ctrl-input" id="subEditAge" type="number" min="10" max="120" placeholder="Věk" style="width:120px;" />
-          </div>
-          <input class="ctrl-input" id="subEditPhone" type="tel" placeholder="Telefonní číslo" />
-          <input class="ctrl-input" id="subEditEmail" type="email" placeholder="E-mail" />
-          <button type="button" class="btn-primary" id="btnSaveSubAccount">Uložit údaje</button>
-          <hr style="border:none;border-top:1px solid var(--border);width:100%;" />
-          <strong>Nastavit / změnit heslo (uloženo v databázi jako hash)</strong>
-          <input class="ctrl-input" id="subNewPassword" type="password" placeholder="Nové heslo (min. 6 znaků)" />
-          <div class="row-gap">
-            <button type="button" class="pill-btn btn-primary" id="btnSaveNewPassword">Uložit nové heslo</button>
-            <button type="button" class="pill-btn" id="btnOpenAuthModal">Registrace / Přihlášení</button>
-            <button type="button" class="pill-btn btn-ghost" id="btnLogoutAccount">Odhlásit</button>
-          </div>
+          <div class="muted" style="font-size:0.78rem;" id="accountStatusLine">Stav účtu: lokální</div>
+          <button type="button" class="pill-btn btn-primary" id="btnOpenAuthModal">Registrace / Přihlášení</button>
         </div>
       </div>
 
@@ -1755,132 +1683,34 @@
           <strong>Vzhled a rozhraní</strong>
         </div>
         <div class="settings-section mt-12">
-          <div class="setting-item"><div><div class="setting-title">Motiv aplikace</div><div class="setting-desc">Černobílý tmavý, světlý, OLED nebo tmavý</div></div><select class="ctrl-select" id="setTheme"><option value="mono-dark">Černobílý (tmavý)</option><option value="mono-light">Černobílý (světlý)</option><option value="oled">Černý (OLED)</option><option value="dark">Tmavý</option></select></div>
-          <div class="setting-item"><div><div class="setting-title">Jazyk aplikace</div><div class="setting-desc">Čeština nebo English</div></div><select class="ctrl-select" id="setLang"><option value="cs">Čeština</option><option value="en">English</option></select></div>
-          <div class="setting-item"><div><div class="setting-title">Velikost písma</div><div class="setting-desc">Menší, standardní nebo větší</div></div><select class="ctrl-select" id="setFont"><option value="0.92">Menší</option><option value="1">Standardní</option><option value="1.12">Větší</option></select></div>
-          <div class="setting-item"><div><div class="setting-title">Banner „Póza dne“</div><div class="setting-desc">Zobrazit denní tip měnící se o půlnoci</div></div><label class="switch"><input type="checkbox" id="setShowDailyBanner" /><span class="slider-switch"></span></label></div>
-          <div class="setting-item"><div><div class="setting-title">Čísla póz (#1–#20)</div><div class="setting-desc">Zobrazit číselné štítky na kartách</div></div><label class="switch"><input type="checkbox" id="setShowPoseNumbers" /><span class="slider-switch"></span></label></div>
-          <div class="setting-item"><div><div class="setting-title">Kompaktní mřížka póz</div><div class="setting-desc">Menší rozestupy mezi kartami</div></div><label class="switch"><input type="checkbox" id="setCompactGrid" /><span class="slider-switch"></span></label></div>
+          <div class="setting-item"><div><div class="setting-title">Motiv aplikace</div></div><select class="ctrl-select" id="setTheme"><option value="mono-dark">Černobílý (tmavý)</option><option value="mono-light">Černobílý (světlý)</option><option value="oled">Černý (OLED)</option><option value="dark">Tmavý</option></select></div>
+          <div class="setting-item"><div><div class="setting-title">Banner „Póza dne“</div></div><label class="switch"><input type="checkbox" id="setShowDailyBanner" /><span class="slider-switch"></span></label></div>
+          <div class="setting-item"><div><div class="setting-title">Čísla póz (#1–#20)</div></div><label class="switch"><input type="checkbox" id="setShowPoseNumbers" /><span class="slider-switch"></span></label></div>
         </div>
       </div>
 
       <div id="subpage-camera" style="display:none;">
         <div class="row-gap" style="justify-content:space-between;">
           <button type="button" class="ios-back-btn btn-back-settings"><span class="ios-chevron">‹</span><span>Nastavení</span></button>
-          <strong>Kamera, šablony a úpravy</strong>
+          <strong>Kamera a úpravy</strong>
         </div>
         <div class="settings-section mt-12">
-          <div class="setting-item"><div><div class="setting-title">Otevřít editor hned po vyfocení</div><div class="setting-desc">Uprav fotku hned po stisknutí spouště</div></div><label class="switch"><input type="checkbox" id="setOpenEditorAfterShot" /><span class="slider-switch"></span></label></div>
-          <div class="setting-item"><div><div class="setting-title">Výchozí poměr stran</div><div class="setting-desc">Formát záběru v kameře</div></div><select class="ctrl-select" id="setDefaultRatio"><option value="full">Celý záběr</option><option value="9/16">9:16</option><option value="3/4">3:4</option><option value="4/5">4:5</option><option value="1/1">1:1</option></select></div>
-          <div class="setting-item"><div><div class="setting-title">Výchozí samospoušť</div><div class="setting-desc">Počet sekund před pořízením fotky</div></div><select class="ctrl-select" id="setDefaultTimer"><option value="0">0s</option><option value="3">3s</option><option value="5">5s</option><option value="10">10s</option></select></div>
-          <div class="setting-item"><div><div class="setting-title">Výchozí průhlednost šablony</div><div class="setting-desc">Kolik % má mít šablona při otevření kamery</div></div><select class="ctrl-select" id="setDefaultOpacity"><option value="45">45%</option><option value="75">75%</option><option value="85">85%</option><option value="95">95%</option></select></div>
-          <div class="setting-item"><div><div class="setting-title">Mřížka 3×3 při startu kamery</div><div class="setting-desc">Pomocné čáry pro srovnání záběru</div></div><label class="switch"><input type="checkbox" id="setDefaultGrid" /><span class="slider-switch"></span></label></div>
-          <div class="setting-item"><div><div class="setting-title">Zrcadlení šablony při otevření</div><div class="setting-desc">Překlopit šablonu vodorovně</div></div><label class="switch"><input type="checkbox" id="setDefaultMirror" /><span class="slider-switch"></span></label></div>
-          <div class="setting-item"><div><div class="setting-title">Zvukové signály / pípnutí</div><div class="setting-desc">Zvuk při odpočtu a spoušti</div></div><label class="switch"><input type="checkbox" id="setVoiceCoach" /><span class="slider-switch"></span></label></div>
-          <div class="setting-item"><div><div class="setting-title">Preferovaná kamera</div><div class="setting-desc">Přední nebo zadní objektiv</div></div><select class="ctrl-select" id="setPreferredFacing"><option value="user" selected>Přední</option><option value="environment">Zadní</option></select></div>
-          <div class="setting-item"><div><div class="setting-title">Kvalita ukládání fotek</div><div class="setting-desc">100% maximální kvalita nebo menší velikost v paměti</div></div><select class="ctrl-select" id="setPhotoQuality"><option value="1" selected>100% (Max)</option><option value="0.92">Vysoká (92%)</option><option value="0.85">Vyvážená (85%)</option><option value="0.65">Úsporná (65%)</option></select></div>
-        </div>
-      </div>
-
-      <div id="subpage-privacy" style="display:none;">
-        <div class="row-gap" style="justify-content:space-between;"><button type="button" class="ios-back-btn btn-back-settings"><span class="ios-chevron">‹</span><span>Nastavení</span></button><strong>Soukromí a bezpečnost</strong></div>
-        <div class="settings-section mt-12">
-          <div class="setting-item"><div><div class="setting-title">Veřejný profil</div><div class="setting-desc">Profil a veřejné fotky jsou viditelné přátelům</div></div><label class="switch"><input type="checkbox" id="setPublicProfile" /><span class="slider-switch"></span></label></div>
-          <div class="setting-item"><div><div class="setting-title">Nové fotky automaticky veřejné</div><div class="setting-desc">Označit pořízené snímky jako veřejné</div></div><label class="switch"><input type="checkbox" id="setAutoPublicPhoto" /><span class="slider-switch"></span></label></div>
-          <div class="setting-item"><div><div class="setting-title">Potvrzení před mazáním</div><div class="setting-desc">Zeptat se před smazáním fotky nebo přítele</div></div><label class="switch"><input type="checkbox" id="setConfirmDelete" /><span class="slider-switch"></span></label></div>
+          <div class="setting-item"><div><div class="setting-title">Otevřít editor hned po vyfocení</div></div><label class="switch"><input type="checkbox" id="setOpenEditorAfterShot" /><span class="slider-switch"></span></label></div>
         </div>
       </div>
 
       <div id="subpage-backup" style="display:none;">
-        <div class="row-gap" style="justify-content:space-between;"><button type="button" class="ios-back-btn btn-back-settings"><span class="ios-chevron">‹</span><span>Nastavení</span></button><strong>Záloha, paměť a odznaky</strong></div>
+        <div class="row-gap" style="justify-content:space-between;"><button type="button" class="ios-back-btn btn-back-settings"><span class="ios-chevron">‹</span><span>Nastavení</span></button><strong>Záloha a paměť</strong></div>
         <div class="card mt-12">
-          <strong>Záloha a obnovení (JSON)</strong>
-          <div class="row-gap mt-12">
-            <button class="btn-primary" id="btnExportBackup" type="button">⬇ Exportovat zálohu</button>
-            <label class="btn-ghost" style="padding:8px 12px;border-radius:var(--radius-sm);cursor:pointer;font-size:0.85rem;">⬆ Importovat zálohu<input type="file" accept=".json,application/json" id="inputImportBackup" hidden /></label>
-            <button class="btn-ghost" id="btnResetSettingsOnly" type="button">↺ Výchozí nastavení</button>
-            <button class="btn-danger" id="btnResetApp" type="button">🗑 Smazat všechna data</button>
-          </div>
-          <div class="muted mt-12" style="font-size:0.78rem;" id="storageStats"></div>
-        </div>
-        <div class="card mt-12"><strong>Odznaky a postup</strong><div id="badgesList" class="mt-8 stack-8" style="font-size:0.84rem;"></div></div>
-      </div>
-
-      <div id="subpage-friends_cfg" style="display:none;">
-        <div class="row-gap" style="justify-content:space-between;"><button type="button" class="ios-back-btn btn-back-settings"><span class="ios-chevron">‹</span><span>Nastavení</span></button><strong>Přátelé, sdílení a ID</strong></div>
-        <div class="settings-section mt-12">
-          <div class="setting-item"><div><div class="setting-title">Příjem tipů na pózy od přátel</div><div class="setting-desc">Povolit sdílení póz mezi kontakty</div></div><label class="switch"><input type="checkbox" id="setAllowFriendTips" /><span class="slider-switch"></span></label></div>
-          <div class="setting-item"><div><div class="setting-title">Výchozí poznámka u nového přítele</div><div class="setting-desc">Text při ručním přidání kontaktu</div></div><select class="ctrl-select" id="setDefaultFriendNote"><option value="Přidáno ručně">Přidáno ručně</option><option value="Společné focení">Společné focení</option><option value="Parťák na pózy">Parťák na pózy</option></select></div>
-          <div class="card"><div class="row-gap" style="justify-content:space-between;"><div><strong>Vygenerovat nové ID přítele</strong></div><button type="button" class="pill-btn" id="btnRegenFriendId">Nové ID</button></div></div>
-        </div>
-      </div>
-
-      <div id="subpage-poses_cfg" style="display:none;">
-        <div class="row-gap" style="justify-content:space-between;"><button type="button" class="ios-back-btn btn-back-settings"><span class="ios-chevron">‹</span><span>Nastavení</span></button><strong>Pózy, filtry a nápady</strong></div>
-        <div class="settings-section mt-12">
-          <div class="setting-item"><div><div class="setting-title">Výchozí kategorie při otevření</div></div><select class="ctrl-select" id="setDefaultCategory"><option value="Vše">Vše</option><option value="Oblíbené">Oblíbené</option><option value="Pár">Pár</option><option value="Kluk">Kluk</option><option value="Holka">Holka</option><option value="Fitko">Fitko</option><option value="Město">Město</option><option value="Motorka">Motorka</option></select></div>
-          <div class="setting-item"><div><div class="setting-title">Zobrazovat tipy u pózy dne</div></div><label class="switch"><input type="checkbox" id="setDailyShowTip" /><span class="slider-switch"></span></label></div>
-        </div>
-      </div>
-
-      <div id="subpage-gallery_cfg" style="display:none;">
-        <div class="row-gap" style="justify-content:space-between;"><button type="button" class="ios-back-btn btn-back-settings"><span class="ios-chevron">‹</span><span>Nastavení</span></button><strong>Galerie, snímky a editor</strong></div>
-        <div class="settings-section mt-12">
-          <div class="setting-item"><div><div class="setting-title">Zobrazovat datum a čas pod fotkou</div></div><label class="switch"><input type="checkbox" id="setShowPhotoMeta" /><span class="slider-switch"></span></label></div>
-          <div class="setting-item"><div><div class="setting-title">Výchozí úprava jasu v editoru</div></div><select class="ctrl-select" id="setDefaultBrightness"><option value="95">95%</option><option value="100">100%</option><option value="105">105%</option></select></div>
-        </div>
-      </div>
-
-      <div id="subpage-audio_cfg" style="display:none;">
-        <div class="row-gap" style="justify-content:space-between;"><button type="button" class="ios-back-btn btn-back-settings"><span class="ios-chevron">‹</span><span>Nastavení</span></button><strong>Zvuky a zpětná vazba</strong></div>
-        <div class="settings-section mt-12">
-          <div class="setting-item"><div><div class="setting-title">Zobrazovat hlášky (toast)</div></div><label class="switch"><input type="checkbox" id="setShowToasts" /><span class="slider-switch"></span></label></div>
-          <div class="setting-item"><div><div class="setting-title">Tichý režim</div></div><label class="switch"><input type="checkbox" id="setSilentMode" /><span class="slider-switch"></span></label></div>
-        </div>
-      </div>
-
-      <div id="subpage-controls_cfg" style="display:none;">
-        <div class="row-gap" style="justify-content:space-between;"><button type="button" class="ios-back-btn btn-back-settings"><span class="ios-chevron">‹</span><span>Nastavení</span></button><strong>Ovládání, zkratky a gesta</strong></div>
-        <div class="settings-section mt-12">
-          <div class="setting-item"><div><div class="setting-title">Klávesové zkratky (Mezerník = CVAK)</div></div><label class="switch"><input type="checkbox" id="setKeyboardShortcuts" /><span class="slider-switch"></span></label></div>
-        </div>
-      </div>
-
-      <div id="subpage-planner_cfg" style="display:none;">
-        <div class="row-gap" style="justify-content:space-between;"><button type="button" class="ios-back-btn btn-back-settings"><span class="ios-chevron">‹</span><span>Nastavení</span></button><strong>Plánovač focení a podmínky</strong></div>
-        <div class="card mt-12 stack-8">
-          <button type="button" class="pill-btn btn-primary" id="btnCfgGenPlan">⚡ Vygenerovat plán 3 póz</button>
-        </div>
-      </div>
-
-      <div id="subpage-reminders_cfg" style="display:none;">
-        <div class="row-gap" style="justify-content:space-between;"><button type="button" class="ios-back-btn btn-back-settings"><span class="ios-chevron">‹</span><span>Nastavení</span></button><strong>Připomínky v aplikaci</strong></div>
-        <div class="settings-section mt-12">
-          <div class="setting-item"><div><div class="setting-title">Upozornění při blížícím se limitu úložiště</div></div><label class="switch"><input type="checkbox" id="setStorageWarn" /><span class="slider-switch"></span></label></div>
-        </div>
-      </div>
-
-      <div id="subpage-access_cfg" style="display:none;">
-        <div class="row-gap" style="justify-content:space-between;"><button type="button" class="ios-back-btn btn-back-settings"><span class="ios-chevron">‹</span><span>Nastavení</span></button><strong>Přístupnost a čitelnost</strong></div>
-        <div class="settings-section mt-12">
-          <div class="setting-item"><div><div class="setting-title">Vyšší kontrast okrajů</div></div><label class="switch"><input type="checkbox" id="setHighContrast" /><span class="slider-switch"></span></label></div>
-        </div>
-      </div>
-
-      <div id="subpage-db_cfg" style="display:none;">
-        <div class="row-gap" style="justify-content:space-between;"><button type="button" class="ios-back-btn btn-back-settings"><span class="ios-chevron">‹</span><span>Nastavení</span></button><strong>Databáze a synchronizace</strong></div>
-        <div class="card mt-12 stack-8">
-          <div><strong>Režim úložiště:</strong> <span class="muted" id="dbAccountsCountLine">Lokální databáze účtů (0 uložených)</span></div>
-          <input class="ctrl-input" id="setBackendUrl" type="url" placeholder="Volitelná URL API / backendu" />
-          <div class="row-gap"><button type="button" class="pill-btn btn-primary" id="btnSaveBackendUrl">Uložit URL</button><button type="button" class="pill-btn" id="btnTestConnection">Test spojení</button></div>
+          <div class="muted" style="font-size:0.78rem;" id="storageStats"></div>
+          <div id="badgesList" class="mt-8 stack-8" style="font-size:0.84rem;"></div>
         </div>
       </div>
 
       <div id="subpage-about_cfg" style="display:none;">
-        <div class="row-gap" style="justify-content:space-between;"><button type="button" class="ios-back-btn btn-back-settings"><span class="ios-chevron">‹</span><span>Nastavení</span></button><strong>O aplikaci a diagnostika</strong></div>
+        <div class="row-gap" style="justify-content:space-between;"><button type="button" class="ios-back-btn btn-back-settings"><span class="ios-chevron">‹</span><span>Nastavení</span></button><strong>O aplikaci</strong></div>
         <div class="card mt-12 stack-8">
-          <div class="muted" style="font-size:0.8rem;" id="diagReport">Diagnostika připravena.</div>
-          <div class="row-gap"><button type="button" class="pill-btn btn-primary" id="btnRunDiagnostics">Spustit diagnostiku</button><button type="button" class="pill-btn" id="btnOpenTutorialFromAbout">▶ Spustit tutoriál (5 kroků)</button></div>
+          <button type="button" class="pill-btn" id="btnOpenTutorialFromAbout">▶ Spustit tutoriál (5 kroků)</button>
         </div>
       </div>
     </section>
@@ -1891,11 +1721,6 @@
       <div class="row-gap" style="justify-content:space-between;"><button class="ios-back-btn" id="btnCloseModal" type="button"><span class="ios-chevron">‹</span><span>Zpět</span></button><strong id="modalPoseTitle">Detail pózy</strong></div>
       <div class="mt-12" id="modalPosePreview" style="display:flex;justify-content:center;background:var(--surface-2);border-radius:var(--radius-sm);padding:12px;"></div>
       <p class="mt-12" id="modalPoseTip" style="font-size:0.88rem;"></p>
-      <div class="mt-8">
-        <select class="ctrl-select" id="modalPoseCollectionSelect"><option value="">Bez sbírky...</option></select>
-        <input class="ctrl-input mt-8" id="modalPoseNoteInput" type="text" placeholder="Vlastní poznámka k póze (lokace, outfit...)" />
-        <div class="row-gap mt-8"><button class="pill-btn" id="btnSavePoseNote" type="button">Uložit poznámku &amp; sbírku</button><button class="pill-btn btn-ghost" id="btnSharePoseText" type="button">📋 Kopírovat pózu</button></div>
-      </div>
       <div class="row-gap mt-12"><button class="btn-primary" id="modalUseInCam" type="button" style="flex:1;">📷 Otevřít v kameře</button><button id="modalToggleFav" type="button">♥ Oblíbené</button></div>
     </div>
   </div>
@@ -1905,7 +1730,6 @@
       <div class="row-gap" style="justify-content:space-between;"><button class="ios-back-btn" id="btnCloseLightbox" type="button"><span class="ios-chevron">‹</span><span>Zpět</span></button><strong id="lightboxTitle">Náhled fotky</strong></div>
       <div class="mt-12" style="background:var(--surface-2);border-radius:var(--radius-sm);padding:10px;display:flex;justify-content:center;"><img id="lightboxImg" alt="Náhled" style="max-height:380px;max-width:100%;border-radius:var(--radius-sm);display:block;" /></div>
       <div class="muted mt-8" style="font-size:0.78rem;" id="lightboxMeta"></div>
-      <div class="row-gap mt-12"><button type="button" class="btn-primary pill-btn" style="flex:1;" id="btnLightboxDownload">⬇ Stáhnout JPG</button><button type="button" class="pill-btn" id="btnLightboxToggleStar">★ Nejlepší</button></div>
     </div>
   </div>
 
@@ -1927,8 +1751,6 @@
       <div class="row-gap" style="justify-content:space-between;"><button class="ios-back-btn" id="btnCloseToolsModal" type="button"><span class="ios-chevron">‹</span><span>Zpět</span></button><strong>Poznámkový blok &amp; tahák</strong></div>
       <div class="mt-12 stack-8">
         <div class="card" style="background:var(--surface-2);"><strong>Tahák na kompozici</strong><div class="muted mt-8" style="font-size:0.8rem;">• Třetiny a linie • Světlo z boku • Odstup pro celé postavy</div></div>
-        <div class="search-row" style="margin-bottom:0;"><input class="search-input" id="newQuickNoteInput" type="text" placeholder="Nová poznámka / lokace..." /><button class="btn-primary" id="btnAddQuickNote" type="button">+ Přidat</button></div>
-        <div id="quickNotesList" class="stack-8"></div>
       </div>
     </div>
   </div>
@@ -1944,42 +1766,34 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    // Neutrální popisy u jednotlivých póz, aby se nepárovaly špatně k cizím fotkám (uprav si dle vlastních p001-p020)
+    // Srovnáno podle tvých screenshotů #1–#20 (u duplicitních obrázků v repozitáři je to označené)
     const BASE_POSES = [
-      ["Pár", "Póza #1", "Uprav si odstup podle fotky v náhledu."],
-      ["Pár", "Póza #2", "Uprav si odstup podle fotky v náhledu."],
-      ["Pár", "Póza #3", "Uprav si odstup podle fotky v náhledu."],
-      ["Pár", "Póza #4", "Uprav si odstup podle fotky v náhledu."],
-      ["Pár", "Póza #5", "Uprav si odstup podle fotky v náhledu."],
-      ["Pár", "Póza #6", "Uprav si odstup podle fotky v náhledu."],
-      ["Pár", "Póza #7", "Uprav si odstup podle fotky v náhledu."],
-      ["Pár", "Póza #8", "Uprav si odstup podle fotky v náhledu."],
-      ["Pár", "Póza #9", "Uprav si odstup podle fotky v náhledu."],
-      ["Pár", "Póza #10", "Uprav si odstup podle fotky v náhledu."],
-      ["Pár", "Póza #11", "Uprav si odstup podle fotky v náhledu."],
-      ["Pár", "Póza #12", "Uprav si odstup podle fotky v náhledu."],
-      ["Pár", "Póza #13", "Uprav si odstup podle fotky v náhledu."],
-      ["Pár", "Póza #14", "Uprav si odstup podle fotky v náhledu."],
-      ["Pár", "Póza #15", "Uprav si odstup podle fotky v náhledu."],
-      ["Pár", "Póza #16", "Uprav si odstup podle fotky v náhledu."],
-      ["Pár", "Póza #17", "Uprav si odstup podle fotky v náhledu."],
-      ["Pár", "Póza #18", "Uprav si odstup podle fotky v náhledu."],
-      ["Pár", "Póza #19", "Uprav si odstup podle fotky v náhledu."],
-      ["Pár", "Póza #20", "Uprav si odstup podle fotky v náhledu."]
+      ["Pár", "Objetí u vyhlídky", "Postavte se blízko sebe u zábradlí, nech si prostor na horizont."],
+      ["Pár", "Chůze vedle sebe", "Jděte v jedné linii, foť z mírného podhledu pro přirozený krok."],
+      ["Pár", "Sezení na zídce", "Sedněte si vedle sebe na okraj zídky, srovnejte výšku nohou."],
+      ["Pár", "Objetí zezadu", "Stojíte zády ke kameře, obejmutí kolem ramen nebo pasu."],
+      ["Pár", "U zábradlí do dálky", "Opřete se lokty o zábradlí a dívejte se stejným směrem."],
+      ["Pár", "Zrcadlová fotka", "Telefon drž v úrovni hrudníku a hlídej, aby neclonil obličej."],
+      ["Pár", "Těsné objetí čelem", "Podobný motiv jako #1 – zkus jiný odstup nebo úhel."],
+      ["Pár", "Sezení na dece", "Oba sedíte na zemi, nechte si prostor kolem nohou."],
+      ["Pár", "Chůze čelem ke kameře", "Přirozený krok dopředu, foť v úrovni pasu."],
+      ["Pár", "Stání čelem k sobě", "Blízko u sebe, jemný úsměv nebo pohled do očí."],
+      ["Pár", "Stání s natočením", "Lehce otočení k sobě, čisté siluety bez překrytí."],
+      ["Pár", "Sed na zídce (varianta)", "Podobné #3 – zkus širší záběr nebo jiný výraz."],
+      ["Město", "Póza #13", "Ověř podle p013.jpg v repozitáři."],
+      ["Pár", "Póza #14", "Ověř podle p014.jpg v repozitáři."],
+      ["Pár", "Póza #15", "Ověř podle p015.jpg v repozitáři."],
+      ["Pár", "Objetí čelem (varianta)", "Opakuje motiv #7 – vhodné na výměnu za novou pózu."],
+      ["Pár", "Sezení na zemi (varianta)", "Opakuje motiv #8 – vhodné na výměnu za novou pózu."],
+      ["Pár", "Chůze bok po boku (varianta)", "Opakuje motiv #9 – vhodné na výměnu za novou pózu."],
+      ["Pár", "Držení rukou čelem", "Postavte se naproti sobě a nechte uprostřed trochu vzduchu."],
+      ["Auto", "Opření o auto", "Opřete se o předek auta, srovnejte symetrii světel a kapoty."]
     ];
 
     const ALL_POSES = BASE_POSES.map((item, idx) => {
       const num = idx + 1;
       return { id: num, slug: `p${String(num).padStart(3, "0")}`, category: item[0], title: item[1], tip: item[2] };
     });
-
-    const TUTORIAL_STEPS = [
-      { title: "Nápady a pózy", where: "Nápady (💡)", desc: "Výběr z 20 póz (#1–#20) s černobílým náhledem." },
-      { title: "Kamera a bílá šablona", where: "Kamera (📷)", desc: "Šablona bez černého pozadí v čistě bílé + vlastní zoom šablony." },
-      { title: "Přátelé", where: "Přátelé (👥)", desc: "Sdílení ID a potvrzování žádostí." },
-      { title: "Profil", where: "Profil (👤)", desc: "Galerie pořízených fotek a údaje profilu." },
-      { title: "Nastavení", where: "Nastavení (⚙)", desc: "Motiv, kamera, záloha a správa účtu." }
-    ];
 
     const STORAGE_KEY = "posedrop_app_state_v16_20";
     const SHARED_REQ_KEY = "posedrop_shared_requests_v1";
@@ -2059,7 +1873,7 @@
     let camFacingMode = state.settings.preferredFacing || "user";
     let camZoom = 1, overlayScale = 1, overlayMode = "transparent";
     let overlayMirrored = state.settings.defaultMirror, overlayRotateDeg = 0, gridVisible = state.settings.defaultGrid;
-    let lightColor = "none", isCountingDown = false, generatedRegCode = "", generatedResetCode = "", regStep = 1, tutorialStepIndex = 0;
+    let lightColor = "none", isCountingDown = false, generatedRegCode = "", tutorialStepIndex = 0;
     let pendingPhotoDraft = null, editRotateDeg = 0;
 
     function saveState() {
@@ -2088,7 +1902,6 @@
       return promise;
     }
 
-    // Vytvoří čistě bílou šablonu s průhledným pozadím (odstraní černé okolí)
     async function renderWhiteTransparentOverlay(pose, mode) {
       const canvas = document.getElementById("camOverlayCanvas");
       if (!canvas) return;
@@ -2108,15 +1921,12 @@
 
       const frame = ctx.getImageData(0, 0, w, h);
       const data = frame.data;
-
-      // Vypočti jas a převeď na bílou s alfa kanálem podle jasu (černá = průhledná)
       const lum = new Float32Array(w * h);
       for (let i = 0, p = 0; i < data.length; i += 4, p++) {
         lum[p] = 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2];
       }
 
       if (mode === "outline") {
-        // Detekce hran (Sobel), výsledek jen bílé čáry na průhlednu
         const out = new Uint8ClampedArray(data.length);
         for (let y = 1; y < h - 1; y++) {
           for (let x = 1; x < w - 1; x++) {
@@ -2200,7 +2010,6 @@
       const mirrorFactor = camFacingMode === "user" ? -1 : 1;
       const isWide05 = Math.abs(camZoom - 0.5) < 0.05;
 
-      // Vždy resetuj případný předchozí wide-05 stav, aby se 1x / 2x nezasekávalo
       video.style.width = "100%";
       video.style.height = "100%";
       video.style.left = "0";
@@ -2255,7 +2064,6 @@
       renderWhiteTransparentOverlay(pose, overlayMode).then(applyCameraTransforms);
     }
 
-    // Zbytek funkcí pro UI, pózy, galerii, přátele, nastavení a události
     function getMidnightDailyPose() {
       const now = new Date();
       const start = new Date(now.getFullYear(), now.getMonth(), now.getDate());
@@ -2270,8 +2078,8 @@
       banner.style.display = state.settings.showDailyBanner ? "flex" : "none";
       const { pose, countdown } = getMidnightDailyPose();
       document.getElementById("dailyPoseTitle").textContent = `#${pose.id} • ${pose.title}`;
-      document.getElementById("dailyPoseMeta").textContent = state.settings.dailyShowTip ? `${pose.category} — ${pose.tip}` : pose.category;
-      document.getElementById("dailyCountdown").textContent = state.settings.lang === "en" ? `Next in ${countdown}` : `Další za ${countdown}`;
+      document.getElementById("dailyPoseMeta").textContent = `${pose.category} — ${pose.tip}`;
+      document.getElementById("dailyCountdown").textContent = `Další za ${countdown}`;
       document.getElementById("btnUseDailyPose").onclick = () => openPoseInCamera(pose.id);
       document.getElementById("btnDetailDailyPose").onclick = () => openPoseModal(pose.id);
     }
@@ -2282,21 +2090,8 @@
       return map;
     }
 
-    function renderCollectionSelects() {
-      const filterSel = document.getElementById("poseCollectionFilter");
-      const modalSel = document.getElementById("modalPoseCollectionSelect");
-      if (filterSel) {
-        filterSel.innerHTML = `<option value="all">Sbírka: Vše</option>` + state.collections.map((c) => `<option value="${c}">${c}</option>`).join("");
-        filterSel.value = collectionFilter;
-      }
-      if (modalSel) {
-        modalSel.innerHTML = `<option value="">Bez sbírky...</option>` + state.collections.map((c) => `<option value="${c}">${c}</option>`).join("");
-        modalSel.value = state.poseCollections[modalPoseId] || "";
-      }
-    }
-
     function renderChips() {
-      const cats = ["Vše", "Oblíbené", "Pár", "Kluk", "Holka", "Fitko", "Město", "Motorka"];
+      const cats = ["Vše", "Oblíbené", "Pár", "Kluk", "Holka", "Fitko", "Město", "Motorka", "Auto"];
       const el = document.getElementById("categoryChips");
       el.innerHTML = "";
       cats.forEach((cat) => {
@@ -2311,7 +2106,6 @@
 
     function renderPoseGrid() {
       const grid = document.getElementById("poseGrid");
-      grid.style.gap = state.settings.compactGrid ? "6px" : "10px";
       const shotCounts = getShotCountsByPose();
       document.getElementById("poseProgressSummary").textContent = `Vyfoceno póz: ${Object.keys(shotCounts).length} / ${ALL_POSES.length}`;
       const q = searchQuery.trim().toLowerCase().replace(/^#/, "");
@@ -2320,8 +2114,6 @@
         if (activeCategory !== "Vše" && activeCategory !== "Oblíbené" && p.category !== activeCategory) return false;
         if (peopleFilter === "couple" && p.category !== "Pár") return false;
         if (peopleFilter === "solo" && p.category === "Pár") return false;
-        if (collectionFilter !== "all" && state.poseCollections[p.id] !== collectionFilter) return false;
-        if (sortMode === "noted" && !state.poseNotes[p.id]) return false;
         if (!q) return true;
         return String(p.id) === q || p.title.toLowerCase().includes(q) || p.category.toLowerCase().includes(q);
       });
@@ -2379,19 +2171,18 @@
       saveState(); renderPoseGrid(); updateModalFavState(); updateProfileStats();
     }
 
+    function updateModalFavState() {
+      document.getElementById("modalToggleFav").textContent = state.favorites.includes(modalPoseId) ? "♥ V oblíbených" : "♡ Do oblíbených";
+    }
+
     function openPoseModal(id) {
       modalPoseId = id;
       const pose = ALL_POSES.find((p) => p.id === id) || ALL_POSES[0];
       document.getElementById("modalPoseTitle").textContent = `#${pose.id} • ${pose.title}`;
       const box = document.getElementById("modalPosePreview"); box.innerHTML = ""; box.appendChild(createPoseVisual(pose, true));
       document.getElementById("modalPoseTip").textContent = `${pose.category}: ${pose.tip}`;
-      document.getElementById("modalPoseNoteInput").value = state.poseNotes[pose.id] || "";
-      renderCollectionSelects(); updateModalFavState();
+      updateModalFavState();
       document.getElementById("poseModal").classList.add("open");
-    }
-
-    function updateModalFavState() {
-      document.getElementById("modalToggleFav").textContent = state.favorites.includes(modalPoseId) ? "♥ V oblíbených" : "♡ Do oblíbených";
     }
 
     function openPoseInCamera(id) {
@@ -2612,7 +2403,7 @@
       document.getElementById("setShowDailyBanner").checked = Boolean(state.settings.showDailyBanner);
       document.getElementById("setShowPoseNumbers").checked = Boolean(state.settings.showPoseNumbers);
       document.getElementById("setOpenEditorAfterShot").checked = Boolean(state.settings.openEditorAfterShot);
-      renderSavedAccountsList(); renderCollectionSelects(); syncProfileInputs(); renderAvatar(); updateProfileStats(); updateDailyPoseBanner(); renderPoseGrid(); renderPhotos(); updateStorageStats(); renderBadges();
+      renderSavedAccountsList(); syncProfileInputs(); renderAvatar(); updateProfileStats(); updateDailyPoseBanner(); renderPoseGrid(); renderPhotos(); updateStorageStats(); renderBadges();
     }
 
     function switchTab(tabName, recordHistory = true) {
@@ -2623,16 +2414,6 @@
       document.querySelectorAll(".nav-btn").forEach((btn) => btn.classList.toggle("active", btn.dataset.tab === tabName));
       if (tabName === "camera") { fitCameraLayoutToViewport(); updateCameraOverlay(); applyCameraTransforms(); applyLightTint(); }
       if (tabName === "friends") renderFriends();
-    }
-
-    function openPoseModal(id) {
-      modalPoseId = id;
-      const pose = ALL_POSES.find((p) => p.id === id) || ALL_POSES[0];
-      document.getElementById("modalPoseTitle").textContent = `#${pose.id} • ${pose.title}`;
-      const box = document.getElementById("modalPosePreview"); box.innerHTML = ""; box.appendChild(createPoseVisual(pose, true));
-      document.getElementById("modalPoseTip").textContent = `${pose.category}: ${pose.tip}`;
-      updateModalFavState();
-      document.getElementById("poseModal").classList.add("open");
     }
 
     function openAuthOverlay(mode = "register") {
