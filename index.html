@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>PoseDrop — 350 póz, kamera &amp; profil</title>
+  <title>PoseDrop — 20 póz, kamera &amp; profil</title>
   <style>
     :root {
       --bg: #0c0c0c;
@@ -74,7 +74,7 @@
       --border: rgba(14, 14, 14, 0.38);
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
     }
@@ -1344,7 +1344,7 @@
       </button>
       <div class="brand">
         <div class="brand-title">PoseDrop</div>
-        <div class="brand-sub" id="uiBrandSub">350 póz • Černobílý režim</div>
+        <div class="brand-sub" id="uiBrandSub">20 póz • Černobílý režim</div>
       </div>
     </div>
     <div class="top-actions">
@@ -1368,7 +1368,7 @@
       </div>
 
       <div class="search-row">
-        <input class="search-input" id="poseSearch" type="text" placeholder="Hledej pózu, číslo (#1–#350) nebo náladu..." />
+        <input class="search-input" id="poseSearch" type="text" placeholder="Hledej pózu, číslo (#1–#20) nebo náladu..." />
         <button class="btn-ghost" id="btnClearSearch" type="button" title="Vymazat">✕</button>
       </div>
 
@@ -1384,8 +1384,8 @@
         </select>
 
         <select class="ctrl-select" id="poseSortSelect" style="width:auto;padding:6px 10px;font-size:0.78rem;">
-          <option value="num-asc">Řazení: #1 → #350</option>
-          <option value="num-desc">Řazení: #350 → #1</option>
+          <option value="num-asc">Řazení: #1 → #20</option>
+          <option value="num-desc">Řazení: #20 → #1</option>
           <option value="unshot">Nejdřív nevyfocené</option>
           <option value="noted">Jen s poznámkou</option>
           <option value="random">Náhodně</option>
@@ -1402,7 +1402,7 @@
         <div class="row-gap" style="justify-content:space-between;">
           <div>
             <strong>Plánovač focení, sbírky &amp; poznámky</strong>
-            <div class="muted" style="font-size:0.78rem;" id="poseProgressSummary">Vyfoceno póz: 0 / 350</div>
+            <div class="muted" style="font-size:0.78rem;" id="poseProgressSummary">Vyfoceno póz: 0 / 20</div>
           </div>
           <div class="row-gap">
             <select class="ctrl-select" id="planEnvSelect" style="width:auto;padding:6px 9px;font-size:0.76rem;">
@@ -1745,7 +1745,7 @@
           <button type="button" class="setting-link-item" data-subpage="about_cfg">
             <div>
               <div class="setting-title">15. O aplikaci, nápověda a diagnostika</div>
-              <div class="setting-desc">350 póz, průvodce, kontrola dat a diagnostika kamery</div>
+              <div class="setting-desc">20 póz, průvodce, kontrola dat a diagnostika kamery</div>
             </div>
             <span>›</span>
           </button>
@@ -1828,7 +1828,7 @@
             <label class="switch"><input type="checkbox" id="setShowDailyBanner" /><span class="slider-switch"></span></label>
           </div>
           <div class="setting-item">
-            <div><div class="setting-title">Čísla póz (#1–#350)</div><div class="setting-desc">Zobrazit číselné štítky na kartách</div></div>
+            <div><div class="setting-title">Čísla póz (#1–#20)</div><div class="setting-desc">Zobrazit číselné štítky na kartách</div></div>
             <label class="switch"><input type="checkbox" id="setShowPoseNumbers" /><span class="slider-switch"></span></label>
           </div>
           <div class="setting-item">
@@ -2072,9 +2072,9 @@
         <div class="card mt-12 stack-8">
           <strong>Tipy pro horší podmínky</strong>
           <div class="muted" style="font-size:0.8rem;">
-            • Tma / večer: využij světlo z lamp nebo překryv světla v kameře.<br/>
-            • Déšť / mokro: zkus odrazy na zemi a kryté průchody.<br/>
-            • Málo místa: zvol portrét nebo zrcadlo a uprav odstup.
+- Tma / večer: využij světlo z lamp nebo překryv světla v kameře.<br/>
+- Déšť / mokro: zkus odrazy na zemi a kryté průchody.<br/>
+- Málo místa: zvol portrét nebo zrcadlo a uprav odstup.
           </div>
           <button type="button" class="pill-btn btn-primary" id="btnCfgGenPlan">⚡ Vygenerovat plán 3 póz</button>
         </div>
@@ -2127,7 +2127,7 @@
           <strong>O aplikaci a diagnostika</strong>
         </div>
         <div class="card mt-12 stack-8">
-          <div><strong>Aplikace:</strong> <span class="muted">PoseDrop • 350 póz • Černobílý režim</span></div>
+          <div><strong>Aplikace:</strong> <span class="muted">PoseDrop • 20 póz • Černobílý režim</span></div>
           <div class="muted" style="font-size:0.8rem;" id="diagReport">Diagnostika připravena.</div>
           <div class="row-gap">
             <button type="button" class="pill-btn btn-primary" id="btnRunDiagnostics">Spustit diagnostiku</button>
@@ -2212,9 +2212,9 @@
         <div class="card" style="background:var(--surface-2);">
           <strong>Tahák na kompozici a světlo</strong>
           <div class="muted mt-8" style="font-size:0.8rem;">
-            • Třetiny a linie: umísti oči nebo hlavní pohyb mimo střed.<br/>
-            • Světlo z boku: vytvoří plastický obrys a jemný stín.<br/>
-            • Odstup: nech trochu místa nad hlavou i pod botami.
+- Třetiny a linie: umísti oči nebo hlavní pohyb mimo střed.<br/>
+- Světlo z boku: vytvoří plastický obrys a jemný stín.<br/>
+- Odstup: nech trochu místa nad hlavou i pod botami.
           </div>
         </div>
         <strong>Moje poznámky k focení</strong>
@@ -2258,170 +2258,10 @@
       ["Pár", "Posezení na dece venku", "Nohy šikmo do záběru, uvolněná atmosféra."],
       ["Pár", "Rychlý smích při chůzi", "Momentka těsně po vtipu."],
       ["Pár", "Stání tváří v tvář s lehkým úsměvem", "Klidný portrétní odstup."],
-      ["Pár", "U kapoty auta bok po boku", "Celé postavy včetně obuvi, přirozené světlo."],
-      ["Pár", "Chůze přes přechod / ulici", "Záběr z mírného odstupu na 1x."],
-      ["Pár", "Opření zády o zeď vedle sebe", "Ruce v kapsách nebo volně podél těla."],
-      ["Pár", "Sed na lavičce s přiblížením na hlavu/ramena", "Teplá nálada a blízkost."],
-      ["Pár", "Zrcadlo v koupelně / šatně ve dvou", "Jeden drží mobil, druhý pózuje vedle."],
-      ["Pár", "Večerní procházka u lamp", "Teplé světlo lamp, stabilní ruka."],
-      ["Kluk", "Opření o bok auta s rukama v kapsách", "Celá postava, lehký náklon, čisté pozadí."],
-      ["Kluk", "Sed na kapotě auta z čela", "Nohy opřené, uvolněný výraz."],
-      ["Kluk", "Chůze po chodníku s pohledem dolů", "Street styl na 1x, celé boty vidět."],
-      ["Kluk", "Opření zády o zeď s jednou nohou vpředu", "Klasický klidný postoj."],
-      ["Kluk", "Zrcadlovka s telefonem u hrudníku", "Důraz na mikinu/bundu a držení těla."],
-      ["Kluk", "Sed na schodech s lokty na kolenou", "Soustředěný nebo zamyšlený výraz."],
-      ["Kluk", "Ruka v kapse a druhá volně podél těla", "Jednoduchý postoj bez zbytečného napětí."],
-      ["Kluk", "Chůze kolem auta / garáže", "Pohyb vpřed, přirozený krok."],
-      ["Kluk", "Opření o zábradlí s pohledem do dálky", "Boční profil nebo třičtvrtě pohled."],
-      ["Kluk", "Selfie v zrcadle s kšiltovkou / kapucí", "Kontrola světla, aby nepadal tvrdý stín přes oči."],
-      ["Kluk", "Sed na nízkém zídce / obrubníku", "Uvolněné držení ramen."],
-      ["Kluk", "Stání s rukama založenýma na prsou", "Pevný postoj, rovná záda."],
-      ["Kluk", "Chůze po ulici s batohem na jednom rameni", "Dynamický městský snímek."],
-      ["Kluk", "Záběr z podhledu na celou postavu", "Prodlouží linii postavy, nech prostor nad hlavou."],
-      ["Kluk", "Detail postavy u okna / dveří", "Kontrast světla a stínu."],
-      ["Kluk", "Opření o sloupek / rám", "Ležérní městská póza."],
-      ["Kluk", "Sed na lavičce s nohou přes nohu", "Klidný moment odpočinku."],
-      ["Kluk", "Zrcadlovka s pohledem na mobil", "Klasické zrcadlové selfie."],
-      ["Kluk", "Chůze směrem ke kameře na 1x", "Přirozený krok a výraz."],
-      ["Kluk", "Opření o kapotu ze strany", "Celá linie auta i postavy."],
-      ["Kluk", "Noční záběr u pouličního světla", "Zajímavé nasvícení z boku."],
-      ["Kluk", "Úprava rukávu / hodinek", "Přirozený pohyb rukou."],
-      ["Kluk", "Auto se sluncem v podvečer", "Teplé odlesky karoserie a uvolněný postoj."],
-      ["Kluk", "Stání v průchodu s rukama v kapsách", "Rámování architekturou."],
-      ["Kluk", "Rychlá momentka při smíchu", "Přirozený výraz bez pózování."],
-      ["Holka", "Pohled přes rameno při chůzi", "Lehké otočení hlavy, plynulý krok."],
-      ["Holka", "Sed na schodech s nohama šikmo", "Přirozené prodloužení linie nohou."],
-      ["Holka", "Selfie v zrcadle s telefonem mírně bokem", "Čistý záběr postavy i detailů."],
-      ["Holka", "Opření zády o zeď s úsměvem", "Měkké světlo, uvolněná ramena."],
-      ["Holka", "Chůze po chodníku s taškou / kabelkou", "Přirozený pohyb ve městě."],
-      ["Holka", "Sed na lavičce s jednou rukou na opěradle", "Otevřený, uvolněný postoj."],
-      ["Holka", "Jemný portrét na 2x s bočním světlem", "Důraz na oči a přirozený výraz."],
-      ["Holka", "Opření o zábradlí s výhledem", "Klidná atmosféra, prostor v záběru."],
-      ["Holka", "Chůze v podvečerním slunci", "Teplé světlo ve vlasech."],
-      ["Holka", "Sed na dece s opřením o ruku", "Ležérní venkovní póza."],
-      ["Holka", "Zrcadlovka v šatně / pokoji", "Přirozený postoj, dobrý odstup."],
-      ["Holka", "Lehké předklonění s úsměvem ke kameře", "Hravý a blízký výraz."],
-      ["Holka", "Chůze podél zdi s rukou v kapse", "Jednoduchá a čistá linie."],
-      ["Holka", "Stání v průchodu z třičtvrtě profilu", "Rámování a hloubka prostoru."],
-      ["Holka", "Sed na obrubníku s rukama na kolenou", "Uvolněný street záběr."],
-      ["Holka", "Selfie shora (0.5x / 1x) s úsměvem", "Nadhled, dobré světlo zepředu."],
-      ["Holka", "Úprava vlasů / šály při chůzi", "Přirozený pohyb."],
-      ["Holka", "Opření o bok auta s uvolněným postojem", "Celá postava v záběru."],
-      ["Holka", "Momentka při smíchu", "Spontánní výraz bez strnulosti."],
-      ["Holka", "Klidný pohled do strany u okna", "Jemné světlo a klidná nálada."],
-      ["Holka", "Chůze směrem od objektivu s ohlédnutím", "Vytvoří pocit příběhu."],
-      ["Holka", "Sed na nízké zídce", "Nohy volně dolů, rovný posed."],
-      ["Holka", "Zrcadlovka s oběma rukama u mobilu", "Symetrické držení."],
-      ["Holka", "Stoj s jednou nohou lehce vpředu", "Přirozený balans postavy."],
-      ["Holka", "Večerní záběr u osvětlení", "Teplé nebo barevné světlo na tváři."],
-      ["Pár", "Chůze po nábřeží ruku v ruce", "Prostor kolem postav na 1x."],
-      ["Pár", "Opření o zeď ve stínu a slunci", "Kontrast světla a stínu po celé délce."],
-      ["Pár", "Sed na schodech s pohledem do kamery", "Společný uvolněný záběr."],
-      ["Pár", "Objemné objetí zezadu u auta", "Klidný moment na cestě."],
-      ["Pár", "Chůze z boku přes širší chodník", "Celé postavy i pohyb nohou."],
-      ["Kluk", "Sed na kapotě auta z boku", "Čistý boční profil auta i postavy."],
-      ["Kluk", "Opření o zeď se zkříženýma nohama", "Uvolněný street postoj."],
-      ["Kluk", "Chůze po schodech dolů", "Záběr zepředu nebo z boku."],
-      ["Kluk", "Zrcadlovka s odstupem na celou postavu", "Zachyť i boty a spodní část outfitu."],
-      ["Kluk", "Detail ruky na kapotě / dveřích", "Zajímavý detail prostředí."],
-      ["Holka", "Sed na schodech s opřením o koleno", "Uvolněná linie těla."],
-      ["Holka", "Chůze po chodníku z podhledu", "Lehce prodlouží postavu."],
-      ["Motorka", "Posezení na motorce s přilbou / bundou", "Výrazný dopravní záběr, stabilní opora."],
-      ["Holka", "Opření o zeď s pohledem do boku", "Jemný a čistý portrét."],
-      ["Holka", "Momentka při chůzi v parku", "Přirozená nálada a pohyb."],
-      ["Pár", "Sed na lavičce vedle sebe v odstupu", "Hravý nebo klidný odstup."],
-      ["Pár", "Rychlé objetí před odchodem", "Přirozený, upřímný moment."],
-      ["Kluk", "Opření o zábradlí s pohledem dolů", "Zajímavý úhel pohledu."],
-      ["Kluk", "Chůze po rovné cestě na 1x", "Symetrie cesty a kroků."],
-      ["Holka", "Sed na zídce s lehkým úsměvem", "Celá postava i pozadí."],
-      ["Holka", "Zrcadlovka s telefonem nízko", "Jiný úhel zrcadlovky."],
-      ["Pár", "U graffitů / barevné zdi ve městě", "Výrazné pozadí, sladěné barvy oblečení."],
-      ["Pár", "Společný odpočinek na schodech", "Klidné zakončení procházky."],
-      ["Kluk", "Opření o zeď při západu slunce", "Teplé světlo na hraně postavy."],
-      ["Holka", "Záběr na celou postavu v klidném postoji", "Čistá kompozice, prostor nad hlavou."]
+      ["Pár", "U kapoty auta bok po boku", "Celé postavy včetně obuvi, přirozené světlo."]
     ];
 
-    const NEXT_50_POSES = [
-      ["Pár", "Společné vázání tkaniček na schodech", "Jeden sedí, druhý klečí nebo stojí vedle."],
-      ["Pár", "Sdílení jedněch sluchátek při chůzi", "Každý jedno sluchátko, pohled do strany."],
-      ["Pár", "Opření o bok auta při západu slunce", "Teplé boční světlo, celé postavy i nohy."],
-      ["Pár", "Hra na schovávanou za rohem budovy", "Jeden vykukuje, druhý se směje u zdi."],
-      ["Pár", "Společná fotka se zmrzlinou / pitím na ulici", "Letní odpolední moment na 1x."],
-      ["Pár", "Objemné objetí z boku na prázdném parkovišti", "Čisté pozadí a dlouhé stíny."],
-      ["Pár", "Sed na lavičce zády k sobě s otočenými hlavami", "Hravý kontrast klidu a smíchu."],
-      ["Pár", "Chůze po pěšině v parku ruku v ruce", "Mírný podhled, přirozený krok."],
-      ["Pár", "Zastávka u fontány nebo zábradlí", "Nenucený pohyb bez koukání do objektivu."],
-      ["Pár", "Zrcadlovka ve výtahu s pohledem na sebe", "Soustředění na společný outfit."],
-      ["Pár", "Oba v kapucích s rukama v kapse klokanky", "Večer nebo chladnější den, výrazný street vibe."],
-      ["Pár", "Moment před nástupem do auta", "Otevřené dveře, přirozený pohyb."],
-      ["Kluk", "Sed na kapotě auta z profilu", "Čistá silueta kapoty, celá postava a boty."],
-      ["Kluk", "Opření o zadní část auta z dálky", "Větší odstup a prostor kolem postavy."],
-      ["Kluk", "Úprava bundy / zipu před zrcadlem", "Pohyb rukou dodá fotce dynamiku."],
-      ["Kluk", "Sed na obrubníku se skloněnou hlavou", "Zamyšlený městský výraz."],
-      ["Kluk", "Chůze kolem řady zaparkovaných aut", "Rytmus linií a odrazů v karoseriích."],
-      ["Kluk", "Zrcadlovka s horním světlem", "Výraznější stíny, minimalistický záběr."],
-      ["Kluk", "Opření o zábradlí nad schody", "Foceno z nižšího schodu směrem vzhůru."],
-      ["Kluk", "Ruka opřená o rám dveří / sloupek", "Uvolněný postoj, jedna noha vpředu."],
-      ["Kluk", "Selfie v autě přes zpětné zrcátko", "Kombinace tváře a výhledu za vozidlem."],
-      ["Kluk", "Sed na nízké zídce s jednou nohou na zemi", "Přirozený přechod mezi sedem a stojem."],
-      ["Kluk", "Chůze se slunečními brýlemi u výstřihu / kapsy", "Detailní street styling."],
-      ["Kluk", "Noční fotka u neonu / světla z boku", "Barevné světlo na jedné straně obličeje."],
-      ["Holka", "Otočka v pohybu s rozpuštěnými vlasy", "Zachyť přirozený pohyb v sérii."],
-      ["Holka", "Sed na schodech s rukama opřenýma vzadu", "Lehký záklon hrudníku, nohy volně natažené."],
-      ["Holka", "Ruka lehce na klíční kosti při selfie", "Jemný portrétní detail."],
-      ["Holka", "Chůze po nábřeží se sluncem v zádech", "Lehké prosvětlení vlasů a okrajů."],
-      ["Holka", "Opření zády o zeď s pokrčenou nohou", "Uvolněný městský postoj."],
-      ["Holka", "Posezení u stolu s rukou pod bradou", "Klidná atmosféra v kavárně nebo u okna."],
-      ["Holka", "Zrcadlovka v šatně / zkušební kabince", "Čistý outfit check od hlavy k patě."],
-      ["Holka", "Pohled přes rameno při stání zády", "Jednoduchá a velmi fotogenická póza."],
-      ["Holka", "Sed na dece s nohama šikmo do rohu", "Prodlouží linii nohou ve snímku."],
-      ["Holka", "Držení kelímku / lahve oběma rukama", "Přirozený střed pozornosti."],
-      ["Holka", "Jemný úsměv při ranním světle z boku", "Měkké stíny bez ostrých kontrastů."],
-      ["Holka", "Chůze u zdi s rukou lehce na povrchu", "Dodá snímku plynulost a hloubku."],
-      ["Fitko", "Sed na lavičce s ručníkem přes rameno", "Po-tréninkový moment."],
-      ["Fitko", "Zrcadlovka u činek / stojanu", "Zajímavější pozadí než holá zeď."],
-      ["Fitko", "Boční postoj u zrcadla se zpevněným trupem", "Zvýrazní linii ramen a pasu."],
-      ["Fitko", "Chůze v hale focená z boku", "Pohybový záběr na 1x."],
-      ["Fitko", "Odpočinek na schodech venku po pohybu", "Přirozený moment oddechu."],
-      ["Fitko", "Detail rukou na madlech / řidítkách", "Čistý detail bez celého těla."],
-      ["Fitko", "Protažení paží nad hlavou venku", "Otevřený postoj a svěží atmosféra."],
-      ["Město", "Déšť a odrazy na mokrém asfaltu", "Světla se zdvojí na zemi."],
-      ["Město", "Zimní / podzimní vrstvení v kabátu nebo bundě", "Důraz na textury látky a doplňky."],
-      ["Město", "Focení přes odraz ve výkladním skle", "Kombinace postavy a prostředí."],
-      ["Město", "Záběr z nadhledu ze schodů", "Jiná geometrie postavy i okolí."],
-      ["Město", "Detail siluety u okna v podvečer", "Kontrast světlého okna a tmavšího vnitřku."],
-      ["Město", "Momentka při smíchu těsně po docvaknutí", "Přirozený výraz ze série."],
-      ["Město", "Záběr na celé postavy z větší vzdálenosti", "Klidný prostor kolem postav na 1x."]
-    ];
-
-    const PLUS_200_POSES = (() => {
-      const cats = ["Pár", "Kluk", "Holka", "Město", "Fitko", "Motorka"];
-      const scenes = [
-        "u výkladní skříně", "na točitém schodišti", "v podchodu", "u nádražního peronu",
-        "na střešním parkovišti", "pod pouliční lampou", "u betonové zdi", "na dřevěné lávce",
-        "v úzké uličce", "na kamenné zídce", "u zábradlí mostu", "před výtahem",
-        "v ranní mlze", "v podvečerním stínu", "u skleněné fasády", "na schodech metra",
-        "u kovové brány", "v parku u stromů", "na okraji hřiště", "u zrcadla na chodbě"
-      ];
-      const actions = [
-        "s lehkým otočením hlavy", "s rukama v kapsách", "s pohledem přes rameno",
-        "v klidném kroku vpřed", "s opřením o jednu nohu", "s uvolněným úsměvem",
-        "se zamyšleným pohledem", "s dynamickým postojem", "s rukou u límce / zipu",
-        "s odstupem na celou postavu"
-      ];
-      const out = [];
-      for (let i = 0; i < 200; i++) {
-        const cat = cats[i % cats.length];
-        const sc = scenes[i % scenes.length];
-        const ac = actions[Math.floor(i / scenes.length) % actions.length];
-        const title = `${cat === "Pár" ? "Společný záběr" : "Momentka"} ${sc} ${ac}`;
-        const tip = `Záběr ${sc} ${ac} — hlídej rovnováhu a přirozené světlo.`;
-        out.push([cat, title, tip]);
-      }
-      return out;
-    })();
-
-    const ALL_POSES = [...BASE_POSES, ...NEXT_50_POSES, ...PLUS_200_POSES].map((item, idx) => {
+    const ALL_POSES = BASE_POSES.map((item, idx) => {
       const num = idx + 1;
       const slug = `p${String(num).padStart(3, "0")}`;
       return {
@@ -2437,7 +2277,7 @@
       {
         title: "Nápady, sbírky a Póza dne",
         where: "Spodní lišta → Nápady (💡)",
-        desc: "Nahoře najdeš Pózu dne, která se mění o půlnoci. Můžeš filtrovat podle počtu lidí, sbírek nebo kategorií, řadit pózy (#1–#350) a ukládat si vlastní poznámky."
+        desc: "Nahoře najdeš Pózu dne, která se mění o půlnoci. Můžeš filtrovat podle počtu lidí, sbírek nebo kategorií, řadit pózy (#1–#20) a ukládat si vlastní poznámky."
       },
       {
         title: "Kamera, série snímků a jemný zoom",
@@ -2461,7 +2301,7 @@
       }
     ];
 
-    const STORAGE_KEY = "posedrop_app_state_v15";
+    const STORAGE_KEY = "posedrop_app_state_v15_20";
     const SHARED_REQ_KEY = "posedrop_shared_requests_v1";
 
     function generate8DigitId() {
@@ -2519,7 +2359,7 @@
         age: "",
         phone: "",
         email: "",
-        bio: "350 póz • Černobílý režim",
+        bio: "20 póz • Černobílý režim",
         avatarUrl: "",
         publicProfile: true
       },
@@ -2565,6 +2405,7 @@
       try {
         const raw =
           localStorage.getItem(STORAGE_KEY) ||
+          localStorage.getItem("posedrop_app_state_v15") ||
           localStorage.getItem("posedrop_app_state_v14") ||
           localStorage.getItem("posedrop_app_state_v13");
         const base = raw ? JSON.parse(raw) : structuredClone(defaultState);
@@ -3738,8 +3579,8 @@
 
       const isEn = state.settings.lang === "en";
       document.getElementById("uiBrandSub").textContent = isEn
-        ? "350 poses • Monochrome"
-        : "350 póz • Černobílý režim";
+        ? "20 poses • Monochrome"
+        : "20 póz • Černobílý režim";
       document.getElementById("uiRandomBtn").textContent = isEn ? "Random" : "Náhodná";
       document.getElementById("uiCamShort").textContent = isEn ? "Camera" : "Kamera";
       document.getElementById("uiDailyLabel").textContent = isEn
