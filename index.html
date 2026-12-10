@@ -1775,27 +1775,27 @@
   <script>
     // Srovnáno podle tvých screenshotů #1–#20 (včetně #13–#15 a označených duplikátů)
     const BASE_POSES = [
-      ["Pár", "Objetí u vyhlídky", "Postavte se blízko sebe u zábradlí, nech si prostor na horizont."],
-      ["Pár", "Chůze vedle sebe", "Jděte v jedné linii, foť z mírného podhledu pro přirozený krok."],
-      ["Pár", "Sezení na zídce", "Sedněte si vedle sebe na okraj zídky, srovnejte výšku nohou."],
-      ["Pár", "Objetí zezadu", "Stojíte zády ke kameře, obejmutí kolem ramen nebo pasu."],
-      ["Pár", "U zábradlí do dálky", "Opřete se lokty o zábradlí a dívejte se stejným směrem."],
-      ["Pár", "Zrcadlová fotka", "Telefon drž v úrovni hrudníku a hlídej, aby neclonil obličej."],
-      ["Pár", "Těsné objetí čelem", "Podobný motiv jako #1 – zkus jiný odstup nebo úhel."],
-      ["Pár", "Sezení na dece", "Oba sedíte na zemi, nechte si prostor kolem nohou."],
-      ["Pár", "Chůze čelem ke kameře", "Přirozený krok dopředu, foť v úrovni pasu."],
-      ["Pár", "Stání čelem k sobě", "Blízko u sebe, jemný úsměv nebo pohled do očí."],
-      ["Pár", "Stání s natočením", "Lehce otočení k sobě, čisté siluety bez překrytí."],
-      ["Pár", "Sed na zídce (varianta)", "Podobné #3 – zkus širší záběr nebo jiný výraz."],
-      ["Pár", "Objetí zezadu (varianta)", "Kopíruje #4 – zkus změnit odstup nebo úhel."],
-      ["Pár", "U zábradlí do dálky (varianta)", "Kopíruje #5 – zkus jinou výšku objektivu."],
-      ["Pár", "Zrcadlová fotka (varianta)", "Kopíruje #6 – zkus jiný odraz nebo postoj."],
-      ["Pár", "Objetí čelem (varianta)", "Opakuje motiv #7 – vhodné na výměnu za novou pózu."],
-      ["Pár", "Sezení na zemi (varianta)", "Opakuje motiv #8 – vhodné na výměnu za novou pózu."],
-      ["Pár", "Chůze bok po boku (varianta)", "Opakuje motiv #9 – vhodné na výměnu za novou pózu."],
-      ["Pár", "Držení rukou čelem", "Postavte se naproti sobě a nechte uprostřed trochu vzduchu."],
-      ["Auto", "Opření o auto", "Opřete se o předek auta, srovnejte symetrii světel a kapoty."]
-    ];
+  ["Pár", "Objetí u vyhlídky", "Postavte se blízko sebe u zábradlí, nech si prostor na horizont."],
+  ["Pár", "Chůze vedle sebe", "Jděte v jedné linii, foť z mírného podhledu pro přirozený krok."],
+  ["Pár", "Sezení na zídce", "Sedněte si vedle sebe na okraj zídky, srovnejte výšku nohou."],
+  ["Pár", "Objetí zezadu", "Stojíte zády ke kameře, obejmutí kolem ramen nebo pasu."],
+  ["Pár", "U zábradlí do dálky", "Opřete se lokty o zábradlí a dívejte se stejným směrem."],
+  ["Pár", "Zrcadlová fotka", "Telefon drž v úrovni hrudníku a hlídej, aby neclonil obličej."],
+  ["Pár", "Těsné objetí čelem", "Podobný motiv jako #1 – zkus jiný odstup nebo úhel."],
+  ["Pár", "Sezení na dece", "Oba sedíte na zemi, nechte si prostor kolem nohou."],
+  ["Pár", "Chůze čelem ke kameře", "Přirozený krok dopředu, foť v úrovni pasu."],
+  ["Pár", "Stání čelem k sobě", "Blízko u sebe, jemný úsměv nebo pohled do očí."],
+  ["Pár", "Stání s natočením", "Lehce otočení k sobě, čisté siluety bez překrytí."],
+  ["Pár", "Sed na zídce (varianta)", "Podobné #3 – zkus širší záběr nebo jiný výraz."],
+  ["Pár", "Objetí zezadu (varianta)", "Stojíte zády ke kameře, obejmutí kolem ramen – zkus jiný odstup."],
+  ["Pár", "U zábradlí do dálky (varianta)", "Opřete se o zábradlí a dívejte se stejným směrem – širší záběr."],
+  ["Pár", "Zrcadlová fotka (varianta)", "Odraz v zrcadle, telefon v úrovni hrudníku a čistý střed."],
+  ["Pár", "Objetí čelem (varianta)", "Opakuje motiv #7 – vhodné na výměnu za novou pózu."],
+  ["Pár", "Sezení na zemi (varianta)", "Opakuje motiv #8 – vhodné na výměnu za novou pózu."],
+  ["Pár", "Chůze bok po boku (varianta)", "Opakuje motiv #9 – vhodné na výměnu za novou pózu."],
+  ["Pár", "Držení rukou čelem", "Postavte se naproti sobě a nechte uprostřed trochu vzduchu."],
+  ["Auto", "Opření o auto", "Opřete se o předek auta, srovnejte symetrii světel a kapoty."]
+];
 
     const ALL_POSES = BASE_POSES.map((item, idx) => {
       const num = idx + 1;
