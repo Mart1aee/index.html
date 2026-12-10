@@ -461,6 +461,13 @@
       color: var(--muted);
     }
 
+    .pose-tip-sub {
+      font-size: 0.76rem;
+      color: var(--muted);
+      line-height: 1.35;
+      margin-top: 2px;
+    }
+
     .pose-actions {
       display: flex;
       gap: 6px;
@@ -1766,7 +1773,7 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    // Srovnáno podle tvých screenshotů #1–#20 (u duplicitních obrázků v repozitáři je to označené)
+    // Srovnáno podle tvých screenshotů #1–#20 (včetně #13–#15 a označených duplikátů)
     const BASE_POSES = [
       ["Pár", "Objetí u vyhlídky", "Postavte se blízko sebe u zábradlí, nech si prostor na horizont."],
       ["Pár", "Chůze vedle sebe", "Jděte v jedné linii, foť z mírného podhledu pro přirozený krok."],
@@ -1780,9 +1787,9 @@
       ["Pár", "Stání čelem k sobě", "Blízko u sebe, jemný úsměv nebo pohled do očí."],
       ["Pár", "Stání s natočením", "Lehce otočení k sobě, čisté siluety bez překrytí."],
       ["Pár", "Sed na zídce (varianta)", "Podobné #3 – zkus širší záběr nebo jiný výraz."],
-      ["Město", "Póza #13", "Ověř podle p013.jpg v repozitáři."],
-      ["Pár", "Póza #14", "Ověř podle p014.jpg v repozitáři."],
-      ["Pár", "Póza #15", "Ověř podle p015.jpg v repozitáři."],
+      ["Pár", "Objetí zezadu (varianta)", "Kopíruje #4 – zkus změnit odstup nebo úhel."],
+      ["Pár", "U zábradlí do dálky (varianta)", "Kopíruje #5 – zkus jinou výšku objektivu."],
+      ["Pár", "Zrcadlová fotka (varianta)", "Kopíruje #6 – zkus jiný odraz nebo postoj."],
       ["Pár", "Objetí čelem (varianta)", "Opakuje motiv #7 – vhodné na výměnu za novou pózu."],
       ["Pár", "Sezení na zemi (varianta)", "Opakuje motiv #8 – vhodné na výměnu za novou pózu."],
       ["Pár", "Chůze bok po boku (varianta)", "Opakuje motiv #9 – vhodné na výměnu za novou pózu."],
@@ -2115,7 +2122,7 @@
         if (peopleFilter === "couple" && p.category !== "Pár") return false;
         if (peopleFilter === "solo" && p.category === "Pár") return false;
         if (!q) return true;
-        return String(p.id) === q || p.title.toLowerCase().includes(q) || p.category.toLowerCase().includes(q);
+        return String(p.id) === q || p.title.toLowerCase().includes(q) || p.category.toLowerCase().includes(q) || p.tip.toLowerCase().includes(q);
       });
       if (sortMode === "num-desc") filtered = [...filtered].reverse();
       if (sortMode === "unshot") filtered.sort((a, b) => (shotCounts[a.id] ? 1 : 0) - (shotCounts[b.id] ? 1 : 0) || a.id - b.id);
@@ -2151,7 +2158,7 @@
 
         const body = document.createElement("div");
         body.className = "pose-body";
-        body.innerHTML = `<div class="pose-title">${pose.title}</div><div class="pose-cat">${pose.category}</div>`;
+        body.innerHTML = `<div class="pose-title">${pose.title}</div><div class="pose-cat">${pose.category}</div><div class="pose-tip-sub">${pose.tip}</div>`;
         const actions = document.createElement("div");
         actions.className = "pose-actions";
         const useBtn = document.createElement("button");
