@@ -522,6 +522,7 @@
       justify-content: center;
       overflow: hidden;
       z-index: 3;
+      mix-blend-mode: screen;
       transform-origin: center center;
       transition: transform 0.14s ease, opacity 0.15s ease;
     }
@@ -3064,18 +3065,29 @@
 
       if (overlayMode === "off") {
         layer.style.display = "none";
+        layer.style.mixBlendMode = "normal";
         return;
       }
 
       layer.style.display = "flex";
-      layer.style.opacity = overlayMode === "outline" ? String(Math.min(1, op * 0.85)) : String(op);
+      layer.style.mixBlendMode = "screen";
+      layer.style.opacity = overlayMode === "outline" ? String(Math.min(1, op * 0.95)) : String(op);
 
       const vis = createPoseVisual(pose, false);
       const wideScale = Math.abs(camZoom - 0.5) < 0.05 ? 0.72 : 1;
+      vis.style.background = "transparent";
       vis.style.transform = `scale(${wideScale}) scaleX(${overlayMirrored ? -1 : 1}) rotate(${overlayRotateDeg}deg)`;
-      if (overlayMode === "outline") {
-        vis.style.filter = "grayscale(1) contrast(1.5) drop-shadow(0 0 2px rgba(255,255,255,0.75))";
+
+      const img = vis.querySelector("img");
+      if (img) {
+        img.style.background = "transparent";
+        img.style.mixBlendMode = "screen";
+        img.style.filter =
+          overlayMode === "outline"
+            ? "grayscale(1) brightness(1.35) contrast(2.4)"
+            : "grayscale(1) brightness(1.15) contrast(1.6)";
       }
+
       layer.appendChild(vis);
     }
 
